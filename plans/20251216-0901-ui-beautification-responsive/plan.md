@@ -25,15 +25,18 @@ npm install react-zoom-pan-pinch react-modal-sheet @headlessui/react tailwindcss
 
 ## Implementation Phases
 
-| Phase | File | Focus |
-|-------|------|-------|
-| 1 | `phase-01-design-system.md` | Tailwind config, CSS vars, color palette |
-| 2 | `phase-02-toolbar-responsive.md` | Mobile hamburger, desktop nav, vibrant buttons |
-| 3 | `phase-03-image-uploader.md` | Gradient border, loading animation, drag feedback |
-| 4 | `phase-04-taggable-image.md` | Pinch-zoom wrapper, touch-action, overflow fix |
-| 5 | `phase-05-marker-tooltip.md` | Colored dot, smart positioning, animations |
-| 6 | `phase-06-tag-form.md` | Bottom sheet mobile, desktop popover |
-| 7 | `phase-07-app-layout.md` | Footer fix, gradient header, motion-safe |
+| Phase | File | Focus | Status |
+|-------|------|-------|--------|
+| 1 | `phase-01-design-system.md` | Tailwind config, CSS vars, color palette | ✅ |
+| 2 | `phase-02-toolbar-responsive.md` | Mobile hamburger, desktop nav, vibrant buttons | ✅ |
+| 3 | `phase-03-image-uploader.md` | Gradient border, loading animation, drag feedback | ✅ |
+| 4 | `phase-04-taggable-image.md` | Pinch-zoom wrapper, touch-action, overflow fix | ✅ |
+| 5 | `phase-05-marker-tooltip.md` | Colored dot, smart positioning, animations | ✅ |
+| 6 | `phase-06-tag-form.md` | Bottom sheet mobile, desktop popover | ✅ |
+| 7 | `phase-07-app-layout.md` | Footer fix, gradient header, motion-safe | ✅ |
+| 8 | `phase-08-compact-header-on-scroll.md` | Sticky header shrinks on scroll | ✅ |
+| 9 | `phase-09-floating-pill-header.md` | Floating pill-shaped centered header | ✅ |
+| 10 | `phase-10-router-architecture.md` | Extract to React Router architecture | ⏳ |
 
 ## Design Tokens
 
@@ -86,4 +89,27 @@ tailwind.config.js         → Colors, animations, shadows
 - [x] No layout shifts during animations
 - [x] Respects prefers-reduced-motion
 
-## Implementation Status: COMPLETED (2025-12-16)
+## File Modifications Summary (Updated)
+
+```
+src/
+├── App.tsx                → Router entry point only
+├── pages/
+│   ├── index.ts           → NEW: Page exports barrel
+│   └── HomePage.tsx       → NEW: Extracted from App.tsx
+├── index.css              → CSS vars, custom utilities
+├── components/
+│   ├── Toolbar.tsx        → Responsive + hamburger menu
+│   ├── ImageUploader.tsx  → Vibrant styling + loading
+│   ├── TaggableImage.tsx  → Pinch-zoom wrapper
+│   ├── Marker.tsx         → Colored hotspot + smart tooltip
+│   ├── ProductTooltip.tsx → Rich product card tooltip
+│   └── TagForm.tsx        → Bottom sheet + desktop form
+├── hooks/                 → Unchanged
+├── utils/                 → Unchanged
+└── types/                 → Unchanged
+tailwind.config.js         → Colors, animations, shadows
+package.json               → Add react-router-dom
+```
+
+## Implementation Status: IN PROGRESS (2025-12-16)

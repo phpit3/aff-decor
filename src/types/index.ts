@@ -1,4 +1,21 @@
 /**
+ * E-commerce platform types for product links
+ */
+export type Platform = 'shopee' | 'tiki' | 'lazada' | 'tiktok' | 'amazon' | 'other';
+
+/**
+ * Product information for tagged items
+ */
+export interface ProductInfo {
+  image?: string;        // Product image URL or base64
+  platform?: Platform;   // E-commerce platform
+  title?: string;        // Product title
+  description?: string;  // Short description
+  price?: string;        // Formatted price (e.g., "₫299.000")
+  link?: string;         // Product link URL
+}
+
+/**
  * Represents a single tag/marker on an image
  */
 export interface ImageTag {
@@ -6,6 +23,7 @@ export interface ImageTag {
   x: number; // 0-100 percentage from left
   y: number; // 0-100 percentage from top
   label: string;
+  product?: ProductInfo; // Optional rich product info
   createdAt: number;
 }
 

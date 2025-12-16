@@ -2,10 +2,12 @@ import {
   useState,
   useCallback,
   useMemo,
+  useRef,
   type MouseEvent,
   type TouchEvent,
 } from "react";
 import type { ImageTag } from "../types";
+import { ProductTooltip } from "./ProductTooltip";
 
 interface MarkerProps {
   tag: ImageTag;
@@ -14,67 +16,70 @@ interface MarkerProps {
 }
 
 /**
- * Vibrant marker/hotspot with smart tooltip positioning
+ * Vibrant marker/hotspot with rich product tooltip
  */
 export function Marker({ tag, onEdit, onDelete }: MarkerProps) {
   const [showTooltip, setShowTooltip] = useState(false);
+  const hideTimeoutRef = useRef<number | null>(null);
 
   // Smart tooltip positioning based on marker location
   const tooltipPosition = useMemo(() => {
-    if (tag.y < 20) return "bottom";
-    if (tag.y > 80) return "top";
-    if (tag.x < 15) return "right";
-    if (tag.x > 85) return "left";
+    if (tag.y < 25) return "bottom";
+    if (tag.y > 75) return "top";
+    if (tag.x < 20) return "right";
+    if (tag.x > 80) return "left";
     return "top";
-  }, [tag.x, tag.y]);
+  }, [tag.x, tag.y]) as "top" | "bottom" | "left" | "right";
 
-  const tooltipClasses = useMemo(() => {
-    const base = "absolute z-30 motion-safe:animate-fade-in";
-    switch (tooltipPosition) {
-      case "bottom":
-        return `${base} top-full left-1/2 -translate-x-1/2 mt-1`;
-      case "left":
-        return `${base} right-full top-0 mr-2`;
-      case "right":
-        return `${base} left-full top-0 ml-2`;
-      default: // top
-        return `${base} bottom-full left-1/2 -translate-x-1/2 mb-1`;
+  // Clear any pending hide timeout
+  const clearHideTimeout = useCallback(() => {
+    if (hideTimeoutRef.current) {
+      clearTimeout(hideTimeoutRef.current);
+      hideTimeoutRef.current = null;
     }
-  }, [tooltipPosition]);
+  }, []);
 
-  const arrowClasses = useMemo(() => {
-    const base = "absolute w-2 h-2 bg-slate-800 rotate-45";
-    switch (tooltipPosition) {
-      case "bottom":
-        return `${base} -top-1 left-1/2 -translate-x-1/2`;
-      case "left":
-        return `${base} -right-1 top-1/2 -translate-y-1/2`;
-      case "right":
-        return `${base} -left-1 top-1/2 -translate-y-1/2`;
-      default:
-        return `${base} -bottom-1 left-1/2 -translate-x-1/2`;
-    }
-  }, [tooltipPosition]);
+  // Show tooltip immediately, clear any pending hide
+  const handleMouseEnter = useCallback(() => {
+    clearHideTimeout();
+    setShowTooltip(true);
+  }, [clearHideTimeout]);
+
+  // Hide tooltip with delay to allow clicking buttons
+  const handleMouseLeave = useCallback(() => {
+    clearHideTimeout();
+    hideTimeoutRef.current = window.setTimeout(() => {
+      setShowTooltip(false);
+    }, 150);
+  }, [clearHideTimeout]);
 
   const handleClick = useCallback(
     (e: MouseEvent | TouchEvent) => {
       e.stopPropagation();
-      onEdit();
+      clearHideTimeout();
+      setShowTooltip((prev) => !prev);
     },
-    [onEdit]
+    [clearHideTimeout]
   );
+
+  const handleEdit = useCallback(() => {
+    clearHideTimeout();
+    setShowTooltip(false);
+    onEdit();
+  }, [onEdit, clearHideTimeout]);
 
   const handleDelete = useCallback(
     (e: MouseEvent) => {
       e.stopPropagation();
+      clearHideTimeout();
+      setShowTooltip(false);
       onDelete();
     },
-    [onDelete]
+    [onDelete, clearHideTimeout]
   );
 
   const handleTouchStart = useCallback((e: TouchEvent) => {
     e.stopPropagation();
-    setShowTooltip(true);
   }, []);
 
   return (
@@ -82,8 +87,8 @@ export function Marker({ tag, onEdit, onDelete }: MarkerProps) {
       data-marker
       className="absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20"
       style={{ left: `${tag.x}%`, top: `${tag.y}%` }}
-      onMouseEnter={() => setShowTooltip(true)}
-      onMouseLeave={() => setShowTooltip(false)}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
       onTouchStart={handleTouchStart}
       onClick={handleClick}
     >
@@ -120,34 +125,14 @@ export function Marker({ tag, onEdit, onDelete }: MarkerProps) {
         <div className="absolute inset-0 w-7 h-7 md:w-9 md:h-9 rounded-full bg-teal-500/30 animate-ping pointer-events-none" />
       </div>
 
-      {/* Tooltip */}
+      {/* Rich Product Tooltip */}
       {showTooltip && (
-        <div className={tooltipClasses}>
-          <div className="bg-slate-800 text-white text-sm px-3 py-2 rounded-lg shadow-xl whitespace-nowrap flex items-center gap-3 min-w-max">
-            <span className="font-medium">{tag.label}</span>
-            <button
-              onClick={handleDelete}
-              className="w-6 h-6 flex items-center justify-center rounded-full bg-red-500/20 text-red-400 hover:bg-red-500 hover:text-white transition-colors"
-              aria-label="Delete tag"
-            >
-              <svg
-                className="w-3.5 h-3.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2.5}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            </button>
-          </div>
-          {/* Arrow */}
-          <div className={arrowClasses} />
-        </div>
+        <ProductTooltip
+          tag={tag}
+          position={tooltipPosition}
+          onEdit={handleEdit}
+          onDelete={handleDelete}
+        />
       )}
     </div>
   );

@@ -145,8 +145,9 @@ function App() {
               {editingTag && (
                 <TagForm
                   initialValue={editingTag.label}
+                  initialProduct={editingTag.product}
                   position={{ x: editingTag.x, y: editingTag.y }}
-                  onSubmit={(label) => updateTag(editingTag.id, label)}
+                  onSubmit={(label, product) => updateTag(editingTag.id, label, product)}
                   onCancel={cancelEditTag}
                 />
               )}

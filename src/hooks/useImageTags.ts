@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import type { ImageTag, PendingTagPosition } from '../types';
+import type { ImageTag, PendingTagPosition, ProductInfo } from '../types';
 import { saveToStorage, loadFromStorage, clearStorage } from '../utils/storage';
 
 /**
@@ -36,9 +36,9 @@ export function useImageTags() {
     setPendingTag({ x, y });
   }, []);
 
-  // Confirm the pending tag with a label
+  // Confirm the pending tag with a label and optional product info
   const confirmTag = useCallback(
-    (label: string) => {
+    (label: string, product?: ProductInfo) => {
       if (!pendingTag) return;
 
       const newTag: ImageTag = {
@@ -46,6 +46,7 @@ export function useImageTags() {
         x: pendingTag.x,
         y: pendingTag.y,
         label,
+        product,
         createdAt: Date.now(),
       };
 
@@ -66,10 +67,10 @@ export function useImageTags() {
     setEditingId(id);
   }, []);
 
-  // Update an existing tag's label
-  const updateTag = useCallback((id: string, label: string) => {
+  // Update an existing tag's label and product info
+  const updateTag = useCallback((id: string, label: string, product?: ProductInfo) => {
     setTags((prev) =>
-      prev.map((tag) => (tag.id === id ? { ...tag, label } : tag))
+      prev.map((tag) => (tag.id === id ? { ...tag, label, product } : tag))
     );
     setEditingId(null);
   }, []);
