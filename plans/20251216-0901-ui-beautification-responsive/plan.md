@@ -36,7 +36,7 @@ npm install react-zoom-pan-pinch react-modal-sheet @headlessui/react tailwindcss
 | 7 | `phase-07-app-layout.md` | Footer fix, gradient header, motion-safe | ✅ |
 | 8 | `phase-08-compact-header-on-scroll.md` | Sticky header shrinks on scroll | ✅ |
 | 9 | `phase-09-floating-pill-header.md` | Floating pill-shaped centered header | ✅ |
-| 10 | `phase-10-router-architecture.md` | Extract to React Router architecture | ⏳ |
+| 10 | `phase-10-router-architecture.md` | Extract to React Router architecture | ✅ |
 
 ## Design Tokens
 
