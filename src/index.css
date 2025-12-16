@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Teal palette from Goc Decor logo */
+    --color-teal-primary: 23 127 154;
+    --color-teal-secondary: 25 105 125;
+    --color-teal-dark: 8 42 50;
+    --color-teal-light: 176 234 249;
+    --color-teal-accent: 74 197 224;
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* Smooth scrolling when reduced motion not preferred */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  /* Gradient backgrounds - unified teal theme with enhanced depth */
+  .bg-gradient-vibrant {
+    background: linear-gradient(135deg, #4AC5E0 0%, #177F9A 50%, #0F5B6E 100%);
+  }
+
+  .bg-gradient-soft {
+    background:
+      radial-gradient(ellipse at top left, rgba(176,234,249,0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(212,244,251,0.4) 0%, transparent 50%),
+      linear-gradient(180deg, #F8FDFE 0%, #ffffff 50%, #F8FDFE 100%);
+  }
+
+  .bg-gradient-enhanced {
+    background:
+      radial-gradient(circle at 20% 20%, rgba(74,197,224,0.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(23,127,154,0.1) 0%, transparent 40%),
+      linear-gradient(135deg, #F8FDFE 0%, #ffffff 40%, #D4F4FB 100%);
+  }
+
+  /* Header gradient with glassmorphism */
+  .header-gradient {
+    background: linear-gradient(180deg, rgba(248,253,254,0.95) 0%, rgba(255,255,255,0.9) 100%);
+    @apply backdrop-blur-md;
+  }
+
+  /* Footer gradient transition */
+  .footer-gradient {
+    background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(212,244,251,0.3) 100%);
+    @apply backdrop-blur-sm;
+  }
+
+  /* Button variants - unified teal with gradients */
+  .btn-primary {
+    @apply px-4 py-2 text-sm font-medium text-white rounded-lg
+      transition-all duration-200
+      active:scale-95;
+    background: linear-gradient(135deg, #4AC5E0 0%, #177F9A 50%, #19697D 100%);
+    background-size: 200% 200%;
+    box-shadow: 0 4px 14px 0 rgba(23,127,154,0.35);
+  }
+
+  .btn-primary:hover {
+    background-position: 100% 100%;
+    box-shadow: 0 6px 20px 0 rgba(23,127,154,0.5), 0 0 30px rgba(74,197,224,0.3);
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 text-sm font-medium rounded-lg
+      bg-white text-slate-700 border border-slate-200
+      hover:border-teal-300 hover:text-teal-700
+      transition-all duration-200
+      active:scale-95;
+  }
+
+  .btn-secondary:hover {
+    background: linear-gradient(135deg, rgba(248,253,254,1) 0%, rgba(212,244,251,0.5) 100%);
+  }
+
+  .btn-icon {
+    @apply flex items-center justify-center
+      min-w-[44px] min-h-[44px]
+      rounded-lg transition-all duration-200;
+  }
+
+  /* Card styles - unified teal with gradient overlays */
+  .card-glass {
+    @apply backdrop-blur-md rounded-2xl shadow-lg;
+    background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,253,254,0.85) 100%);
+    border: 1px solid rgba(176,234,249,0.3);
+  }
+
+  .card-vibrant {
+    position: relative;
+    @apply rounded-xl overflow-hidden;
+    background: linear-gradient(135deg, #4AC5E0 0%, #177F9A 40%, #19697D 70%, #0F5B6E 100%);
+    padding: 2px;
+  }
+
+  .card-vibrant > * {
+    @apply bg-white rounded-[10px];
+  }
+
+  /* Animated gradient border wrapper */
+  .gradient-border-animated {
+    position: relative;
+    @apply rounded-2xl overflow-hidden;
+  }
+
+  .gradient-border-animated::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #4AC5E0, #177F9A, #19697D, #177F9A, #4AC5E0);
+    background-size: 200% 100%;
+    animation: borderFlow 3s linear infinite;
+    z-index: -1;
+  }
+
+  .gradient-border-animated::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    @apply bg-white rounded-[14px];
+    z-index: -1;
+  }
+
+  /* Marker gradient dot */
+  .marker-gradient {
+    background: linear-gradient(135deg, #7DD8ED 0%, #4AC5E0 30%, #177F9A 70%, #19697D 100%);
+    box-shadow: 0 0 10px rgba(23,127,154,0.5), 0 0 20px rgba(74,197,224,0.3);
+  }
+
+  /* Marker enhanced pulse */
+  .marker-pulse-gradient {
+    background: linear-gradient(135deg, rgba(125,216,237,0.6) 0%, rgba(23,127,154,0.4) 100%);
+  }
+
+  /* Shimmer effect overlay */
+  .shimmer-overlay {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255,255,255,0.4) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+    pointer-events: none;
+  }
+
+  /* Glow effect for interactive elements */
+  .glow-teal {
+    box-shadow: 0 0 15px rgba(74,197,224,0.4), 0 0 30px rgba(23,127,154,0.2);
+  }
+
+  .glow-teal-intense {
+    box-shadow: 0 0 20px rgba(74,197,224,0.6), 0 0 40px rgba(23,127,154,0.4), 0 0 60px rgba(23,127,154,0.2);
+  }
+
+  /* Feature card with subtle gradient */
+  .feature-card-gradient {
+    background: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(248,253,254,0.6) 100%);
+    @apply backdrop-blur-sm border border-white/50 shadow-sm;
+  }
+
+  .feature-card-gradient:hover {
+    background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(212,244,251,0.4) 100%);
+    box-shadow: 0 4px 20px rgba(23,127,154,0.15);
+  }
+}
+
+@layer utilities {
+  /* Touch action for interactive areas */
+  .touch-action-none {
+    touch-action: none;
+  }
+
+  .touch-action-manipulation {
+    touch-action: manipulation;
+  }
+
+  /* Safe area padding for mobile */
+  .pb-safe {
+    padding-bottom: max(1rem, var(--safe-area-bottom));
+  }
+
+  /* Min touch target */
+  .touch-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
