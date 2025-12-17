@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useState, useEffect, useRef, type ChangeEvent } from "react";
+import {
+  useCallback,
+  useState,
+  useEffect,
+  useRef,
+  type ChangeEvent,
+} from "react";
 import { Camera, FocusIcon, ImagePlus, Download, Trash2 } from "lucide-react";
 import { useImageTags } from "@/hooks/useImageTags";
 import { ImageUploader } from "@/components/ImageUploader";
@@ -128,14 +134,15 @@ export function HotspotEditorPage() {
       <Toolbar />
 
       {/* Page Header - Hero Section */}
-      <div className="text-center pt-8 pb-4 px-4">
+      <div className="text-center pt-8 pb-4 px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 bg-brand-light/30 rounded-full mb-4">
+        <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-brand-light/20 rounded-full border border-brand-primary/30 backdrop-blur-sm mb-4">
           <FocusIcon className="w-4 h-4 text-brand-primary" />
-          <span className="text-brand-primary font-medium text-sm">
+          <span className="text-brand-primary font-medium text-xs sm:text-sm">
             Capture Space
           </span>
         </div>
+
         {/* Main Title */}
         <h1 className="text-4xl md:text-5xl font-bold text-brand-dark mb-3">
           Tag. Share. Earn.

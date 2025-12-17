@@ -57,7 +57,7 @@ export default function FilterBar({ selectedCategory, onSelectCategory }: Filter
                   transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                 />
               )}
-              <span className="relative flex items-center gap-1.5 sm:gap-2">
+              <span className="relative flex items-center gap-0 sm:gap-2">
                 <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 <span className="hidden xs:inline sm:inline">{category.label}</span>
                 {/* Show only icon on very small screens for some categories */}
