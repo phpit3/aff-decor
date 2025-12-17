@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useState, useEffect } from "react";
-import { Camera, FocusIcon } from "lucide-react";
+import { useCallback, useState, useEffect, useRef, type ChangeEvent } from "react";
+import { Camera, FocusIcon, ImagePlus, Download, Trash2 } from "lucide-react";
 import { useImageTags } from "@/hooks/useImageTags";
 import { ImageUploader } from "@/components/ImageUploader";
 import { TaggableImage } from "@/components/TaggableImage";
@@ -53,6 +53,7 @@ export function HotspotEditorPage() {
   } = useImageTags();
 
   const [isDesktop, setIsDesktop] = useState(false);
+  const importInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const checkDesktop = () => setIsDesktop(window.innerWidth >= 1024);
@@ -65,8 +66,11 @@ export function HotspotEditorPage() {
     exportAsJson(image, tags);
   }, [image, tags]);
 
-  const handleImport = useCallback(
-    async (file: File) => {
+  const handleImportChange = useCallback(
+    async (event: ChangeEvent<HTMLInputElement>) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
       try {
         const data = await importFromJson(file);
         importData(data.image, data.tags);
@@ -77,6 +81,7 @@ export function HotspotEditorPage() {
           }`
         );
       }
+      event.target.value = "";
     },
     [importData]
   );
@@ -90,6 +95,12 @@ export function HotspotEditorPage() {
     }
     document.getElementById("image-file-input")?.click();
   }, [tags.length]);
+
+  const handleClear = useCallback(() => {
+    if (window.confirm("Clear all tags?")) {
+      clearAll();
+    }
+  }, [clearAll]);
 
   const handleEditFromPanel = useCallback(
     (id: string) => {
@@ -109,17 +120,12 @@ export function HotspotEditorPage() {
 
   const editingTag = editingId ? tags.find((t) => t.id === editingId) : null;
 
+  const hasData = !!image || tags.length > 0;
+
   return (
     <div className="min-h-screen flex flex-col bg-gradient-enhanced">
       {/* Sticky header */}
-      <Toolbar
-        onExport={handleExport}
-        onImport={handleImport}
-        onClear={clearAll}
-        onNewImage={handleNewImage}
-        hasData={!!image || tags.length > 0}
-        tagCount={tags.length}
-      />
+      <Toolbar />
 
       {/* Page Header - Hero Section */}
       <div className="text-center pt-8 pb-4 px-4">
@@ -212,6 +218,62 @@ export function HotspotEditorPage() {
                       />
                     )}
                   </div>
+
+                  {/* Action Buttons - Below Image */}
+                  <div className="flex flex-wrap items-center justify-center gap-3 mt-4 pt-4 border-t border-brand-light/30">
+                    {/* New Image */}
+                    <button
+                      onClick={handleNewImage}
+                      className="btn-secondary flex items-center gap-2 px-4 py-2.5 rounded-xl"
+                    >
+                      <ImagePlus className="w-4 h-4" />
+                      <span className="text-sm font-medium">New Image</span>
+                    </button>
+
+                    {/* Save/Export */}
+                    <button
+                      onClick={handleExport}
+                      disabled={!hasData}
+                      className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                        hasData
+                          ? "btn-primary"
+                          : "bg-slate-100 text-slate-400 cursor-not-allowed"
+                      }`}
+                    >
+                      <Download className="w-4 h-4" />
+                      <span>Save</span>
+                    </button>
+
+                    {/* Clear */}
+                    <button
+                      onClick={handleClear}
+                      disabled={tags.length === 0}
+                      className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                        tags.length > 0
+                          ? "bg-red-50 text-red-600 hover:bg-red-100 active:scale-95"
+                          : "bg-slate-100 text-slate-400 cursor-not-allowed"
+                      }`}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                      <span>Clear</span>
+                    </button>
+
+                    {/* Tag count */}
+                    {tags.length > 0 && (
+                      <span className="px-3 py-1.5 rounded-full bg-brand-light/50 text-brand-primary text-xs font-semibold">
+                        {tags.length} tag{tags.length !== 1 ? "s" : ""}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Hidden file input for import */}
+                  <input
+                    ref={importInputRef}
+                    type="file"
+                    accept=".json"
+                    onChange={handleImportChange}
+                    className="hidden"
+                  />
                 </div>
                 {/* Tag List Sidebar - Desktop only when image exists */}
                 {image && isDesktop && (

@@ -31,7 +31,8 @@
       "Bash(lsof:*)",
       "Skill(chrome-devtools)",
       "Bash(node screenshot.js:*)",
-      "Bash(npm ls:*)"
+      "Bash(npm ls:*)",
+      "SlashCommand(/fix:ui add action buttons to the Hotspot Editor page: 1) \"New Image\" button to upload/select a new image, 2) \"Save\" button to save the current hotspot tags, 3) \"Clear\" button to clear all tags from the current image. These buttons should be styled consistently with the existing UI design system (brand colors, rounded corners, gradient-primary for primary actions). Place them in a logical location - likely in the toolbar or as a floating action bar.)"
     ]
   }
 }
