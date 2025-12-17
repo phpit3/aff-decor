@@ -1,14 +1,22 @@
 "use client";
 
-import { Camera } from "lucide-react";
+import { Camera, Home, FocusIcon, Compass } from "lucide-react";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 /**
  * Simple header toolbar with logo and user avatar
  */
+const navItems = [
+  { href: "/", icon: Home, label: "Home" },
+  { href: "/hotspot", icon: FocusIcon, label: "Capture" },
+  { href: "/feeds", icon: Compass, label: "Discover" },
+];
+
 export function Toolbar() {
   const [isCompact, setIsCompact] = useState(false);
+  const pathname = usePathname();
 
   // Scroll detection with RAF throttling for performance
   useEffect(() => {
@@ -39,11 +47,35 @@ export function Toolbar() {
             <div className="w-7 h-7 sm:w-8 sm:h-8 gradient-primary rounded-lg flex items-center justify-center shadow-lg">
               <Camera className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
             </div>
-            <span className="text-base sm:text-lg font-bold gradient-text-primary">
+            <span className="text-base sm:text-lg font-bold gradient-text-primary hidden sm:inline">
               SpaceShare
             </span>
           </div>
         </Link>
+
+        {/* Quick Navigation Menu */}
+        <nav className="flex items-center gap-1 sm:gap-2">
+          {navItems.map(({ href, icon: Icon, label }) => {
+            const isActive = pathname === href;
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg sm:rounded-xl transition-all duration-200 ${
+                  isActive
+                    ? "gradient-primary text-white shadow-md"
+                    : "text-brand-secondary hover:text-brand-primary hover:bg-brand-light/30"
+                }`}
+                title={label}
+              >
+                <Icon className="w-4 h-4" />
+                <span className="text-xs sm:text-sm font-medium hidden sm:inline">
+                  {label}
+                </span>
+              </Link>
+            );
+          })}
+        </nav>
 
         {/* Right side: user avatar */}
         <div className="flex items-center gap-2">
