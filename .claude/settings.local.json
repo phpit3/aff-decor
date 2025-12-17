@@ -30,7 +30,8 @@
       "Bash(npm run typecheck:*)",
       "Bash(lsof:*)",
       "Skill(chrome-devtools)",
-      "Bash(node screenshot.js:*)"
+      "Bash(node screenshot.js:*)",
+      "Bash(npm ls:*)"
     ]
   }
 }
