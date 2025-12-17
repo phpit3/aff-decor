@@ -440,4 +440,525 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+
+  /* ============================================
+   * PREMIUM MARKER STYLES
+   * Beautiful, focused, easy-to-use hotspots
+   * ============================================ */
+
+  /* Outer soft glow - creates depth and visibility */
+  .marker-glow-outer {
+    @apply absolute rounded-full pointer-events-none;
+    width: 72px;
+    height: 72px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+      circle,
+      rgba(74, 197, 224, 0.25) 0%,
+      rgba(23, 127, 154, 0.15) 40%,
+      transparent 70%
+    );
+    filter: blur(8px);
+  }
+
+  /* Animated pulse rings */
+  .marker-pulse-ring {
+    @apply absolute rounded-full pointer-events-none;
+    width: 48px;
+    height: 48px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid rgba(74, 197, 224, 0.6);
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .marker-pulse-ring-1 {
+      animation: markerPulseRing 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    .marker-pulse-ring-2 {
+      animation: markerPulseRing 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite 1.25s;
+    }
+  }
+
+  @keyframes markerPulseRing {
+    0% {
+      transform: translate(-50%, -50%) scale(0.8);
+      opacity: 0.8;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  /* Inner glow halo */
+  .marker-glow-inner {
+    @apply absolute rounded-full pointer-events-none;
+    width: 56px;
+    height: 56px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+      circle,
+      rgba(74, 197, 224, 0.35) 0%,
+      transparent 60%
+    );
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .marker-glow-inner {
+      animation: markerGlowPulse 3s ease-in-out infinite;
+    }
+  }
+
+  @keyframes markerGlowPulse {
+    0%, 100% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0.7;
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1.15);
+      opacity: 1;
+    }
+  }
+
+  /* Main marker button - 48x48 touch target */
+  .marker-button {
+    @apply relative flex items-center justify-center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.3s ease;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .marker-button:focus-visible {
+    box-shadow: 0 0 0 3px rgba(74, 197, 224, 0.5),
+                0 0 0 6px rgba(74, 197, 224, 0.2);
+  }
+
+  /* Glass morphism background */
+  .marker-glass {
+    @apply absolute inset-0 rounded-full;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+  }
+
+  /* Gradient fill */
+  .marker-gradient-fill {
+    @apply absolute rounded-full;
+    inset: 4px;
+    background: linear-gradient(
+      135deg,
+      #5DD1E9 0%,
+      #4AC5E0 25%,
+      #177F9A 60%,
+      #19697D 100%
+    );
+    box-shadow:
+      0 4px 16px rgba(23, 127, 154, 0.4),
+      0 2px 8px rgba(0, 0, 0, 0.1),
+      inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  }
+
+  /* Icon container */
+  .marker-icon-container {
+    @apply relative z-10 flex items-center justify-center;
+  }
+
+  .marker-icon {
+    @apply text-white;
+    width: 20px;
+    height: 20px;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+    transition: transform 0.3s ease;
+  }
+
+  .marker-index {
+    @apply text-white font-bold text-sm;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Shine effect */
+  .marker-shine {
+    @apply absolute rounded-full overflow-hidden pointer-events-none;
+    inset: 4px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.4) 0%,
+      transparent 50%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  /* Hover state */
+  .group:hover .marker-button {
+    transform: scale(1.1);
+    box-shadow:
+      0 8px 24px rgba(23, 127, 154, 0.45),
+      0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .group:hover .marker-shine {
+    opacity: 1;
+  }
+
+  .group:hover .marker-icon {
+    transform: scale(1.1);
+  }
+
+  .group:hover .marker-glow-outer {
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+
+  /* Pressed state */
+  .marker-button-pressed {
+    transform: scale(0.95) !important;
+  }
+
+  /* Active/tooltip open state */
+  .marker-button-active {
+    box-shadow:
+      0 0 0 4px rgba(74, 197, 224, 0.3),
+      0 8px 24px rgba(23, 127, 154, 0.45);
+  }
+
+  .marker-button-active .marker-gradient-fill {
+    background: linear-gradient(
+      135deg,
+      #6DDAF0 0%,
+      #5DD1E9 25%,
+      #1A9DBA 60%,
+      #177F9A 100%
+    );
+  }
+
+  /* ============================================
+   * PREMIUM TOOLTIP STYLES
+   * Elegant, smooth, informative
+   * ============================================ */
+
+  /* Direction-based entrance animations */
+  .tooltip-enter-up {
+    animation: tooltipEnterUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  .tooltip-enter-down {
+    animation: tooltipEnterDown 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  .tooltip-enter-left {
+    animation: tooltipEnterLeft 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  .tooltip-enter-right {
+    animation: tooltipEnterRight 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  @keyframes tooltipEnterUp {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(12px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+  }
+
+  @keyframes tooltipEnterDown {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-12px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+  }
+
+  @keyframes tooltipEnterLeft {
+    from {
+      opacity: 0;
+      transform: translateY(-50%) translateX(12px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0) scale(1);
+    }
+  }
+
+  @keyframes tooltipEnterRight {
+    from {
+      opacity: 0;
+      transform: translateY(-50%) translateX(-12px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0) scale(1);
+    }
+  }
+
+  /* Simple tooltip card (no product info) */
+  .tooltip-simple-card {
+    @apply flex items-center px-4 py-3 rounded-2xl;
+    background: linear-gradient(
+      145deg,
+      rgba(23, 127, 154, 0.95) 0%,
+      rgba(15, 91, 110, 0.95) 100%
+    );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.25),
+      0 4px 16px rgba(23, 127, 154, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    min-height: 48px;
+  }
+
+  /* Simple tooltip action buttons */
+  .tooltip-action-btn {
+    @apply flex items-center justify-center rounded-lg text-white/80;
+    width: 36px;
+    height: 36px;
+    transition: all 0.2s ease;
+    touch-action: manipulation;
+  }
+
+  .tooltip-action-btn-edit:hover {
+    @apply bg-white/20 text-white;
+  }
+
+  .tooltip-action-btn-delete {
+    @apply text-red-300;
+  }
+
+  .tooltip-action-btn-delete:hover {
+    @apply bg-red-500 text-white;
+  }
+
+  .tooltip-action-btn:active {
+    transform: scale(0.92);
+  }
+
+  /* Simple tooltip arrow */
+  .tooltip-arrow-simple {
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(
+      135deg,
+      rgba(23, 127, 154, 0.95) 0%,
+      rgba(15, 91, 110, 0.95) 100%
+    );
+    border-radius: 2px;
+    box-shadow: -2px -2px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Product tooltip card */
+  .tooltip-product-card {
+    @apply bg-white rounded-2xl overflow-hidden;
+    width: 260px;
+    box-shadow:
+      0 16px 48px rgba(0, 0, 0, 0.18),
+      0 8px 24px rgba(0, 0, 0, 0.1),
+      0 4px 12px rgba(0, 0, 0, 0.06),
+      0 0 0 1px rgba(0, 0, 0, 0.04);
+  }
+
+  @media (min-width: 768px) {
+    .tooltip-product-card {
+      width: 280px;
+    }
+  }
+
+  /* Card header */
+  .tooltip-card-header {
+    @apply flex gap-3 p-3;
+    background: linear-gradient(
+      180deg,
+      rgba(248, 253, 254, 0.8) 0%,
+      rgba(255, 255, 255, 0.4) 100%
+    );
+  }
+
+  /* Thumbnail wrapper */
+  .tooltip-thumbnail-wrapper {
+    @apply relative flex-shrink-0 rounded-xl overflow-hidden;
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    box-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.08),
+      inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+  }
+
+  .tooltip-thumbnail-image {
+    @apply w-full h-full object-cover;
+    transition: transform 0.3s ease;
+  }
+
+  .tooltip-product-card:hover .tooltip-thumbnail-image {
+    transform: scale(1.05);
+  }
+
+  .tooltip-thumbnail-placeholder {
+    @apply w-full h-full flex items-center justify-center;
+  }
+
+  /* Platform badge on thumbnail */
+  .tooltip-platform-badge {
+    @apply absolute bottom-1 right-1 flex items-center justify-center rounded-md text-[9px] font-bold;
+    width: 18px;
+    height: 18px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Product details */
+  .tooltip-product-details {
+    @apply flex-1 min-w-0 flex flex-col justify-center gap-0.5;
+  }
+
+  .tooltip-platform-tag {
+    @apply self-start px-1.5 py-0.5 rounded text-[9px] font-semibold;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .tooltip-product-title {
+    @apply font-semibold text-slate-800 line-clamp-2 leading-snug;
+    font-size: 13px;
+  }
+
+  .tooltip-product-description {
+    @apply text-slate-500 line-clamp-1;
+    font-size: 11px;
+  }
+
+  .tooltip-product-price {
+    @apply font-bold text-teal-600;
+    font-size: 15px;
+    background: linear-gradient(135deg, #177F9A 0%, #4AC5E0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Card footer */
+  .tooltip-card-footer {
+    @apply flex items-center justify-between px-3 py-2.5;
+    background: linear-gradient(
+      180deg,
+      rgba(248, 253, 254, 0.5) 0%,
+      rgba(212, 244, 251, 0.3) 100%
+    );
+    border-top: 1px solid rgba(0, 0, 0, 0.04);
+  }
+
+  /* CTA Button */
+  .tooltip-cta-button {
+    @apply inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white rounded-xl;
+    background: linear-gradient(135deg, #4AC5E0 0%, #177F9A 60%, #19697D 100%);
+    background-size: 200% 200%;
+    box-shadow:
+      0 4px 12px rgba(23, 127, 154, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.25s ease;
+    min-height: 40px;
+  }
+
+  @media (min-width: 768px) {
+    .tooltip-cta-button {
+      @apply px-2.5 py-1.5;
+      min-height: 36px;
+    }
+  }
+
+  .tooltip-cta-button:hover {
+    background-position: 100% 100%;
+    box-shadow:
+      0 6px 20px rgba(23, 127, 154, 0.45),
+      0 0 20px rgba(74, 197, 224, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+  }
+
+  .tooltip-cta-button:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* No link state */
+  .tooltip-no-link {
+    @apply inline-flex items-center gap-1.5 text-slate-400 text-xs;
+  }
+
+  /* Card action buttons */
+  .tooltip-action-btn-card {
+    @apply flex items-center justify-center rounded-xl text-slate-400;
+    width: 40px;
+    height: 40px;
+    transition: all 0.2s ease;
+    touch-action: manipulation;
+  }
+
+  @media (min-width: 768px) {
+    .tooltip-action-btn-card {
+      width: 36px;
+      height: 36px;
+    }
+  }
+
+  .tooltip-action-btn-card-edit:hover {
+    @apply text-teal-600 bg-teal-50;
+  }
+
+  .tooltip-action-btn-card-delete:hover {
+    @apply text-red-600 bg-red-50;
+  }
+
+  .tooltip-action-btn-card:active {
+    transform: scale(0.92);
+  }
+
+  /* Card arrow */
+  .tooltip-arrow-card {
+    width: 12px;
+    height: 12px;
+    background: white;
+    border-radius: 2px;
+    box-shadow:
+      -2px -2px 6px rgba(0, 0, 0, 0.06),
+      -1px -1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    .tooltip-enter-up,
+    .tooltip-enter-down,
+    .tooltip-enter-left,
+    .tooltip-enter-right {
+      animation: none;
+      opacity: 1;
+    }
+
+    .marker-pulse-ring {
+      display: none;
+    }
+
+    .marker-glow-inner {
+      animation: none;
+    }
+  }
 }

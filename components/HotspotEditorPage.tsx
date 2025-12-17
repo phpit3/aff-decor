@@ -1,0 +1,258 @@
+"use client";
+
+import { useCallback, useState, useEffect } from "react";
+import { Camera, FocusIcon } from "lucide-react";
+import { useImageTags } from "@/hooks/useImageTags";
+import { ImageUploader } from "@/components/ImageUploader";
+import { TaggableImage } from "@/components/TaggableImage";
+import { TagForm } from "@/components/TagForm";
+import { TagListPanel } from "@/components/TagListPanel";
+import { Toolbar } from "@/components/Toolbar";
+import { exportAsJson, importFromJson } from "@/lib/export";
+
+/**
+ * Feature card component for empty state
+ */
+function FeatureCard({
+  icon,
+  title,
+  description,
+}: {
+  icon: string;
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="feature-card-gradient rounded-xl p-4 text-center transition-all duration-300 hover:scale-[1.02]">
+      <div className="text-2xl mb-2">{icon}</div>
+      <h3 className="font-medium text-slate-700">{title}</h3>
+      <p className="text-sm text-slate-500 mt-1">{description}</p>
+    </div>
+  );
+}
+
+/**
+ * Hotspot Editor - Image tagging UI for product hotspots
+ */
+export function HotspotEditorPage() {
+  const {
+    image,
+    tags,
+    pendingTag,
+    editingId,
+    setNewImage,
+    startAddTag,
+    confirmTag,
+    cancelPendingTag,
+    startEditTag,
+    updateTag,
+    cancelEditTag,
+    deleteTag,
+    clearAll,
+    importData,
+  } = useImageTags();
+
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const checkDesktop = () => setIsDesktop(window.innerWidth >= 1024);
+    checkDesktop();
+    window.addEventListener("resize", checkDesktop);
+    return () => window.removeEventListener("resize", checkDesktop);
+  }, []);
+
+  const handleExport = useCallback(() => {
+    exportAsJson(image, tags);
+  }, [image, tags]);
+
+  const handleImport = useCallback(
+    async (file: File) => {
+      try {
+        const data = await importFromJson(file);
+        importData(data.image, data.tags);
+      } catch (error) {
+        alert(
+          `Import failed: ${
+            error instanceof Error ? error.message : "Unknown error"
+          }`
+        );
+      }
+    },
+    [importData]
+  );
+
+  const handleNewImage = useCallback(() => {
+    if (
+      tags.length > 0 &&
+      !window.confirm("This will clear existing tags. Continue?")
+    ) {
+      return;
+    }
+    document.getElementById("image-file-input")?.click();
+  }, [tags.length]);
+
+  const handleEditFromPanel = useCallback(
+    (id: string) => {
+      startEditTag(id);
+    },
+    [startEditTag]
+  );
+
+  const handleDeleteFromPanel = useCallback(
+    (id: string) => {
+      if (window.confirm("Xoa tag nay?")) {
+        deleteTag(id);
+      }
+    },
+    [deleteTag]
+  );
+
+  const editingTag = editingId ? tags.find((t) => t.id === editingId) : null;
+
+  return (
+    <div className="min-h-screen flex flex-col bg-gradient-enhanced">
+      {/* Sticky header */}
+      <Toolbar
+        onExport={handleExport}
+        onImport={handleImport}
+        onClear={clearAll}
+        onNewImage={handleNewImage}
+        hasData={!!image || tags.length > 0}
+        tagCount={tags.length}
+      />
+
+      {/* Page Header - Hero Section */}
+      <div className="text-center pt-8 pb-4 px-4">
+        {/* Badge */}
+        <div className="inline-flex items-center gap-2 px-4 py-2 bg-brand-light/30 rounded-full mb-4">
+          <FocusIcon className="w-4 h-4 text-brand-primary" />
+          <span className="text-brand-primary font-medium text-sm">
+            Capture Space
+          </span>
+        </div>
+        {/* Main Title */}
+        <h1 className="text-4xl md:text-5xl font-bold text-brand-dark mb-3">
+          Tag. Share. Earn.
+        </h1>
+        {/* Description */}
+        <p className="text-brand-secondary text-lg max-w-xl mx-auto">
+          Easily mark your favorite items in any image. Add prices and affiliate
+          links to create a shoppable experience for your followers instantly
+        </p>
+      </div>
+
+      {/* Main content area with sidebar */}
+      <div className="flex-1 flex overflow-hidden gap-0 lg:gap-6">
+        {/* Main content - grows to fill space */}
+        <main className="flex-1 w-full overflow-y-auto p-4 md:px-4 md:pb-8">
+          <div className="max-w-5xl mx-auto flex justify-center">
+            {!image ? (
+              // Empty state with uploader
+              <div className="motion-safe:animate-fade-in">
+                <div className="max-w-full mx-auto mt-4 md:mt-8">
+                  <ImageUploader onImageSelect={setNewImage} />
+                </div>
+
+                {/* Feature hints */}
+                <div className="max-w-2xl mx-auto lg:mx-0 mt-8 md:mt-10 lg:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <FeatureCard
+                    icon="📍"
+                    title="Tag Your Essentials"
+                    description="Tap anywhere on your image to pin products. Add prices and links to create a seamless shopping experience"
+                  />
+                  <FeatureCard
+                    icon="📱"
+                    title="Precision on Every Screen"
+                    description="Tag with ease on any device. Pinch to zoom for detail, tap to tag with perfect accuracy"
+                  />
+                  <FeatureCard
+                    icon="💾"
+                    title="Smart Library Management"
+                    description="Save and manage your tagged setups in a personal library. Access and update your product data anytime, anywhere"
+                  />
+                </div>
+              </div>
+            ) : (
+              // Image tagging view
+              <div className="flex gap-4 mt-4 md:mt-8">
+                <div className="motion-safe:animate-fade-in lg:max-w-4xl">
+                  <p className="text-sm text-slate-500 mb-3 lg:mb-4">
+                    Click anywhere on your photo to tag a product
+                  </p>
+
+                  <div className="relative">
+                    <TaggableImage
+                      src={image}
+                      tags={tags}
+                      pendingPosition={pendingTag}
+                      onAddTag={startAddTag}
+                      onEditTag={startEditTag}
+                      onDeleteTag={deleteTag}
+                    />
+
+                    {/* New tag form */}
+                    {pendingTag && (
+                      <TagForm
+                        position={pendingTag}
+                        onSubmit={confirmTag}
+                        onCancel={cancelPendingTag}
+                      />
+                    )}
+
+                    {/* Edit tag form */}
+                    {editingTag && (
+                      <TagForm
+                        initialValue={editingTag.label}
+                        initialProduct={editingTag.product}
+                        position={{ x: editingTag.x, y: editingTag.y }}
+                        onSubmit={(label, product) =>
+                          updateTag(editingTag.id, label, product)
+                        }
+                        onCancel={cancelEditTag}
+                      />
+                    )}
+                  </div>
+                </div>
+                {/* Tag List Sidebar - Desktop only when image exists */}
+                {image && isDesktop && (
+                  <TagListPanel
+                    tags={tags}
+                    onEdit={handleEditFromPanel}
+                    onDelete={handleDeleteFromPanel}
+                  />
+                )}
+              </div>
+            )}
+          </div>
+        </main>
+      </div>
+      {/* Mobile Tag List Panel - shows toggle button and bottom sheet */}
+      {image && !isDesktop && (
+        <TagListPanel
+          tags={tags}
+          onEdit={handleEditFromPanel}
+          onDelete={handleDeleteFromPanel}
+        />
+      )}
+      {/* Footer - Light & Minimal */}
+      <footer className="border-t border-brand-light/30 bg-white/50 backdrop-blur-sm py-4 px-6">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+          {/* Logo + Brand */}
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 gradient-primary rounded-md flex items-center justify-center">
+              <Camera className="w-3.5 h-3.5 text-white" />
+            </div>
+            <span className="text-sm font-medium text-brand-secondary">
+              SpaceShare
+            </span>
+          </div>
+
+          {/* Copyright */}
+          <span className="text-xs text-slate-400">
+            © 2025 SpaceShare. All rights reserved.
+          </span>
+        </div>
+      </footer>
+    </div>
+  );
+}

@@ -13,13 +13,16 @@ interface MarkerProps {
   tag: ImageTag;
   onEdit: () => void;
   onDelete: () => void;
+  index?: number;
 }
 
 /**
- * Vibrant marker/hotspot with rich product tooltip
+ * Premium marker/hotspot with elegant glass morphism design
+ * Features: Multi-layer glow, smooth animations, large touch targets
  */
-export function Marker({ tag, onEdit, onDelete }: MarkerProps) {
+export function Marker({ tag, onEdit, onDelete, index }: MarkerProps) {
   const [showTooltip, setShowTooltip] = useState(false);
+  const [isPressed, setIsPressed] = useState(false);
   const hideTimeoutRef = useRef<number | null>(null);
 
   // Smart tooltip positioning based on marker location
@@ -48,9 +51,10 @@ export function Marker({ tag, onEdit, onDelete }: MarkerProps) {
   // Hide tooltip with delay to allow clicking buttons
   const handleMouseLeave = useCallback(() => {
     clearHideTimeout();
+    setIsPressed(false);
     hideTimeoutRef.current = window.setTimeout(() => {
       setShowTooltip(false);
-    }, 150);
+    }, 200);
   }, [clearHideTimeout]);
 
   const handleClick = useCallback(
@@ -80,6 +84,19 @@ export function Marker({ tag, onEdit, onDelete }: MarkerProps) {
 
   const handleTouchStart = useCallback((e: TouchEvent) => {
     e.stopPropagation();
+    setIsPressed(true);
+  }, []);
+
+  const handleTouchEnd = useCallback(() => {
+    setIsPressed(false);
+  }, []);
+
+  const handleMouseDown = useCallback(() => {
+    setIsPressed(true);
+  }, []);
+
+  const handleMouseUp = useCallback(() => {
+    setIsPressed(false);
   }, []);
 
   return (
@@ -89,40 +106,63 @@ export function Marker({ tag, onEdit, onDelete }: MarkerProps) {
       style={{ left: `${tag.x}%`, top: `${tag.y}%` }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onMouseDown={handleMouseDown}
+      onMouseUp={handleMouseUp}
       onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
       onClick={handleClick}
     >
-      {/* Product link marker - shopping tag style */}
-      <div className="relative pointer-events-none">
-        {/* Glow effect */}
-        <div
-          className="absolute -inset-1 rounded-full motion-safe:animate-glow-pulse opacity-50 pointer-events-none"
-          style={{
-            background: 'radial-gradient(circle, rgba(74,197,224,0.6) 0%, transparent 70%)',
-          }}
-        />
-        {/* Clickable marker */}
-        <div className="relative transition-transform duration-200 group-hover:scale-110 pointer-events-auto">
-          {/* Circular badge with shopping bag icon */}
-          <div className="w-7 h-7 md:w-9 md:h-9 rounded-full bg-gradient-to-br from-teal-400 via-teal-500 to-teal-600 border-2 border-white shadow-lg flex items-center justify-center">
-            <svg
-              className="w-4 h-4 md:w-5 md:h-5 text-white"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-            >
-              {/* Shopping bag icon */}
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"
-              />
-            </svg>
+      {/* Premium marker with layered effects */}
+      <div className="relative">
+        {/* Layer 1: Outer soft glow - creates depth */}
+        <div className="marker-glow-outer" />
+
+        {/* Layer 2: Animated pulse rings */}
+        <div className="marker-pulse-ring marker-pulse-ring-1" />
+        <div className="marker-pulse-ring marker-pulse-ring-2" />
+
+        {/* Layer 3: Inner glow halo */}
+        <div className="marker-glow-inner" />
+
+        {/* Layer 4: Main marker button - large touch target (48x48) */}
+        <button
+          type="button"
+          className={`marker-button ${isPressed ? 'marker-button-pressed' : ''} ${showTooltip ? 'marker-button-active' : ''}`}
+          aria-label={`View product: ${tag.label}`}
+          aria-expanded={showTooltip}
+        >
+          {/* Glass morphism background */}
+          <div className="marker-glass" />
+
+          {/* Gradient fill */}
+          <div className="marker-gradient-fill" />
+
+          {/* Icon container */}
+          <div className="marker-icon-container">
+            {/* Show index number if provided, otherwise show shopping icon */}
+            {typeof index === 'number' ? (
+              <span className="marker-index">{index + 1}</span>
+            ) : (
+              <svg
+                className="marker-icon"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2.5}
+              >
+                {/* Plus icon for adding/viewing product */}
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 4.5v15m7.5-7.5h-15"
+                />
+              </svg>
+            )}
           </div>
-        </div>
-        {/* Pulse ring */}
-        <div className="absolute inset-0 w-7 h-7 md:w-9 md:h-9 rounded-full bg-teal-500/30 animate-ping pointer-events-none" />
+
+          {/* Shine effect on hover */}
+          <div className="marker-shine" />
+        </button>
       </div>
 
       {/* Rich Product Tooltip */}
