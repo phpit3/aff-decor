@@ -1,4 +1,5 @@
 import { useCallback } from "react";
+import { Camera } from "lucide-react";
 import { useImageTags } from "../hooks/useImageTags";
 import { ImageUploader } from "../components/ImageUploader";
 import { TaggableImage } from "../components/TaggableImage";
@@ -59,7 +60,9 @@ export function HotspotEditorPage() {
         importData(data.image, data.tags);
       } catch (error) {
         alert(
-          `Import failed: ${error instanceof Error ? error.message : "Unknown error"}`
+          `Import failed: ${
+            error instanceof Error ? error.message : "Unknown error"
+          }`
         );
       }
     },
@@ -67,7 +70,10 @@ export function HotspotEditorPage() {
   );
 
   const handleNewImage = useCallback(() => {
-    if (tags.length > 0 && !window.confirm("This will clear existing tags. Continue?")) {
+    if (
+      tags.length > 0 &&
+      !window.confirm("This will clear existing tags. Continue?")
+    ) {
       return;
     }
     document.getElementById("image-file-input")?.click();
@@ -150,7 +156,9 @@ export function HotspotEditorPage() {
                   initialValue={editingTag.label}
                   initialProduct={editingTag.product}
                   position={{ x: editingTag.x, y: editingTag.y }}
-                  onSubmit={(label, product) => updateTag(editingTag.id, label, product)}
+                  onSubmit={(label, product) =>
+                    updateTag(editingTag.id, label, product)
+                  }
                   onCancel={cancelEditTag}
                 />
               )}
@@ -159,9 +167,24 @@ export function HotspotEditorPage() {
         )}
       </main>
 
-      {/* Footer - seamless gradient transition */}
-      <footer className="footer-gradient border-t border-teal-100/30 py-4 text-center text-xs text-slate-500">
-        SpaceShare - Image Tagging Tool
+      {/* Footer - Light & Minimal */}
+      <footer className="border-t border-brand-light/30 bg-white/50 backdrop-blur-sm py-4 px-6">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+          {/* Logo + Brand */}
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 gradient-primary rounded-md flex items-center justify-center">
+              <Camera className="w-3.5 h-3.5 text-white" />
+            </div>
+            <span className="text-sm font-medium text-brand-secondary">
+              SpaceShare
+            </span>
+          </div>
+
+          {/* Copyright */}
+          <span className="text-xs text-slate-400">
+            © 2025 SpaceShare. All rights reserved.
+          </span>
+        </div>
       </footer>
     </div>
   );

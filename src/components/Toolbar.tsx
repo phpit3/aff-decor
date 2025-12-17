@@ -104,10 +104,10 @@ export function Toolbar({
             className={`w-auto transition-all duration-300 ${isCompact ? "h-7" : "h-9"}`}
           /> */}
           <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-teal-600 to-teal-700 rounded-lg flex items-center justify-center shadow-lg">
+            <div className="w-8 h-8 gradient-primary rounded-lg flex items-center justify-center shadow-lg">
               <Camera className="w-5 h-5 text-white" />
             </div>
-            <span className="text-lg font-bold bg-gradient-to-r from-teal-700 to-teal-600 bg-clip-text text-transparent">
+            <span className="text-lg font-bold gradient-text-primary">
               SpaceShare
             </span>
           </div>
