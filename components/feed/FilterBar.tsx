@@ -29,8 +29,8 @@ interface FilterBarProps {
 
 export default function FilterBar({ selectedCategory, onSelectCategory }: FilterBarProps) {
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-2">
-      <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide">
+    <div className="bg-white/80 backdrop-blur-sm rounded-xl sm:rounded-2xl shadow-sm border border-brand-light/30 p-1.5 sm:p-2">
+      <div className="flex items-center gap-1 sm:gap-2 overflow-x-auto scrollbar-hide pb-0.5 -mb-0.5">
         {categories.map((category) => {
           const Icon = category.icon;
           const isActive = selectedCategory === category.value;
@@ -42,22 +42,28 @@ export default function FilterBar({ selectedCategory, onSelectCategory }: Filter
               size="sm"
               onClick={() => onSelectCategory(category.value)}
               className={cn(
-                "rounded-xl whitespace-nowrap transition-all relative overflow-hidden",
+                "rounded-lg sm:rounded-xl whitespace-nowrap transition-all relative overflow-hidden",
+                "min-h-[36px] sm:min-h-[40px] px-2.5 sm:px-3 text-xs sm:text-sm",
+                "touch-manipulation flex-shrink-0",
                 isActive
-                  ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md"
-                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                  ? "gradient-primary text-white shadow-md hover:shadow-lg"
+                  : "text-brand-secondary hover:text-brand-primary hover:bg-brand-light/20"
               )}
             >
               {isActive && (
                 <motion.div
                   layoutId="activeCategory"
-                  className="absolute inset-0 bg-gradient-to-r from-indigo-600 to-violet-600"
+                  className="absolute inset-0 gradient-primary"
                   transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                 />
               )}
-              <span className="relative flex items-center gap-2">
-                <Icon className="w-4 h-4" />
-                {category.label}
+              <span className="relative flex items-center gap-1.5 sm:gap-2">
+                <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <span className="hidden xs:inline sm:inline">{category.label}</span>
+                {/* Show only icon on very small screens for some categories */}
+                <span className="xs:hidden sm:hidden">
+                  {category.value === "all" ? "All" : ""}
+                </span>
               </span>
             </Button>
           );

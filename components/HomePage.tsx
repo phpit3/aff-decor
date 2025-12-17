@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import {
   Camera,
@@ -184,7 +184,10 @@ export function HomePage() {
                 Start Sharing Now
                 <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1.5 transition-transform duration-300" />
               </button>
-              <button className="border-2 border-brand-primary text-brand-primary hover:bg-brand-primary/5 px-6 sm:px-10 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg transition-all duration-300 active:scale-95 w-full sm:w-auto">
+              <button
+                className="border-2 border-brand-primary text-brand-primary hover:bg-brand-primary/5 px-6 sm:px-10 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg transition-all duration-300 active:scale-95 w-full sm:w-auto"
+                onClick={() => router.push("/feeds")}
+              >
                 See How It Works
               </button>
             </div>
@@ -231,8 +234,7 @@ export function HomePage() {
             }`}
           >
             <h2 className="text-6xl font-black text-brand-dark mb-6">
-              Three Steps to{" "}
-              <span className="gradient-text-primary">Earn</span>
+              Three Steps to <span className="gradient-text-primary">Earn</span>
             </h2>
             <p className="text-xl text-brand-secondary">
               Simple, intuitive, powerful
@@ -558,10 +560,7 @@ export function HomePage() {
       </section>
 
       {/* CTA Section - Redesigned with floating elements */}
-      <section
-        ref={ctaRef}
-        className="relative py-24 px-6 overflow-hidden"
-      >
+      <section ref={ctaRef} className="relative py-24 px-6 overflow-hidden">
         <div className="max-w-6xl mx-auto">
           <div
             className={`relative rounded-[2rem] overflow-hidden transition-all duration-700 ${
