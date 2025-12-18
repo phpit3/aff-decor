@@ -41,20 +41,47 @@ export function Toolbar() {
           isCompact ? "px-3 sm:px-4 py-2" : "px-4 sm:px-6 py-3"
         }`}
       >
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 sm:gap-3">
-          <div className="flex items-center space-x-2">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 gradient-primary rounded-lg flex items-center justify-center shadow-lg">
-              <Camera className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+        {/* Logo & Quick Navigation Menu */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center space-x-2">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 gradient-primary rounded-lg flex items-center justify-center shadow-lg">
+                <Camera className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+              </div>
+              <span className="text-base sm:text-lg font-bold gradient-text-primary hidden sm:inline">
+                SpaceShare
+              </span>
             </div>
-            <span className="text-base sm:text-lg font-bold gradient-text-primary hidden sm:inline">
-              SpaceShare
-            </span>
-          </div>
-        </Link>
+          </Link>
+
+          {/* Quick Navigation Menu */}
+          <nav className="flex items-center gap-1 sm:gap-2">
+            {navItems.map(({ href, icon: Icon, label }) => {
+              const isActive = pathname === href;
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg sm:rounded-xl transition-all duration-200 ${
+                    isActive
+                      ? "gradient-primary text-white shadow-md"
+                      : "text-brand-secondary hover:text-brand-primary hover:bg-brand-light/30"
+                  }`}
+                  title={label}
+                >
+                  <Icon className="w-4 h-4" />
+                  <span className="text-xs sm:text-sm font-medium hidden sm:inline">
+                    {label}
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
 
         {/* Quick Navigation Menu */}
-        <nav className="flex items-center gap-1 sm:gap-2">
+        {/* <nav className="flex items-center gap-1 sm:gap-2">
           {navItems.map(({ href, icon: Icon, label }) => {
             const isActive = pathname === href;
             return (
@@ -75,7 +102,7 @@ export function Toolbar() {
               </Link>
             );
           })}
-        </nav>
+        </nav> */}
 
         {/* Right side: user avatar */}
         <div className="flex items-center gap-2">
