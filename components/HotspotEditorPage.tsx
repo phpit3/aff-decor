@@ -7,13 +7,14 @@ import {
   useRef,
   type ChangeEvent,
 } from "react";
-import { Camera, FocusIcon, ImagePlus, Download, Trash2 } from "lucide-react";
+import { Camera, FocusIcon, ImagePlus, Download, Trash2, FileEdit, Check } from "lucide-react";
 import { useImageTags } from "@/hooks/useImageTags";
 import { ImageUploader } from "@/components/ImageUploader";
 import { TaggableImage } from "@/components/TaggableImage";
 import { TagForm } from "@/components/TagForm";
 import { TagListPanel } from "@/components/TagListPanel";
 import { Toolbar } from "@/components/Toolbar";
+import { SpaceDetailsForm, type SpaceDetails } from "@/components/SpaceDetailsForm";
 import { exportAsJson, importFromJson } from "@/lib/export";
 
 /**
@@ -59,6 +60,8 @@ export function HotspotEditorPage() {
   } = useImageTags();
 
   const [isDesktop, setIsDesktop] = useState(false);
+  const [spaceDetails, setSpaceDetails] = useState<SpaceDetails | null>(null);
+  const [showDetailsForm, setShowDetailsForm] = useState(false);
   const importInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -69,8 +72,13 @@ export function HotspotEditorPage() {
   }, []);
 
   const handleExport = useCallback(() => {
-    exportAsJson(image, tags);
-  }, [image, tags]);
+    exportAsJson(image, tags, spaceDetails || undefined);
+  }, [image, tags, spaceDetails]);
+
+  const handleSaveSpaceDetails = useCallback((data: SpaceDetails) => {
+    setSpaceDetails(data);
+    setShowDetailsForm(false);
+  }, []);
 
   const handleImportChange = useCallback(
     async (event: ChangeEvent<HTMLInputElement>) => {
@@ -80,6 +88,10 @@ export function HotspotEditorPage() {
       try {
         const data = await importFromJson(file);
         importData(data.image, data.tags);
+        // Load space details if available (v2 format)
+        if (data.space) {
+          setSpaceDetails(data.space);
+        }
       } catch (error) {
         alert(
           `Import failed: ${
@@ -228,22 +240,44 @@ export function HotspotEditorPage() {
 
                   {/* Action Buttons - Below Image */}
                   <div className="flex flex-wrap items-center justify-center gap-3 mt-4 pt-4 border-t border-brand-light/30">
-                    {/* New Image */}
+                    {/* New Image - Secondary */}
                     <button
                       onClick={handleNewImage}
-                      className="btn-secondary flex items-center gap-2 px-4 py-2.5 rounded-xl"
+                      className="btn-secondary flex items-center gap-2 rounded-xl"
                     >
                       <ImagePlus className="w-4 h-4" />
-                      <span className="text-sm font-medium">New Image</span>
+                      <span>New Image</span>
                     </button>
 
-                    {/* Save/Export */}
+                    {/* Add/Edit Details - Outlined with indicator */}
+                    <button
+                      onClick={() => setShowDetailsForm(true)}
+                      className={`group flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all border-2 ${
+                        spaceDetails
+                          ? "border-brand-primary bg-brand-light/30 text-brand-primary hover:bg-brand-light/50"
+                          : "border-dashed border-brand-primary/50 text-brand-primary hover:border-brand-primary hover:bg-brand-light/20"
+                      } active:scale-[0.98]`}
+                    >
+                      {spaceDetails ? (
+                        <>
+                          <Check className="w-4 h-4" />
+                          <span>Edit Details</span>
+                        </>
+                      ) : (
+                        <>
+                          <FileEdit className="w-4 h-4" />
+                          <span>Add Details</span>
+                        </>
+                      )}
+                    </button>
+
+                    {/* Save/Export - Primary CTA */}
                     <button
                       onClick={handleExport}
                       disabled={!hasData}
-                      className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                      className={`group relative flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all overflow-hidden ${
                         hasData
-                          ? "btn-primary"
+                          ? "btn-primary hover:scale-[1.02] active:scale-[0.98]"
                           : "bg-slate-100 text-slate-400 cursor-not-allowed"
                       }`}
                     >
@@ -255,10 +289,10 @@ export function HotspotEditorPage() {
                     <button
                       onClick={handleClear}
                       disabled={tags.length === 0}
-                      className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                      className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all ${
                         tags.length > 0
-                          ? "bg-red-50 text-red-600 hover:bg-red-100 active:scale-95"
-                          : "bg-slate-100 text-slate-400 cursor-not-allowed"
+                          ? "text-slate-500 hover:text-red-600 hover:bg-red-50 active:scale-[0.98]"
+                          : "text-slate-300 cursor-not-allowed"
                       }`}
                     >
                       <Trash2 className="w-4 h-4" />
@@ -272,6 +306,42 @@ export function HotspotEditorPage() {
                       </span>
                     )}
                   </div>
+
+                  {/* Space Details Preview */}
+                  {spaceDetails && (
+                    <div className="mt-3 p-3 bg-white/80 rounded-xl border border-brand-light/30">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex-1 min-w-0">
+                          <h3 className="text-sm font-semibold text-brand-dark truncate">
+                            {spaceDetails.title}
+                          </h3>
+                          {spaceDetails.description && (
+                            <p className="text-xs text-brand-secondary line-clamp-1 mt-0.5">
+                              {spaceDetails.description}
+                            </p>
+                          )}
+                          <div className="flex items-center gap-2 mt-1.5">
+                            {spaceDetails.author_name && (
+                              <span className="text-[10px] text-slate-500">
+                                by {spaceDetails.author_name}
+                              </span>
+                            )}
+                            {spaceDetails.category && (
+                              <span className="text-[10px] px-2 py-0.5 bg-brand-light/50 text-brand-primary rounded-full">
+                                {spaceDetails.category.replace("_", " ")}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <button
+                          onClick={() => setShowDetailsForm(true)}
+                          className="text-xs text-brand-primary hover:underline flex-shrink-0"
+                        >
+                          Edit
+                        </button>
+                      </div>
+                    </div>
+                  )}
 
                   {/* Hidden file input for import */}
                   <input
@@ -303,6 +373,15 @@ export function HotspotEditorPage() {
           onDelete={handleDeleteFromPanel}
         />
       )}
+
+      {/* Space Details Form */}
+      <SpaceDetailsForm
+        isOpen={showDetailsForm}
+        initialData={spaceDetails || undefined}
+        onSave={handleSaveSpaceDetails}
+        onClose={() => setShowDetailsForm(false)}
+      />
+
       {/* Footer - Light & Minimal */}
       <footer className="border-t border-brand-light/30 bg-white/50 backdrop-blur-sm py-4 px-6">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
