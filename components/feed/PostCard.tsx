@@ -8,43 +8,14 @@ import {
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
 import { cn } from "@/lib/utils";
-
-interface ProductTag {
-  id: string;
-  x: number;
-  y: number;
-  product_name: string;
-  price?: number;
-  currency?: string;
-  description?: string;
-  product_url?: string;
-}
-
-interface Post {
-  id: string;
-  title?: string;
-  description?: string;
-  image_url: string;
-  author_name?: string;
-  category?: string;
-  likes?: number;
-  views?: number;
-  tags?: ProductTag[];
-}
+import Link from "next/link";
+import type { Post, ProductTag } from "@/lib/mock-data";
+import { getCurrencySymbol } from "@/lib/mock-data";
 
 interface PostCardProps {
   post: Post;
   onLike?: (postId: string, liked: boolean) => void;
 }
-
-const currencySymbols: Record<string, string> = {
-  USD: "$",
-  EUR: "€",
-  GBP: "£",
-  JPY: "¥",
-  CAD: "C$",
-  AUD: "A$",
-};
 
 const ProductTagPopover = ({ tag }: { tag: ProductTag }) => {
   return (
@@ -56,14 +27,14 @@ const ProductTagPopover = ({ tag }: { tag: ProductTag }) => {
               {tag.product_name}
             </h4>
             {tag.price && (
-              <p className="text-lg font-bold text-indigo-600">
-                {tag.currency ? currencySymbols[tag.currency] || "$" : "$"}
+              <p className="text-lg font-bold text-brand-primary">
+                {getCurrencySymbol(tag.currency)}
                 {tag.price.toFixed(2)}
               </p>
             )}
           </div>
-          <div className="w-10 h-10 rounded-lg bg-indigo-100 flex items-center justify-center flex-shrink-0">
-            <ShoppingBag className="w-5 h-5 text-indigo-600" />
+          <div className="w-10 h-10 rounded-lg bg-brand-light flex items-center justify-center flex-shrink-0">
+            <ShoppingBag className="w-5 h-5 text-brand-primary" />
           </div>
         </div>
 
@@ -80,7 +51,7 @@ const ProductTagPopover = ({ tag }: { tag: ProductTag }) => {
             rel="noopener noreferrer"
             className="block"
           >
-            <Button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl h-10">
+            <Button className="w-full gradient-primary hover:shadow-lg text-white rounded-xl h-10">
               <ExternalLink className="w-4 h-4 mr-2" />
               View Product
             </Button>
@@ -96,26 +67,29 @@ export default function PostCard({ post, onLike }: PostCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [hoveredTag, setHoveredTag] = useState<string | null>(null);
 
-  const handleLike = () => {
+  const handleLike = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
     setIsLiked(!isLiked);
     onLike?.(post.id, !isLiked);
   };
 
   return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.9 }}
-      whileHover={{ y: -8 }}
-      onHoverStart={() => setIsHovered(true)}
-      onHoverEnd={() => setIsHovered(false)}
-      className="relative group cursor-pointer overflow-hidden rounded-2xl"
-      style={{
-        breakInside: "avoid",
-        marginBottom: "1.5rem",
-      }}
-    >
+    <Link href={`/feeds/${post.id}`}>
+      <motion.div
+        layout
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.9 }}
+        whileHover={{ y: -8 }}
+        onHoverStart={() => setIsHovered(true)}
+        onHoverEnd={() => setIsHovered(false)}
+        className="relative group cursor-pointer overflow-hidden rounded-2xl"
+        style={{
+          breakInside: "avoid",
+          marginBottom: "1.5rem",
+        }}
+      >
       {/* Main Image */}
       <div className="relative overflow-hidden bg-slate-900">
         <motion.img
@@ -269,7 +243,8 @@ export default function PostCard({ post, onLike }: PostCardProps) {
             </motion.div>
           </div>
         )}
-      </div>
-    </motion.div>
+        </div>
+      </motion.div>
+    </Link>
   );
 }

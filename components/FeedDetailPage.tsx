@@ -1,0 +1,427 @@
+'use client';
+
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowLeft, Heart, Eye, ShoppingBag, Camera, Sparkles, ExternalLink } from 'lucide-react';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { Toolbar } from '@/components/Toolbar';
+import { getPostById, getCurrencySymbol } from '@/lib/mock-data';
+import type { ProductTag } from '@/lib/mock-data';
+import { cn } from '@/lib/utils';
+
+interface FeedDetailPageProps {
+  postId: string;
+}
+
+/**
+ * Impressive product card with hover effects and visual hierarchy
+ */
+function ImpressiveProductCard({
+  tag,
+  index,
+  isHighlighted,
+  onHover,
+  onLeave
+}: {
+  tag: ProductTag;
+  index: number;
+  isHighlighted: boolean;
+  onHover: () => void;
+  onLeave: () => void;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30, scale: 0.9 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{
+        delay: index * 0.1,
+        type: 'spring',
+        stiffness: 200,
+        damping: 20
+      }}
+      whileHover={{ y: -8, scale: 1.02 }}
+      onMouseEnter={onHover}
+      onMouseLeave={onLeave}
+      className={cn(
+        'relative bg-white rounded-2xl overflow-hidden transition-all duration-300',
+        'border-2 group cursor-pointer',
+        isHighlighted
+          ? 'border-brand-primary shadow-2xl shadow-brand-primary/20 ring-4 ring-brand-primary/10'
+          : 'border-brand-light/30 shadow-lg hover:shadow-xl hover:border-brand-primary/50'
+      )}
+    >
+      {/* Highlight indicator */}
+      {isHighlighted && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="absolute top-3 right-3 z-10"
+        >
+          <div className="w-3 h-3 bg-brand-primary rounded-full animate-pulse" />
+        </motion.div>
+      )}
+
+      {/* Product Image Placeholder with gradient */}
+      <div className="relative aspect-[4/3] bg-gradient-to-br from-brand-light/60 via-brand-light/30 to-white overflow-hidden">
+        <div className="absolute inset-0 flex items-center justify-center">
+          <motion.div
+            animate={{
+              scale: isHighlighted ? 1.1 : 1,
+              rotate: isHighlighted ? 5 : 0
+            }}
+            transition={{ type: 'spring', stiffness: 300 }}
+          >
+            <ShoppingBag className={cn(
+              "w-16 h-16 transition-colors duration-300",
+              isHighlighted ? "text-brand-primary" : "text-brand-primary/30"
+            )} />
+          </motion.div>
+        </div>
+
+        {/* Shimmer effect on hover */}
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+
+        {/* Price badge */}
+        {tag.price && (
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: index * 0.1 + 0.2 }}
+            className="absolute top-3 left-3 px-3 py-1.5 bg-white/95 backdrop-blur-sm rounded-full shadow-lg"
+          >
+            <span className="text-lg font-bold text-brand-primary">
+              {getCurrencySymbol(tag.currency)}{tag.price.toFixed(0)}
+            </span>
+          </motion.div>
+        )}
+      </div>
+
+      {/* Product Info */}
+      <div className="p-4 space-y-3">
+        <div>
+          <h3 className="font-bold text-brand-dark text-lg line-clamp-1 group-hover:text-brand-primary transition-colors">
+            {tag.product_name}
+          </h3>
+          {tag.description && (
+            <p className="text-sm text-brand-secondary line-clamp-2 mt-1">
+              {tag.description}
+            </p>
+          )}
+        </div>
+
+        {/* Shop Now Button */}
+        {tag.product_url && (
+          <a
+            href={tag.product_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              "w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-300",
+              isHighlighted
+                ? "gradient-primary text-white shadow-lg shadow-brand-primary/30"
+                : "bg-brand-light/50 text-brand-dark hover:gradient-primary hover:text-white hover:shadow-lg"
+            )}
+          >
+            <span>Shop Now</span>
+            <ExternalLink className="w-4 h-4" />
+          </a>
+        )}
+      </div>
+    </motion.div>
+  );
+}
+
+export function FeedDetailPage({ postId }: FeedDetailPageProps) {
+  const post = getPostById(postId);
+  const [isLiked, setIsLiked] = useState(false);
+  const [hoveredTagId, setHoveredTagId] = useState<string | null>(null);
+  const [hoveredProductId, setHoveredProductId] = useState<string | null>(null);
+
+  // Combine hover states - highlight when either image tag or product card is hovered
+  const activeTagId = hoveredTagId || hoveredProductId;
+
+  if (!post) {
+    notFound();
+  }
+
+  const handleLike = () => {
+    setIsLiked(!isLiked);
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-gradient-enhanced">
+      {/* Header */}
+      <Toolbar />
+
+      {/* Main Content */}
+      <main className="flex-1">
+        {/* Back Navigation - Full width */}
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+          >
+            <Link
+              href="/feeds"
+              className="inline-flex items-center gap-2 text-brand-secondary hover:text-brand-primary transition-colors group"
+            >
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+              <span className="text-sm font-medium">Back to Discover</span>
+            </Link>
+          </motion.div>
+        </div>
+
+        {/* Split Screen Layout */}
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
+
+            {/* Left Side - Hero Image (Sticky on desktop) */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.1 }}
+              className="lg:sticky lg:top-24 lg:self-start"
+            >
+              {/* Hero Image Container */}
+              <div className="relative rounded-2xl lg:rounded-3xl overflow-hidden shadow-2xl bg-slate-100">
+                <img
+                  src={post.image_url}
+                  alt={post.title || 'Post image'}
+                  className="w-full h-auto object-cover"
+                />
+
+                {/* Interactive Product Tags on Image */}
+                <AnimatePresence>
+                  {post.tags?.map((tag, idx) => {
+                    const isActive = activeTagId === tag.id;
+                    return (
+                      <motion.button
+                        key={tag.id}
+                        initial={{ scale: 0, opacity: 0 }}
+                        animate={{
+                          scale: isActive ? 1.3 : 1,
+                          opacity: 1,
+                        }}
+                        transition={{
+                          delay: 0.3 + idx * 0.1,
+                          type: 'spring',
+                          stiffness: 300,
+                        }}
+                        onMouseEnter={() => setHoveredTagId(tag.id)}
+                        onMouseLeave={() => setHoveredTagId(null)}
+                        className={cn(
+                          'absolute w-10 h-10 sm:w-12 sm:h-12 -ml-5 sm:-ml-6 -mt-5 sm:-mt-6 rounded-full flex items-center justify-center',
+                          'transition-all duration-300 backdrop-blur-md border-2',
+                          isActive
+                            ? 'bg-brand-primary border-white shadow-2xl shadow-brand-primary/50 z-20'
+                            : 'bg-white/60 border-white/80 shadow-xl hover:bg-white/90 z-10'
+                        )}
+                        style={{
+                          left: `${tag.x}%`,
+                          top: `${tag.y}%`,
+                        }}
+                      >
+                        <ShoppingBag
+                          className={cn(
+                            'w-4 h-4 sm:w-5 sm:h-5 transition-colors',
+                            isActive ? 'text-white' : 'text-brand-primary'
+                          )}
+                        />
+                        {/* Pulse ring when active */}
+                        {isActive && (
+                          <motion.div
+                            initial={{ scale: 1, opacity: 0.8 }}
+                            animate={{ scale: 2, opacity: 0 }}
+                            transition={{ duration: 1, repeat: Infinity }}
+                            className="absolute inset-0 rounded-full border-2 border-brand-primary"
+                          />
+                        )}
+                      </motion.button>
+                    );
+                  })}
+                </AnimatePresence>
+
+                {/* Category Badge */}
+                {post.category && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                    className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-sm text-brand-dark text-xs font-semibold uppercase tracking-wide shadow-lg"
+                  >
+                    {post.category.replace(/_/g, ' ')}
+                  </motion.div>
+                )}
+
+                {/* Gradient overlay at bottom */}
+                <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
+
+                {/* Post info overlay on image */}
+                <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 text-white">
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-sm font-bold border border-white/30">
+                      {post.author_name?.charAt(0) || 'A'}
+                    </div>
+                    <div>
+                      <p className="font-semibold">{post.author_name || 'Anonymous'}</p>
+                      <p className="text-xs text-white/80">Creator</p>
+                    </div>
+                  </div>
+                  {post.title && (
+                    <h1 className="text-xl sm:text-2xl font-bold mb-1 drop-shadow-lg">
+                      {post.title}
+                    </h1>
+                  )}
+                  {post.description && (
+                    <p className="text-sm text-white/90 line-clamp-2">
+                      {post.description}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {/* Stats below image */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="flex items-center gap-3 mt-4"
+              >
+                <button
+                  onClick={handleLike}
+                  className={cn(
+                    'flex items-center gap-2 px-4 py-2 rounded-full transition-all font-medium',
+                    isLiked
+                      ? 'bg-red-50 text-red-500'
+                      : 'bg-white/80 text-brand-secondary hover:text-red-500 hover:bg-red-50'
+                  )}
+                >
+                  <Heart className={cn('w-5 h-5', isLiked && 'fill-current')} />
+                  <span>{(post.likes || 0) + (isLiked ? 1 : 0)}</span>
+                </button>
+
+                <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 text-brand-secondary">
+                  <Eye className="w-5 h-5" />
+                  <span className="font-medium">{post.views || 0}</span>
+                </div>
+              </motion.div>
+            </motion.div>
+
+            {/* Right Side - Shop This Look (Primary Focus) */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.2 }}
+            >
+              {/* Shop This Look Header - Impressive */}
+              <div className="mb-6 sm:mb-8">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3 }}
+                  className="flex items-center gap-4 mb-3"
+                >
+                  <div className="relative">
+                    <div className="w-14 h-14 gradient-primary rounded-2xl flex items-center justify-center shadow-xl shadow-brand-primary/30">
+                      <ShoppingBag className="w-7 h-7 text-white" />
+                    </div>
+                    <motion.div
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
+                      className="absolute -top-1 -right-1"
+                    >
+                      <Sparkles className="w-5 h-5 text-yellow-400" />
+                    </motion.div>
+                  </div>
+                  <div>
+                    <h2 className="text-2xl sm:text-3xl font-black text-brand-dark">
+                      Shop this Look
+                    </h2>
+                    <p className="text-brand-secondary">
+                      {post.tags?.length || 0} curated product{post.tags?.length !== 1 ? 's' : ''} • Tap to explore
+                    </p>
+                  </div>
+                </motion.div>
+
+                {/* Interactive hint */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.5 }}
+                  className="flex items-center gap-2 text-sm text-brand-secondary bg-brand-light/30 rounded-full px-4 py-2 w-fit"
+                >
+                  <div className="w-2 h-2 bg-brand-primary rounded-full animate-pulse" />
+                  <span>Hover products to highlight on image</span>
+                </motion.div>
+              </div>
+
+              {/* Product Cards Grid */}
+              {post.tags && post.tags.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                  {post.tags.map((tag, idx) => (
+                    <ImpressiveProductCard
+                      key={tag.id}
+                      tag={tag}
+                      index={idx}
+                      isHighlighted={activeTagId === tag.id}
+                      onHover={() => setHoveredProductId(tag.id)}
+                      onLeave={() => setHoveredProductId(null)}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-12 bg-white/50 rounded-2xl">
+                  <ShoppingBag className="w-12 h-12 text-brand-primary/30 mx-auto mb-4" />
+                  <p className="text-brand-secondary">No products tagged in this look</p>
+                </div>
+              )}
+
+              {/* Call to action at bottom */}
+              {post.tags && post.tags.length > 0 && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.6 }}
+                  className="mt-8 p-6 bg-gradient-to-br from-brand-light/50 to-white rounded-2xl border border-brand-light/30"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-brand-primary/10 rounded-xl flex items-center justify-center">
+                      <Sparkles className="w-6 h-6 text-brand-primary" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-bold text-brand-dark">Love this style?</h3>
+                      <p className="text-sm text-brand-secondary">
+                        Save this look to your favorites and get notified about similar spaces
+                      </p>
+                    </div>
+                    <button className="px-5 py-2.5 gradient-primary text-white rounded-xl font-semibold text-sm hover:shadow-lg transition-shadow">
+                      Save Look
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </motion.div>
+          </div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="border-t border-brand-light/30 bg-white/50 backdrop-blur-sm py-3 sm:py-4 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-2">
+            <div className="w-5 h-5 sm:w-6 sm:h-6 gradient-primary rounded-md flex items-center justify-center">
+              <Camera className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white" />
+            </div>
+            <span className="text-xs sm:text-sm font-medium text-brand-secondary">
+              SpaceShare
+            </span>
+          </div>
+          <span className="text-[10px] sm:text-xs text-slate-400">
+            © 2025 SpaceShare. All rights reserved.
+          </span>
+        </div>
+      </footer>
+    </div>
+  );
+}

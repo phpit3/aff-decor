@@ -167,7 +167,7 @@ export function HotspotEditorPage() {
                 </div>
 
                 {/* Feature hints */}
-                <div className="max-w-2xl mx-auto lg:mx-0 mt-8 md:mt-10 lg:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="max-w-2xl mx-auto lg:mx-0 mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <FeatureCard
                     icon="📍"
                     title="Tag Your Essentials"
