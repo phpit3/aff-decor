@@ -14,6 +14,10 @@ import {
   X,
   ZoomIn,
   ZoomOut,
+  BookOpen,
+  Share2,
+  Copy,
+  Check,
 } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -428,12 +432,160 @@ function ImageLightbox({
   );
 }
 
+/**
+ * Story Drawer - Slide-out panel for full description
+ */
+function StoryDrawer({
+  isOpen,
+  onClose,
+  title,
+  description,
+  authorName,
+  category,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  title?: string;
+  description?: string;
+  authorName?: string;
+  category?: string;
+}) {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    if (isOpen) {
+      document.addEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "hidden";
+    }
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [isOpen, onClose]);
+
+  const handleShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: title || "Check out this space",
+          text: description?.slice(0, 100) || "",
+          url: window.location.href,
+        });
+      } catch { /* cancelled */ }
+    }
+  };
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch { /* fallback */ }
+  };
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm"
+          />
+          <motion.div
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ type: "spring", damping: 30, stiffness: 300 }}
+            className="fixed top-0 right-0 bottom-0 z-50 w-full sm:w-[400px] bg-white shadow-2xl"
+          >
+            <div className="sticky top-0 flex items-center justify-between px-5 py-4 bg-white border-b border-brand-light/30">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 gradient-primary rounded-xl flex items-center justify-center">
+                  <BookOpen className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h2 className="font-bold text-brand-dark">The Story</h2>
+                  <p className="text-xs text-brand-secondary">Behind this space</p>
+                </div>
+              </div>
+              <button
+                onClick={onClose}
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-brand-light/50 text-brand-secondary hover:bg-brand-light hover:text-brand-dark transition-all"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="overflow-y-auto h-[calc(100%-72px)] px-5 py-6 space-y-6">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-brand-primary to-brand-primary/70 flex items-center justify-center text-xl font-bold text-white shadow-lg">
+                  {authorName?.charAt(0) || "A"}
+                </div>
+                <div>
+                  <p className="font-semibold text-brand-dark text-lg">{authorName || "Anonymous"}</p>
+                  <p className="text-sm text-brand-secondary">Creator</p>
+                </div>
+              </div>
+
+              {title && <h3 className="text-2xl font-bold text-brand-dark leading-tight">{title}</h3>}
+
+              {category && (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-light/50 text-brand-primary text-sm font-medium">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  {category.replace(/_/g, " ")}
+                </span>
+              )}
+
+              {description && (
+                <div className="space-y-4">
+                  <div className="h-px bg-gradient-to-r from-transparent via-brand-light to-transparent" />
+                  <p className="text-brand-secondary leading-relaxed whitespace-pre-wrap">{description}</p>
+                  <div className="h-px bg-gradient-to-r from-transparent via-brand-light to-transparent" />
+                </div>
+              )}
+
+              <div className="space-y-3">
+                <p className="text-sm font-semibold text-brand-dark">Share this space</p>
+                <div className="flex gap-3">
+                  <button
+                    onClick={handleShare}
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-brand-light/50 hover:bg-brand-light text-brand-dark rounded-xl font-medium text-sm transition-colors"
+                  >
+                    <Share2 className="w-4 h-4" />
+                    <span>Share</span>
+                  </button>
+                  <button
+                    onClick={handleCopyLink}
+                    className={cn(
+                      "flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-medium text-sm transition-all",
+                      copied ? "bg-green-50 text-green-600" : "bg-brand-light/50 hover:bg-brand-light text-brand-dark"
+                    )}
+                  >
+                    {copied ? <><Check className="w-4 h-4" /><span>Copied!</span></> : <><Copy className="w-4 h-4" /><span>Copy Link</span></>}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
+  );
+}
+
 export function FeedDetailPage({ postId }: FeedDetailPageProps) {
   const post = getPostById(postId);
   const [isLiked, setIsLiked] = useState(false);
   const [hoveredTagId, setHoveredTagId] = useState<string | null>(null);
   const [hoveredProductId, setHoveredProductId] = useState<string | null>(null);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [isStoryDrawerOpen, setIsStoryDrawerOpen] = useState(false);
 
   // Combine hover states - highlight when either image tag or product card is hovered
   const activeTagId = hoveredTagId || hoveredProductId;
@@ -452,6 +604,14 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
 
   const closeLightbox = useCallback(() => {
     setIsLightboxOpen(false);
+  }, []);
+
+  const openStoryDrawer = useCallback(() => {
+    setIsStoryDrawerOpen(true);
+  }, []);
+
+  const closeStoryDrawer = useCallback(() => {
+    setIsStoryDrawerOpen(false);
   }, []);
 
   return (
@@ -625,50 +785,29 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                   <Eye className="w-5 h-5" />
                   <span className="font-medium">{post.views || 0}</span>
                 </div>
+
+                {/* Read Story Button - Same line */}
+                {post.description && (
+                  <button
+                    onClick={openStoryDrawer}
+                    className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/80 text-brand-secondary hover:text-brand-primary hover:bg-white transition-all group ml-auto"
+                  >
+                    <BookOpen className="w-4 h-4 group-hover:text-brand-primary transition-colors" />
+                    <span className="text-sm">Read the story</span>
+                  </button>
+                )}
               </motion.div>
 
-              {/* Full Description - Desktop only, below stats */}
-              {post.description && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.35 }}
-                  className="hidden lg:block mt-4 p-4 bg-white/80 backdrop-blur-sm rounded-xl border border-brand-light/30"
-                >
-                  <h3 className="text-sm font-semibold text-brand-dark mb-2">
-                    About this space
-                  </h3>
-                  <p className="text-sm text-brand-secondary leading-relaxed">
-                    {post.description}
-                  </p>
-                </motion.div>
-              )}
             </motion.div>
 
-            {/* Right Side - Shop This Look (Primary Focus) */}
+            {/* Right Side - Shop This Look */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2 }}
             >
-              {/* Full Description - Mobile only */}
-              {post.description && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.25 }}
-                  className="lg:hidden mb-6 p-4 bg-white/80 backdrop-blur-sm rounded-xl border border-brand-light/30"
-                >
-                  <h3 className="text-sm font-semibold text-brand-dark mb-2">
-                    About this space
-                  </h3>
-                  <p className="text-sm text-brand-secondary leading-relaxed">
-                    {post.description}
-                  </p>
-                </motion.div>
-              )}
 
-              {/* Shop This Look Header - Impressive */}
+              {/* Shop This Look Header */}
               <div className="mb-6 sm:mb-8">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -682,28 +821,20 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                     </div>
                     <motion.div
                       animate={{ rotate: 360 }}
-                      transition={{
-                        duration: 8,
-                        repeat: Infinity,
-                        ease: "linear",
-                      }}
+                      transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
                       className="absolute -top-1 -right-1"
                     >
                       <Sparkles className="w-5 h-5 text-yellow-400" />
                     </motion.div>
                   </div>
                   <div>
-                    <h2 className="text-2xl sm:text-3xl font-black text-brand-dark">
-                      Shop this Look
-                    </h2>
+                    <h2 className="text-2xl sm:text-3xl font-black text-brand-dark">Shop this Look</h2>
                     <p className="text-brand-secondary">
-                      {post.tags?.length || 0} curated product
-                      {post.tags?.length !== 1 ? "s" : ""} • Tap to explore
+                      {post.tags?.length || 0} curated product{post.tags?.length !== 1 ? "s" : ""} • Tap to explore
                     </p>
                   </div>
                 </motion.div>
 
-                {/* Interactive hint */}
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -732,9 +863,7 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
               ) : (
                 <div className="text-center py-12 bg-white/50 rounded-2xl">
                   <ShoppingBag className="w-12 h-12 text-brand-primary/30 mx-auto mb-4" />
-                  <p className="text-brand-secondary">
-                    No products tagged in this look
-                  </p>
+                  <p className="text-brand-secondary">No products tagged in this look</p>
                 </div>
               )}
 
@@ -751,12 +880,9 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                       <Sparkles className="w-6 h-6 text-brand-primary" />
                     </div>
                     <div className="flex-1">
-                      <h3 className="font-bold text-brand-dark">
-                        Love this style?
-                      </h3>
+                      <h3 className="font-bold text-brand-dark">Love this style?</h3>
                       <p className="text-sm text-brand-secondary">
-                        Save this look to your favorites and get notified about
-                        similar spaces
+                        Save this look to your favorites and get notified about similar spaces
                       </p>
                     </div>
                     <button className="px-5 py-2.5 gradient-primary text-white rounded-xl font-semibold text-sm hover:shadow-lg transition-shadow">
@@ -797,6 +923,16 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
         activeTagId={activeTagId}
         onTagHover={setHoveredTagId}
         onTagLeave={() => setHoveredTagId(null)}
+      />
+
+      {/* Story Drawer */}
+      <StoryDrawer
+        isOpen={isStoryDrawerOpen}
+        onClose={closeStoryDrawer}
+        title={post.title}
+        description={post.description}
+        authorName={post.author_name}
+        category={post.category}
       />
     </div>
   );
