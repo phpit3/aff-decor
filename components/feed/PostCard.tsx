@@ -115,48 +115,51 @@ export default function PostCard({ post, onLike }: PostCardProps) {
 
           {/* Product Tags - Only visible on hover */}
           <AnimatePresence>
-            {isHovered && post.tags?.map((tag, idx) => (
-              <HoverCard key={tag.id || idx} openDelay={100}>
-                <HoverCardTrigger asChild>
-                  <motion.button
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0, opacity: 0 }}
-                    transition={{
-                      delay: idx * 0.05,
-                      duration: 0.2,
-                      type: "spring",
-                      stiffness: 400,
-                      damping: 20,
-                    }}
-                    whileHover={{ scale: 1.2 }}
-                    onMouseEnter={() => setHoveredTag(tag.id)}
-                    onMouseLeave={() => setHoveredTag(null)}
-                    className={cn(
-                      "absolute w-8 h-8 -ml-4 -mt-4 rounded-full flex items-center justify-center",
-                      "transition-all duration-200 shadow-lg backdrop-blur-sm",
-                      hoveredTag === tag.id
-                        ? "bg-white border-2 border-brand-primary"
-                        : "bg-white/90 border border-white/80"
-                    )}
-                    style={{
-                      left: `${tag.x}%`,
-                      top: `${tag.y}%`,
-                    }}
-                  >
-                    <ShoppingBag
+            {isHovered &&
+              post.tags?.map((tag, idx) => (
+                <HoverCard key={tag.id || idx} openDelay={100}>
+                  <HoverCardTrigger asChild>
+                    <motion.button
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      exit={{ scale: 0, opacity: 0 }}
+                      transition={{
+                        delay: idx * 0.05,
+                        duration: 0.2,
+                        type: "spring",
+                        stiffness: 400,
+                        damping: 20,
+                      }}
+                      whileHover={{ scale: 1.2 }}
+                      onMouseEnter={() => setHoveredTag(tag.id)}
+                      onMouseLeave={() => setHoveredTag(null)}
                       className={cn(
-                        "w-4 h-4 transition-colors",
-                        hoveredTag === tag.id ? "text-brand-primary" : "text-slate-700"
+                        "absolute w-8 h-8 -ml-4 -mt-4 rounded-full flex items-center justify-center",
+                        "transition-all duration-200 shadow-lg backdrop-blur-sm",
+                        hoveredTag === tag.id
+                          ? "bg-white border-2 border-brand-primary"
+                          : "bg-white/90 border border-white/80"
                       )}
-                    />
-                  </motion.button>
-                </HoverCardTrigger>
-                <HoverCardContent className="w-auto p-0 border-0 shadow-2xl rounded-2xl overflow-hidden">
-                  <ProductTagPopover tag={tag} />
-                </HoverCardContent>
-              </HoverCard>
-            ))}
+                      style={{
+                        left: `${tag.x}%`,
+                        top: `${tag.y}%`,
+                      }}
+                    >
+                      <ShoppingBag
+                        className={cn(
+                          "w-4 h-4 transition-colors",
+                          hoveredTag === tag.id
+                            ? "text-brand-primary"
+                            : "text-slate-700"
+                        )}
+                      />
+                    </motion.button>
+                  </HoverCardTrigger>
+                  <HoverCardContent className="w-auto p-0 border-0 shadow-2xl rounded-2xl overflow-hidden">
+                    <ProductTagPopover tag={tag} />
+                  </HoverCardContent>
+                </HoverCard>
+              ))}
           </AnimatePresence>
 
           {/* Minimal hover overlay with product count indicator */}
@@ -201,40 +204,45 @@ export default function PostCard({ post, onLike }: PostCardProps) {
           </AnimatePresence>
         </div>
 
-        {/* Content Below Image - Clean, minimal */}
-        <div className="p-4">
-          {/* Author Row */}
-          <div className="flex items-center gap-2.5 mb-2">
-            <div className="w-7 h-7 rounded-full bg-gradient-to-br from-brand-primary to-brand-secondary flex items-center justify-center text-[10px] font-bold text-white">
-              {post.author_name?.charAt(0) || "A"}
-            </div>
-            <span className="text-sm text-slate-600 font-medium truncate flex-1">
-              {post.author_name || "Anonymous"}
-            </span>
-            {post.category && (
-              <span className="text-[10px] font-medium text-slate-400 uppercase tracking-wider">
-                {post.category.replace(/_/g, " ")}
-              </span>
-            )}
-          </div>
-
+        {/* Content Below Image - Minimal */}
+        <div className="px-3 py-2.5">
           {/* Title */}
           {post.title && (
-            <h3 className="text-base font-semibold text-slate-800 leading-snug mb-2 line-clamp-2">
+            <h3 className="text-sm font-medium text-slate-800 leading-snug line-clamp-2">
               {post.title}
             </h3>
           )}
 
-          {/* Stats Row - Minimal */}
-          <div className="flex items-center gap-4 text-xs text-slate-500">
-            <span className="flex items-center gap-1">
-              <Heart className={cn("w-3.5 h-3.5", isLiked && "fill-red-500 text-red-500")} />
-              {(post.likes || 0) + (isLiked ? 1 : 0)}
+          {/* Description - Truncated with hint */}
+          {post.description && (
+            <p className="text-xs text-slate-500 leading-relaxed mt-1 line-clamp-2">
+              {post.description}
+              <span className="text-brand-primary font-medium ml-1">
+                ...more
+              </span>
+            </p>
+          )}
+
+          {/* Author & Stats Row - Very minimal */}
+          <div className="flex items-center justify-between mt-1.5 text-[11px] text-slate-400">
+            <span className="truncate">
+              by {post.author_name || "Anonymous"}
             </span>
-            <span className="flex items-center gap-1">
-              <Eye className="w-3.5 h-3.5" />
-              {post.views || 0}
-            </span>
+            <div className="flex items-center gap-2.5 flex-shrink-0">
+              <span className="flex items-center gap-0.5">
+                <Heart
+                  className={cn(
+                    "w-3 h-3",
+                    isLiked && "fill-red-500 text-red-500"
+                  )}
+                />
+                {(post.likes || 0) + (isLiked ? 1 : 0)}
+              </span>
+              <span className="flex items-center gap-0.5">
+                <Eye className="w-3 h-3" />
+                {post.views || 0}
+              </span>
+            </div>
           </div>
         </div>
       </motion.article>

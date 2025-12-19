@@ -1,14 +1,26 @@
-'use client';
+"use client";
 
-import { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Heart, Eye, ShoppingBag, Camera, Sparkles, ExternalLink, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { Toolbar } from '@/components/Toolbar';
-import { getPostById, getCurrencySymbol } from '@/lib/mock-data';
-import type { ProductTag } from '@/lib/mock-data';
-import { cn } from '@/lib/utils';
+import { useState, useEffect, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  ArrowLeft,
+  Heart,
+  Eye,
+  ShoppingBag,
+  Camera,
+  Sparkles,
+  ExternalLink,
+  Maximize2,
+  X,
+  ZoomIn,
+  ZoomOut,
+} from "lucide-react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Toolbar } from "@/components/Toolbar";
+import { getPostById, getCurrencySymbol } from "@/lib/mock-data";
+import type { ProductTag } from "@/lib/mock-data";
+import { cn } from "@/lib/utils";
 
 interface FeedDetailPageProps {
   postId: string;
@@ -22,7 +34,7 @@ function ImpressiveProductCard({
   index,
   isHighlighted,
   onHover,
-  onLeave
+  onLeave,
 }: {
   tag: ProductTag;
   index: number;
@@ -36,19 +48,19 @@ function ImpressiveProductCard({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{
         delay: index * 0.1,
-        type: 'spring',
+        type: "spring",
         stiffness: 200,
-        damping: 20
+        damping: 20,
       }}
       whileHover={{ y: -8, scale: 1.02 }}
       onMouseEnter={onHover}
       onMouseLeave={onLeave}
       className={cn(
-        'relative bg-white rounded-2xl overflow-hidden transition-all duration-300',
-        'border-2 group cursor-pointer',
+        "relative bg-white rounded-2xl overflow-hidden transition-all duration-300",
+        "border-2 group cursor-pointer",
         isHighlighted
-          ? 'border-brand-primary shadow-2xl shadow-brand-primary/20 ring-4 ring-brand-primary/10'
-          : 'border-brand-light/30 shadow-lg hover:shadow-xl hover:border-brand-primary/50'
+          ? "border-brand-primary shadow-2xl shadow-brand-primary/20 ring-4 ring-brand-primary/10"
+          : "border-brand-light/30 shadow-lg hover:shadow-xl hover:border-brand-primary/50"
       )}
     >
       {/* Highlight indicator */}
@@ -68,14 +80,16 @@ function ImpressiveProductCard({
           <motion.div
             animate={{
               scale: isHighlighted ? 1.1 : 1,
-              rotate: isHighlighted ? 5 : 0
+              rotate: isHighlighted ? 5 : 0,
             }}
-            transition={{ type: 'spring', stiffness: 300 }}
+            transition={{ type: "spring", stiffness: 300 }}
           >
-            <ShoppingBag className={cn(
-              "w-16 h-16 transition-colors duration-300",
-              isHighlighted ? "text-brand-primary" : "text-brand-primary/30"
-            )} />
+            <ShoppingBag
+              className={cn(
+                "w-16 h-16 transition-colors duration-300",
+                isHighlighted ? "text-brand-primary" : "text-brand-primary/30"
+              )}
+            />
           </motion.div>
         </div>
 
@@ -91,7 +105,8 @@ function ImpressiveProductCard({
             className="absolute top-3 left-3 px-3 py-1.5 bg-white/95 backdrop-blur-sm rounded-full shadow-lg"
           >
             <span className="text-lg font-bold text-brand-primary">
-              {getCurrencySymbol(tag.currency)}{tag.price.toFixed(0)}
+              {getCurrencySymbol(tag.currency)}
+              {tag.price.toFixed(0)}
             </span>
           </motion.div>
         )}
@@ -160,20 +175,20 @@ function ImageLightbox({
   // Handle ESC key to close
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === "Escape") {
         onClose();
       }
     };
 
     if (isOpen) {
-      document.addEventListener('keydown', handleKeyDown);
+      document.addEventListener("keydown", handleKeyDown);
       // Prevent body scroll when modal is open
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
     }
 
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = '';
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
     };
   }, [isOpen, onClose]);
 
@@ -185,27 +200,33 @@ function ImageLightbox({
     }
   }, [isOpen]);
 
-  const handleImageClick = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (isZoomed) {
-      setIsZoomed(false);
-    } else {
-      // Calculate click position for zoom origin
-      const rect = e.currentTarget.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      setZoomPosition({ x, y });
-      setIsZoomed(true);
-    }
-  }, [isZoomed]);
+  const handleImageClick = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (isZoomed) {
+        setIsZoomed(false);
+      } else {
+        // Calculate click position for zoom origin
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        setZoomPosition({ x, y });
+        setIsZoomed(true);
+      }
+    },
+    [isZoomed]
+  );
 
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (isZoomed) {
-      const rect = e.currentTarget.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      setZoomPosition({ x, y });
-    }
-  }, [isZoomed]);
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (isZoomed) {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        setZoomPosition({ x, y });
+      }
+    },
+    [isZoomed]
+  );
 
   return (
     <AnimatePresence>
@@ -264,7 +285,7 @@ function ImageLightbox({
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
             onClick={(e) => e.stopPropagation()}
             className={cn(
               "relative max-w-[90vw] max-h-[85vh] rounded-2xl overflow-hidden shadow-2xl",
@@ -284,67 +305,68 @@ function ImageLightbox({
                   scale: isZoomed ? 2.5 : 1,
                   transformOrigin: `${zoomPosition.x}% ${zoomPosition.y}%`,
                 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 className="w-full h-auto max-h-[85vh] object-contain"
                 draggable={false}
               />
 
               {/* Interactive Product Tags (only visible when not zoomed) */}
               <AnimatePresence>
-                {!isZoomed && tags?.map((tag, idx) => {
-                  const isActive = activeTagId === tag.id;
-                  return (
-                    <motion.button
-                      key={tag.id}
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{
-                        scale: isActive ? 1.3 : 1,
-                        opacity: 1,
-                      }}
-                      exit={{ scale: 0, opacity: 0 }}
-                      transition={{
-                        delay: 0.3 + idx * 0.1,
-                        type: 'spring',
-                        stiffness: 300,
-                      }}
-                      onMouseEnter={() => onTagHover(tag.id)}
-                      onMouseLeave={onTagLeave}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (tag.product_url) {
-                          window.open(tag.product_url, '_blank');
-                        }
-                      }}
-                      className={cn(
-                        'absolute w-12 h-12 sm:w-14 sm:h-14 -ml-6 sm:-ml-7 -mt-6 sm:-mt-7 rounded-full flex items-center justify-center',
-                        'transition-all duration-300 backdrop-blur-md border-2',
-                        isActive
-                          ? 'bg-brand-primary border-white shadow-2xl shadow-brand-primary/50 z-20'
-                          : 'bg-white/60 border-white/80 shadow-xl hover:bg-white/90 z-10'
-                      )}
-                      style={{
-                        left: `${tag.x}%`,
-                        top: `${tag.y}%`,
-                      }}
-                    >
-                      <ShoppingBag
+                {!isZoomed &&
+                  tags?.map((tag, idx) => {
+                    const isActive = activeTagId === tag.id;
+                    return (
+                      <motion.button
+                        key={tag.id}
+                        initial={{ scale: 0, opacity: 0 }}
+                        animate={{
+                          scale: isActive ? 1.3 : 1,
+                          opacity: 1,
+                        }}
+                        exit={{ scale: 0, opacity: 0 }}
+                        transition={{
+                          delay: 0.3 + idx * 0.1,
+                          type: "spring",
+                          stiffness: 300,
+                        }}
+                        onMouseEnter={() => onTagHover(tag.id)}
+                        onMouseLeave={onTagLeave}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (tag.product_url) {
+                            window.open(tag.product_url, "_blank");
+                          }
+                        }}
                         className={cn(
-                          'w-5 h-5 sm:w-6 sm:h-6 transition-colors',
-                          isActive ? 'text-white' : 'text-brand-primary'
+                          "absolute w-12 h-12 sm:w-14 sm:h-14 -ml-6 sm:-ml-7 -mt-6 sm:-mt-7 rounded-full flex items-center justify-center",
+                          "transition-all duration-300 backdrop-blur-md border-2",
+                          isActive
+                            ? "bg-brand-primary border-white shadow-2xl shadow-brand-primary/50 z-20"
+                            : "bg-white/60 border-white/80 shadow-xl hover:bg-white/90 z-10"
                         )}
-                      />
-                      {/* Pulse ring when active */}
-                      {isActive && (
-                        <motion.div
-                          initial={{ scale: 1, opacity: 0.8 }}
-                          animate={{ scale: 2, opacity: 0 }}
-                          transition={{ duration: 1, repeat: Infinity }}
-                          className="absolute inset-0 rounded-full border-2 border-brand-primary"
+                        style={{
+                          left: `${tag.x}%`,
+                          top: `${tag.y}%`,
+                        }}
+                      >
+                        <ShoppingBag
+                          className={cn(
+                            "w-5 h-5 sm:w-6 sm:h-6 transition-colors",
+                            isActive ? "text-white" : "text-brand-primary"
+                          )}
                         />
-                      )}
-                    </motion.button>
-                  );
-                })}
+                        {/* Pulse ring when active */}
+                        {isActive && (
+                          <motion.div
+                            initial={{ scale: 1, opacity: 0.8 }}
+                            animate={{ scale: 2, opacity: 0 }}
+                            transition={{ duration: 1, repeat: Infinity }}
+                            className="absolute inset-0 rounded-full border-2 border-brand-primary"
+                          />
+                        )}
+                      </motion.button>
+                    );
+                  })}
               </AnimatePresence>
             </div>
 
@@ -359,7 +381,7 @@ function ImageLightbox({
                   onClick={(e) => e.stopPropagation()}
                 >
                   {(() => {
-                    const tag = tags.find(t => t.id === activeTagId);
+                    const tag = tags.find((t) => t.id === activeTagId);
                     if (!tag) return null;
                     return (
                       <div className="flex items-center gap-4">
@@ -367,13 +389,18 @@ function ImageLightbox({
                           <ShoppingBag className="w-7 h-7 text-white" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h4 className="font-bold text-brand-dark truncate">{tag.product_name}</h4>
+                          <h4 className="font-bold text-brand-dark truncate">
+                            {tag.product_name}
+                          </h4>
                           {tag.description && (
-                            <p className="text-sm text-brand-secondary line-clamp-1">{tag.description}</p>
+                            <p className="text-sm text-brand-secondary line-clamp-1">
+                              {tag.description}
+                            </p>
                           )}
                           {tag.price && (
                             <p className="text-lg font-bold text-brand-primary mt-0.5">
-                              {getCurrencySymbol(tag.currency)}{tag.price.toFixed(0)}
+                              {getCurrencySymbol(tag.currency)}
+                              {tag.price.toFixed(0)}
                             </p>
                           )}
                         </div>
@@ -453,7 +480,6 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
         {/* Split Screen Layout */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
-
             {/* Left Side - Hero Image (Sticky on desktop) */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -465,7 +491,7 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
               <div className="relative rounded-2xl lg:rounded-3xl overflow-hidden shadow-2xl bg-slate-100">
                 <img
                   src={post.image_url}
-                  alt={post.title || 'Post image'}
+                  alt={post.title || "Post image"}
                   className="w-full h-auto object-cover"
                 />
 
@@ -483,17 +509,17 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                         }}
                         transition={{
                           delay: 0.3 + idx * 0.1,
-                          type: 'spring',
+                          type: "spring",
                           stiffness: 300,
                         }}
                         onMouseEnter={() => setHoveredTagId(tag.id)}
                         onMouseLeave={() => setHoveredTagId(null)}
                         className={cn(
-                          'absolute w-10 h-10 sm:w-12 sm:h-12 -ml-5 sm:-ml-6 -mt-5 sm:-mt-6 rounded-full flex items-center justify-center',
-                          'transition-all duration-300 backdrop-blur-md border-2',
+                          "absolute w-10 h-10 sm:w-12 sm:h-12 -ml-5 sm:-ml-6 -mt-5 sm:-mt-6 rounded-full flex items-center justify-center",
+                          "transition-all duration-300 backdrop-blur-md border-2",
                           isActive
-                            ? 'bg-brand-primary border-white shadow-2xl shadow-brand-primary/50 z-20'
-                            : 'bg-white/60 border-white/80 shadow-xl hover:bg-white/90 z-10'
+                            ? "bg-brand-primary border-white shadow-2xl shadow-brand-primary/50 z-20"
+                            : "bg-white/60 border-white/80 shadow-xl hover:bg-white/90 z-10"
                         )}
                         style={{
                           left: `${tag.x}%`,
@@ -502,8 +528,8 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                       >
                         <ShoppingBag
                           className={cn(
-                            'w-4 h-4 sm:w-5 sm:h-5 transition-colors',
-                            isActive ? 'text-white' : 'text-brand-primary'
+                            "w-4 h-4 sm:w-5 sm:h-5 transition-colors",
+                            isActive ? "text-white" : "text-brand-primary"
                           )}
                         />
                         {/* Pulse ring when active */}
@@ -528,7 +554,7 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                     transition={{ delay: 0.2 }}
                     className="absolute top-4 right-14 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-sm text-brand-dark text-xs font-semibold uppercase tracking-wide shadow-lg"
                   >
-                    {post.category.replace(/_/g, ' ')}
+                    {post.category.replace(/_/g, " ")}
                   </motion.div>
                 )}
 
@@ -553,10 +579,12 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                 <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 text-white">
                   <div className="flex items-center gap-3 mb-2">
                     <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-sm font-bold border border-white/30">
-                      {post.author_name?.charAt(0) || 'A'}
+                      {post.author_name?.charAt(0) || "A"}
                     </div>
                     <div>
-                      <p className="font-semibold">{post.author_name || 'Anonymous'}</p>
+                      <p className="font-semibold">
+                        {post.author_name || "Anonymous"}
+                      </p>
                       <p className="text-xs text-white/80">Creator</p>
                     </div>
                   </div>
@@ -566,7 +594,7 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                     </h1>
                   )}
                   {post.description && (
-                    <p className="text-sm text-white/90 line-clamp-2">
+                    <p className="text-sm text-white/90 line-clamp-2 lg:hidden">
                       {post.description}
                     </p>
                   )}
@@ -583,13 +611,13 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                 <button
                   onClick={handleLike}
                   className={cn(
-                    'flex items-center gap-2 px-4 py-2 rounded-full transition-all font-medium',
+                    "flex items-center gap-2 px-4 py-2 rounded-full transition-all font-medium",
                     isLiked
-                      ? 'bg-red-50 text-red-500'
-                      : 'bg-white/80 text-brand-secondary hover:text-red-500 hover:bg-red-50'
+                      ? "bg-red-50 text-red-500"
+                      : "bg-white/80 text-brand-secondary hover:text-red-500 hover:bg-red-50"
                   )}
                 >
-                  <Heart className={cn('w-5 h-5', isLiked && 'fill-current')} />
+                  <Heart className={cn("w-5 h-5", isLiked && "fill-current")} />
                   <span>{(post.likes || 0) + (isLiked ? 1 : 0)}</span>
                 </button>
 
@@ -598,6 +626,23 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                   <span className="font-medium">{post.views || 0}</span>
                 </div>
               </motion.div>
+
+              {/* Full Description - Desktop only, below stats */}
+              {post.description && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.35 }}
+                  className="hidden lg:block mt-4 p-4 bg-white/80 backdrop-blur-sm rounded-xl border border-brand-light/30"
+                >
+                  <h3 className="text-sm font-semibold text-brand-dark mb-2">
+                    About this space
+                  </h3>
+                  <p className="text-sm text-brand-secondary leading-relaxed">
+                    {post.description}
+                  </p>
+                </motion.div>
+              )}
             </motion.div>
 
             {/* Right Side - Shop This Look (Primary Focus) */}
@@ -606,6 +651,23 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2 }}
             >
+              {/* Full Description - Mobile only */}
+              {post.description && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.25 }}
+                  className="lg:hidden mb-6 p-4 bg-white/80 backdrop-blur-sm rounded-xl border border-brand-light/30"
+                >
+                  <h3 className="text-sm font-semibold text-brand-dark mb-2">
+                    About this space
+                  </h3>
+                  <p className="text-sm text-brand-secondary leading-relaxed">
+                    {post.description}
+                  </p>
+                </motion.div>
+              )}
+
               {/* Shop This Look Header - Impressive */}
               <div className="mb-6 sm:mb-8">
                 <motion.div
@@ -620,7 +682,11 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                     </div>
                     <motion.div
                       animate={{ rotate: 360 }}
-                      transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
+                      transition={{
+                        duration: 8,
+                        repeat: Infinity,
+                        ease: "linear",
+                      }}
                       className="absolute -top-1 -right-1"
                     >
                       <Sparkles className="w-5 h-5 text-yellow-400" />
@@ -631,7 +697,8 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                       Shop this Look
                     </h2>
                     <p className="text-brand-secondary">
-                      {post.tags?.length || 0} curated product{post.tags?.length !== 1 ? 's' : ''} • Tap to explore
+                      {post.tags?.length || 0} curated product
+                      {post.tags?.length !== 1 ? "s" : ""} • Tap to explore
                     </p>
                   </div>
                 </motion.div>
@@ -665,7 +732,9 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
               ) : (
                 <div className="text-center py-12 bg-white/50 rounded-2xl">
                   <ShoppingBag className="w-12 h-12 text-brand-primary/30 mx-auto mb-4" />
-                  <p className="text-brand-secondary">No products tagged in this look</p>
+                  <p className="text-brand-secondary">
+                    No products tagged in this look
+                  </p>
                 </div>
               )}
 
@@ -682,9 +751,12 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                       <Sparkles className="w-6 h-6 text-brand-primary" />
                     </div>
                     <div className="flex-1">
-                      <h3 className="font-bold text-brand-dark">Love this style?</h3>
+                      <h3 className="font-bold text-brand-dark">
+                        Love this style?
+                      </h3>
                       <p className="text-sm text-brand-secondary">
-                        Save this look to your favorites and get notified about similar spaces
+                        Save this look to your favorites and get notified about
+                        similar spaces
                       </p>
                     </div>
                     <button className="px-5 py-2.5 gradient-primary text-white rounded-xl font-semibold text-sm hover:shadow-lg transition-shadow">
@@ -720,7 +792,7 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
         isOpen={isLightboxOpen}
         onClose={closeLightbox}
         imageUrl={post.image_url}
-        imageAlt={post.title || 'Post image'}
+        imageAlt={post.title || "Post image"}
         tags={post.tags}
         activeTagId={activeTagId}
         onTagHover={setHoveredTagId}

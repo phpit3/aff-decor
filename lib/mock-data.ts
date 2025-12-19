@@ -39,6 +39,7 @@ export const MOCK_POSTS: Post[] = [
     tags: [
       { id: 't1', x: 30, y: 40, product_name: 'Linen Sofa', price: 1299, currency: 'USD', description: 'Premium Italian linen, down-filled cushions', product_url: '#' },
       { id: 't2', x: 65, y: 25, product_name: 'Pendant Light', price: 189, currency: 'USD', description: 'Handwoven rattan shade', product_url: '#' },
+      { id: 't3', x: 50, y: 15, product_name: 'Wow Light', price: 189, currency: 'USD', description: 'Wow rattan shade', product_url: '#' },
     ],
   },
   {
