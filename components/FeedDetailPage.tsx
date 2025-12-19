@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Heart, Eye, ShoppingBag, Camera, Sparkles, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Heart, Eye, ShoppingBag, Camera, Sparkles, ExternalLink, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Toolbar } from '@/components/Toolbar';
@@ -132,11 +132,281 @@ function ImpressiveProductCard({
   );
 }
 
+/**
+ * Image Lightbox Modal with zoom capability and interactive product tags
+ */
+function ImageLightbox({
+  isOpen,
+  onClose,
+  imageUrl,
+  imageAlt,
+  tags,
+  activeTagId,
+  onTagHover,
+  onTagLeave,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+  imageUrl: string;
+  imageAlt: string;
+  tags?: ProductTag[];
+  activeTagId: string | null;
+  onTagHover: (id: string) => void;
+  onTagLeave: () => void;
+}) {
+  const [isZoomed, setIsZoomed] = useState(false);
+  const [zoomPosition, setZoomPosition] = useState({ x: 50, y: 50 });
+
+  // Handle ESC key to close
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    if (isOpen) {
+      document.addEventListener('keydown', handleKeyDown);
+      // Prevent body scroll when modal is open
+      document.body.style.overflow = 'hidden';
+    }
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [isOpen, onClose]);
+
+  // Reset zoom when modal closes
+  useEffect(() => {
+    if (!isOpen) {
+      setIsZoomed(false);
+      setZoomPosition({ x: 50, y: 50 });
+    }
+  }, [isOpen]);
+
+  const handleImageClick = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (isZoomed) {
+      setIsZoomed(false);
+    } else {
+      // Calculate click position for zoom origin
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      setZoomPosition({ x, y });
+      setIsZoomed(true);
+    }
+  }, [isZoomed]);
+
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (isZoomed) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      setZoomPosition({ x, y });
+    }
+  }, [isZoomed]);
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+          className="fixed inset-0 z-50 flex items-center justify-center"
+          onClick={onClose}
+        >
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="absolute inset-0 bg-black/90 backdrop-blur-md"
+          />
+
+          {/* Close button */}
+          <motion.button
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            transition={{ delay: 0.1 }}
+            onClick={onClose}
+            className="absolute top-4 right-4 z-50 w-12 h-12 flex items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white/20 transition-all"
+          >
+            <X className="w-6 h-6" />
+          </motion.button>
+
+          {/* Zoom indicator */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            transition={{ delay: 0.2 }}
+            className="absolute bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm"
+          >
+            {isZoomed ? (
+              <>
+                <ZoomOut className="w-4 h-4" />
+                <span>Click to zoom out</span>
+              </>
+            ) : (
+              <>
+                <ZoomIn className="w-4 h-4" />
+                <span>Click to zoom in</span>
+              </>
+            )}
+          </motion.div>
+
+          {/* Image container */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+            onClick={(e) => e.stopPropagation()}
+            className={cn(
+              "relative max-w-[90vw] max-h-[85vh] rounded-2xl overflow-hidden shadow-2xl",
+              isZoomed ? "cursor-zoom-out" : "cursor-zoom-in"
+            )}
+          >
+            {/* Image wrapper for zoom effect */}
+            <div
+              className="relative overflow-hidden"
+              onClick={handleImageClick}
+              onMouseMove={handleMouseMove}
+            >
+              <motion.img
+                src={imageUrl}
+                alt={imageAlt}
+                animate={{
+                  scale: isZoomed ? 2.5 : 1,
+                  transformOrigin: `${zoomPosition.x}% ${zoomPosition.y}%`,
+                }}
+                transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                className="w-full h-auto max-h-[85vh] object-contain"
+                draggable={false}
+              />
+
+              {/* Interactive Product Tags (only visible when not zoomed) */}
+              <AnimatePresence>
+                {!isZoomed && tags?.map((tag, idx) => {
+                  const isActive = activeTagId === tag.id;
+                  return (
+                    <motion.button
+                      key={tag.id}
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{
+                        scale: isActive ? 1.3 : 1,
+                        opacity: 1,
+                      }}
+                      exit={{ scale: 0, opacity: 0 }}
+                      transition={{
+                        delay: 0.3 + idx * 0.1,
+                        type: 'spring',
+                        stiffness: 300,
+                      }}
+                      onMouseEnter={() => onTagHover(tag.id)}
+                      onMouseLeave={onTagLeave}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (tag.product_url) {
+                          window.open(tag.product_url, '_blank');
+                        }
+                      }}
+                      className={cn(
+                        'absolute w-12 h-12 sm:w-14 sm:h-14 -ml-6 sm:-ml-7 -mt-6 sm:-mt-7 rounded-full flex items-center justify-center',
+                        'transition-all duration-300 backdrop-blur-md border-2',
+                        isActive
+                          ? 'bg-brand-primary border-white shadow-2xl shadow-brand-primary/50 z-20'
+                          : 'bg-white/60 border-white/80 shadow-xl hover:bg-white/90 z-10'
+                      )}
+                      style={{
+                        left: `${tag.x}%`,
+                        top: `${tag.y}%`,
+                      }}
+                    >
+                      <ShoppingBag
+                        className={cn(
+                          'w-5 h-5 sm:w-6 sm:h-6 transition-colors',
+                          isActive ? 'text-white' : 'text-brand-primary'
+                        )}
+                      />
+                      {/* Pulse ring when active */}
+                      {isActive && (
+                        <motion.div
+                          initial={{ scale: 1, opacity: 0.8 }}
+                          animate={{ scale: 2, opacity: 0 }}
+                          transition={{ duration: 1, repeat: Infinity }}
+                          className="absolute inset-0 rounded-full border-2 border-brand-primary"
+                        />
+                      )}
+                    </motion.button>
+                  );
+                })}
+              </AnimatePresence>
+            </div>
+
+            {/* Product info tooltip when tag is hovered (in lightbox) */}
+            <AnimatePresence>
+              {!isZoomed && activeTagId && tags && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  className="absolute bottom-4 left-4 right-4 p-4 bg-white/95 backdrop-blur-md rounded-xl shadow-2xl"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {(() => {
+                    const tag = tags.find(t => t.id === activeTagId);
+                    if (!tag) return null;
+                    return (
+                      <div className="flex items-center gap-4">
+                        <div className="w-14 h-14 gradient-primary rounded-xl flex items-center justify-center flex-shrink-0">
+                          <ShoppingBag className="w-7 h-7 text-white" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h4 className="font-bold text-brand-dark truncate">{tag.product_name}</h4>
+                          {tag.description && (
+                            <p className="text-sm text-brand-secondary line-clamp-1">{tag.description}</p>
+                          )}
+                          {tag.price && (
+                            <p className="text-lg font-bold text-brand-primary mt-0.5">
+                              {getCurrencySymbol(tag.currency)}{tag.price.toFixed(0)}
+                            </p>
+                          )}
+                        </div>
+                        {tag.product_url && (
+                          <a
+                            href={tag.product_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 px-4 py-2 gradient-primary text-white rounded-xl font-semibold text-sm hover:shadow-lg transition-shadow"
+                          >
+                            <span>Shop</span>
+                            <ExternalLink className="w-4 h-4" />
+                          </a>
+                        )}
+                      </div>
+                    );
+                  })()}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 export function FeedDetailPage({ postId }: FeedDetailPageProps) {
   const post = getPostById(postId);
   const [isLiked, setIsLiked] = useState(false);
   const [hoveredTagId, setHoveredTagId] = useState<string | null>(null);
   const [hoveredProductId, setHoveredProductId] = useState<string | null>(null);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   // Combine hover states - highlight when either image tag or product card is hovered
   const activeTagId = hoveredTagId || hoveredProductId;
@@ -149,6 +419,14 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
     setIsLiked(!isLiked);
   };
 
+  const openLightbox = useCallback(() => {
+    setIsLightboxOpen(true);
+  }, []);
+
+  const closeLightbox = useCallback(() => {
+    setIsLightboxOpen(false);
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-gradient-enhanced">
       {/* Header */}
@@ -157,7 +435,7 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
       {/* Main Content */}
       <main className="flex-1">
         {/* Back Navigation - Full width */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-10">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -248,11 +526,25 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2 }}
-                    className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-sm text-brand-dark text-xs font-semibold uppercase tracking-wide shadow-lg"
+                    className="absolute top-4 right-14 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-sm text-brand-dark text-xs font-semibold uppercase tracking-wide shadow-lg"
                   >
                     {post.category.replace(/_/g, ' ')}
                   </motion.div>
                 )}
+
+                {/* View Full Image Button */}
+                <motion.button
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.25 }}
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={openLightbox}
+                  className="absolute top-3.5 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/95 backdrop-blur-sm text-brand-dark hover:bg-brand-primary hover:text-white transition-all shadow-lg z-30"
+                  aria-label="View full image"
+                >
+                  <Maximize2 className="w-5 h-5" />
+                </motion.button>
 
                 {/* Gradient overlay at bottom */}
                 <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/50 to-transparent pointer-events-none" />
@@ -422,6 +714,18 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
           </span>
         </div>
       </footer>
+
+      {/* Image Lightbox Modal */}
+      <ImageLightbox
+        isOpen={isLightboxOpen}
+        onClose={closeLightbox}
+        imageUrl={post.image_url}
+        imageAlt={post.title || 'Post image'}
+        tags={post.tags}
+        activeTagId={activeTagId}
+        onTagHover={setHoveredTagId}
+        onTagLeave={() => setHoveredTagId(null)}
+      />
     </div>
   );
 }
