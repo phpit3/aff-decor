@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart, ShoppingBag, ExternalLink, Sparkles } from "lucide-react";
+import { Heart, ShoppingBag, ExternalLink, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   HoverCard,
@@ -76,175 +76,168 @@ export default function PostCard({ post, onLike }: PostCardProps) {
 
   return (
     <Link href={`/feeds/${post.id}`}>
-      <motion.div
+      <motion.article
         layout
-        initial={{ opacity: 0, scale: 0.9 }}
+        initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.9 }}
-        whileHover={{ y: -8 }}
+        exit={{ opacity: 0, scale: 0.95 }}
+        whileHover={{ y: -4 }}
         onHoverStart={() => setIsHovered(true)}
         onHoverEnd={() => setIsHovered(false)}
-        className="relative group cursor-pointer overflow-hidden rounded-2xl"
+        className="relative group cursor-pointer overflow-hidden rounded-2xl bg-white shadow-sm hover:shadow-xl transition-shadow duration-300"
         style={{
           breakInside: "avoid",
           marginBottom: "1.5rem",
         }}
       >
-      {/* Main Image */}
-      <div className="relative overflow-hidden bg-slate-900">
-        <motion.img
-          src={post.image_url}
-          alt={post.title || "Post"}
-          className="w-full h-auto object-cover"
-          animate={{ scale: isHovered ? 1.05 : 1 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-        />
+        {/* Image Container */}
+        <div className="relative overflow-hidden">
+          <motion.img
+            src={post.image_url}
+            alt={post.title || "Post"}
+            className="w-full h-auto object-cover"
+            animate={{ scale: isHovered ? 1.03 : 1 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+          />
 
-        {/* Gradient Overlay */}
-        <motion.div
-          className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
-          animate={{ opacity: isHovered ? 1 : 0.7 }}
-          transition={{ duration: 0.3 }}
-        />
-
-        {/* Product Tags */}
-        <AnimatePresence>
-          {post.tags?.map((tag, idx) => (
-            <HoverCard key={tag.id || idx} openDelay={100}>
-              <HoverCardTrigger asChild>
-                <motion.button
-                  initial={{ scale: 0, opacity: 0 }}
-                  animate={{
-                    scale: isHovered ? 1 : 0,
-                    opacity: isHovered ? 1 : 0,
-                  }}
-                  transition={{
-                    delay: isHovered ? idx * 0.05 : 0,
-                    duration: 0.2,
-                    type: "spring",
-                    stiffness: 300,
-                  }}
-                  whileHover={{ scale: 1.3 }}
-                  onMouseEnter={() => setHoveredTag(tag.id)}
-                  onMouseLeave={() => setHoveredTag(null)}
-                  className={cn(
-                    "absolute w-11 h-11 -ml-5.5 -mt-5.5 rounded-full flex items-center justify-center",
-                    "transition-all duration-200 shadow-2xl backdrop-blur-md border-2",
-                    hoveredTag === tag.id
-                      ? "bg-white border-white scale-125"
-                      : "bg-white/30 border-white/50 hover:bg-white/50"
-                  )}
-                  style={{
-                    left: `${tag.x}%`,
-                    top: `${tag.y}%`,
-                  }}
-                >
-                  <ShoppingBag
-                    className={cn(
-                      "w-5 h-5 transition-colors",
-                      hoveredTag === tag.id ? "text-indigo-600" : "text-white"
-                    )}
-                  />
-                </motion.button>
-              </HoverCardTrigger>
-              <HoverCardContent className="w-auto p-0 border-0 shadow-2xl rounded-2xl overflow-hidden">
-                <ProductTagPopover tag={tag} />
-              </HoverCardContent>
-            </HoverCard>
-          ))}
-        </AnimatePresence>
-
-        {/* Content Overlay */}
-        <motion.div
-          className="absolute bottom-0 left-0 right-0 p-6 text-white"
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.1 }}
-        >
-          {/* Author & Category */}
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-xs font-bold border border-white/30">
-              {post.author_name?.charAt(0) || "A"}
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium truncate">
-                {post.author_name || "Anonymous"}
-              </p>
-            </div>
-            {post.tags && post.tags.length > 0 && (
+          {/* Subtle gradient - only at bottom for readability, much lighter */}
+          <AnimatePresence>
+            {isHovered && (
               <motion.div
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30"
-                whileHover={{
-                  scale: 1.05,
-                  backgroundColor: "rgba(255, 255, 255, 0.3)",
-                }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"
+              />
+            )}
+          </AnimatePresence>
+
+          {/* Product Tags - Only visible on hover */}
+          <AnimatePresence>
+            {isHovered && post.tags?.map((tag, idx) => (
+              <HoverCard key={tag.id || idx} openDelay={100}>
+                <HoverCardTrigger asChild>
+                  <motion.button
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0, opacity: 0 }}
+                    transition={{
+                      delay: idx * 0.05,
+                      duration: 0.2,
+                      type: "spring",
+                      stiffness: 400,
+                      damping: 20,
+                    }}
+                    whileHover={{ scale: 1.2 }}
+                    onMouseEnter={() => setHoveredTag(tag.id)}
+                    onMouseLeave={() => setHoveredTag(null)}
+                    className={cn(
+                      "absolute w-8 h-8 -ml-4 -mt-4 rounded-full flex items-center justify-center",
+                      "transition-all duration-200 shadow-lg backdrop-blur-sm",
+                      hoveredTag === tag.id
+                        ? "bg-white border-2 border-brand-primary"
+                        : "bg-white/90 border border-white/80"
+                    )}
+                    style={{
+                      left: `${tag.x}%`,
+                      top: `${tag.y}%`,
+                    }}
+                  >
+                    <ShoppingBag
+                      className={cn(
+                        "w-4 h-4 transition-colors",
+                        hoveredTag === tag.id ? "text-brand-primary" : "text-slate-700"
+                      )}
+                    />
+                  </motion.button>
+                </HoverCardTrigger>
+                <HoverCardContent className="w-auto p-0 border-0 shadow-2xl rounded-2xl overflow-hidden">
+                  <ProductTagPopover tag={tag} />
+                </HoverCardContent>
+              </HoverCard>
+            ))}
+          </AnimatePresence>
+
+          {/* Minimal hover overlay with product count indicator */}
+          <AnimatePresence>
+            {isHovered && post.tags && post.tags.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.2 }}
+                className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm shadow-md"
               >
-                <ShoppingBag className="w-3.5 h-3.5" />
-                <span className="text-xs font-semibold">
-                  {post.tags.length}
+                <ShoppingBag className="w-3.5 h-3.5 text-brand-primary" />
+                <span className="text-xs font-semibold text-slate-700">
+                  {post.tags.length} {post.tags.length === 1 ? "item" : "items"}
                 </span>
               </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Like button overlay - only on hover */}
+          <AnimatePresence>
+            {isHovered && (
+              <motion.button
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.2 }}
+                onClick={handleLike}
+                whileTap={{ scale: 0.9 }}
+                className={cn(
+                  "absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center",
+                  "backdrop-blur-sm shadow-md transition-colors",
+                  isLiked
+                    ? "bg-red-500 text-white"
+                    : "bg-white/95 text-slate-600 hover:text-red-500"
+                )}
+              >
+                <Heart className={cn("w-4 h-4", isLiked && "fill-current")} />
+              </motion.button>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Content Below Image - Clean, minimal */}
+        <div className="p-4">
+          {/* Author Row */}
+          <div className="flex items-center gap-2.5 mb-2">
+            <div className="w-7 h-7 rounded-full bg-gradient-to-br from-brand-primary to-brand-secondary flex items-center justify-center text-[10px] font-bold text-white">
+              {post.author_name?.charAt(0) || "A"}
+            </div>
+            <span className="text-sm text-slate-600 font-medium truncate flex-1">
+              {post.author_name || "Anonymous"}
+            </span>
+            {post.category && (
+              <span className="text-[10px] font-medium text-slate-400 uppercase tracking-wider">
+                {post.category.replace(/_/g, " ")}
+              </span>
             )}
           </div>
 
           {/* Title */}
           {post.title && (
-            <h3 className="text-xl font-bold mb-2 leading-tight drop-shadow-lg">
+            <h3 className="text-base font-semibold text-slate-800 leading-snug mb-2 line-clamp-2">
               {post.title}
             </h3>
           )}
 
-          {/* Description */}
-          <AnimatePresence>
-            {isHovered && post.description && (
-              <motion.p
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.3 }}
-                className="text-sm text-white/90 leading-relaxed line-clamp-2 mb-3"
-              >
-                {post.description}
-              </motion.p>
-            )}
-          </AnimatePresence>
-
-          {/* Actions */}
-          <div className="flex items-center gap-4">
-            <motion.button
-              onClick={handleLike}
-              whileTap={{ scale: 0.9 }}
-              className={cn(
-                "flex items-center gap-2 text-sm font-medium transition-colors",
-                isLiked ? "text-red-400" : "text-white/80 hover:text-white"
-              )}
-            >
-              <Heart className={cn("w-5 h-5", isLiked && "fill-current")} />
-              <span>{(post.likes || 0) + (isLiked ? 1 : 0)}</span>
-            </motion.button>
-
-            <div className="flex items-center gap-2 text-sm text-white/70">
-              <Sparkles className="w-4 h-4" />
-              <span>{post.views || 0}</span>
-            </div>
+          {/* Stats Row - Minimal */}
+          <div className="flex items-center gap-4 text-xs text-slate-500">
+            <span className="flex items-center gap-1">
+              <Heart className={cn("w-3.5 h-3.5", isLiked && "fill-red-500 text-red-500")} />
+              {(post.likes || 0) + (isLiked ? 1 : 0)}
+            </span>
+            <span className="flex items-center gap-1">
+              <Eye className="w-3.5 h-3.5" />
+              {post.views || 0}
+            </span>
           </div>
-        </motion.div>
-
-        {/* Top Right Badge */}
-        {post.category && (
-          <div className="absolute top-4 right-4">
-            <motion.div
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs font-semibold uppercase tracking-wide"
-            >
-              {post.category.replace(/_/g, " ")}
-            </motion.div>
-          </div>
-        )}
         </div>
-      </motion.div>
+      </motion.article>
     </Link>
   );
 }
