@@ -15,6 +15,7 @@ import {
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useInView } from "@/hooks/useInView";
+import { HeaderAuth } from "@/components/auth/HeaderAuth";
 
 export function HomePage() {
   const router = useRouter();
@@ -54,7 +55,7 @@ export function HomePage() {
                 <Camera className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
               </div>
               <span className="text-lg sm:text-xl text-brand-dark font-bold">
-                Space<span className="gradient-text-primary">Sharn</span>
+                Space<span className="text-brand-primary">Sharn</span>
               </span>
             </div>
 
@@ -84,6 +85,10 @@ export function HomePage() {
                 <span className="font-medium">Earning</span>
                 <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-primary group-hover:w-full transition-all duration-300"></div>
               </a>
+              {/* Auth buttons/menu */}
+              <div className="ml-4 pl-4 border-l border-slate-200">
+                <HeaderAuth />
+              </div>
             </div>
 
             {/* Mobile Menu Button */}
@@ -127,6 +132,10 @@ export function HomePage() {
                 <TrendingUp className="w-5 h-5" />
                 <span className="font-medium">Earning</span>
               </a>
+              {/* Auth buttons/menu for mobile */}
+              <div className="pt-3 mt-3 border-t border-slate-100">
+                <HeaderAuth />
+              </div>
             </div>
           )}
         </div>

@@ -50,6 +50,7 @@ export default {
         "float": "float 3s ease-in-out infinite",
         "float-slow": "float 4s ease-in-out infinite",
         "pulse-soft": "pulseSoft 2s ease-in-out infinite",
+        "fade-in-up": "fadeInUp 0.4s ease-out forwards",
       },
       keyframes: {
         fadeIn: {
@@ -117,6 +118,10 @@ export default {
         pulseSoft: {
           "0%, 100%": { opacity: "1", transform: "scale(1)" },
           "50%": { opacity: "0.8", transform: "scale(1.02)" },
+        },
+        fadeInUp: {
+          "0%": { opacity: "0", transform: "translateY(20px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
         },
       },
       boxShadow: {
