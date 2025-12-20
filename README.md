@@ -1,6 +1,6 @@
 # Goc Decor (gocdecor)
 
-A modern decoration and interior design application for Vietnamese market.
+A modern decoration and interior design application for Vietnamese market (SpaceSharn or SpaceShafe).
 
 ## Overview
 

@@ -170,7 +170,7 @@ export function HotspotEditorPage() {
       <div className="flex-1 flex overflow-hidden gap-0 lg:gap-6">
         {/* Main content - grows to fill space */}
         <main className="flex-1 w-full overflow-y-auto p-4 md:px-4 md:pb-8">
-          <div className="max-w-5xl mx-auto flex justify-center">
+          <div className="max-w-5xl mx-auto flex justify-center overflow-hidden">
             {!image ? (
               // Empty state with uploader
               <div className="motion-safe:animate-fade-in">
@@ -238,73 +238,62 @@ export function HotspotEditorPage() {
                     )}
                   </div>
 
-                  {/* Action Buttons - Below Image */}
-                  <div className="flex flex-wrap items-center justify-center gap-3 mt-4 pt-4 border-t border-brand-light/30">
-                    {/* New Image - Secondary */}
-                    <button
-                      onClick={handleNewImage}
-                      className="btn-secondary flex items-center gap-2 rounded-xl"
-                    >
-                      <ImagePlus className="w-4 h-4" />
-                      <span>New Image</span>
-                    </button>
-
-                    {/* Add/Edit Details - Outlined with indicator */}
-                    <button
-                      onClick={() => setShowDetailsForm(true)}
-                      className={`group flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all border-2 ${
-                        spaceDetails
-                          ? "border-brand-primary bg-brand-light/30 text-brand-primary hover:bg-brand-light/50"
-                          : "border-dashed border-brand-primary/50 text-brand-primary hover:border-brand-primary hover:bg-brand-light/20"
-                      } active:scale-[0.98]`}
-                    >
-                      {spaceDetails ? (
-                        <>
-                          <Check className="w-4 h-4" />
-                          <span>Edit Details</span>
-                        </>
-                      ) : (
-                        <>
-                          <FileEdit className="w-4 h-4" />
-                          <span>Add Details</span>
-                        </>
+                  {/* Action Buttons - Icon + Label (vertical on mobile, horizontal on desktop) */}
+                  <div className="flex items-center justify-between mt-4 pt-4 border-t border-brand-light/30">
+                    {/* Group 1: Initialization */}
+                    <div className="flex items-center gap-2 lg:gap-1">
+                      <button
+                        onClick={handleNewImage}
+                        className="flex flex-col lg:flex-row items-center gap-1 lg:gap-2 px-2 lg:px-4 py-1.5 lg:py-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-all active:scale-95"
+                      >
+                        <ImagePlus className="w-5 h-5" />
+                        <span className="text-[10px] lg:text-sm font-medium">New</span>
+                      </button>
+                      <button
+                        onClick={handleClear}
+                        disabled={tags.length === 0}
+                        className={`flex flex-col lg:flex-row items-center gap-1 lg:gap-2 px-2 lg:px-4 py-1.5 lg:py-2 rounded-xl transition-all active:scale-95 ${
+                          tags.length > 0
+                            ? "text-slate-500 hover:text-red-600 hover:bg-red-50"
+                            : "text-slate-300 cursor-not-allowed"
+                        }`}
+                      >
+                        <Trash2 className="w-5 h-5" />
+                        <span className="text-[10px] lg:text-sm font-medium">Clear</span>
+                      </button>
+                      {tags.length > 0 && (
+                        <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-xs lg:text-sm font-medium">
+                          {tags.length} tag{tags.length !== 1 ? "s" : ""}
+                        </span>
                       )}
-                    </button>
+                    </div>
 
-                    {/* Save/Export - Primary CTA */}
-                    <button
-                      onClick={handleExport}
-                      disabled={!hasData}
-                      className={`group relative flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all overflow-hidden ${
-                        hasData
-                          ? "btn-primary hover:scale-[1.02] active:scale-[0.98]"
-                          : "bg-slate-100 text-slate-400 cursor-not-allowed"
-                      }`}
-                    >
-                      <Download className="w-4 h-4" />
-                      <span>Save</span>
-                    </button>
-
-                    {/* Clear */}
-                    <button
-                      onClick={handleClear}
-                      disabled={tags.length === 0}
-                      className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all ${
-                        tags.length > 0
-                          ? "text-slate-500 hover:text-red-600 hover:bg-red-50 active:scale-[0.98]"
-                          : "text-slate-300 cursor-not-allowed"
-                      }`}
-                    >
-                      <Trash2 className="w-4 h-4" />
-                      <span>Clear</span>
-                    </button>
-
-                    {/* Tag count */}
-                    {tags.length > 0 && (
-                      <span className="px-3 py-1.5 rounded-full bg-brand-light/50 text-brand-primary text-xs font-semibold">
-                        {tags.length} tag{tags.length !== 1 ? "s" : ""}
-                      </span>
-                    )}
+                    {/* Group 2: Edit & Save */}
+                    <div className="flex items-center gap-2 lg:gap-4">
+                      <button
+                        onClick={() => setShowDetailsForm(true)}
+                        className={`flex flex-col lg:flex-row items-center gap-1 lg:gap-2 px-2 lg:px-4 py-1.5 lg:py-2 rounded-xl transition-all active:scale-95 border-2 ${
+                          spaceDetails
+                            ? "text-emerald-600 bg-emerald-50 border-emerald-200 hover:bg-emerald-100"
+                            : "text-brand-primary bg-brand-light/40 border-brand-primary/30 hover:bg-brand-light/60 hover:border-brand-primary/50"
+                        }`}
+                      >
+                        {spaceDetails ? <Check className="w-5 h-5" /> : <FileEdit className="w-5 h-5" />}
+                        <span className="text-[10px] lg:text-sm font-medium">{spaceDetails ? "Edit" : "Details"}</span>
+                      </button>
+                      <button
+                        onClick={handleExport}
+                        disabled={!hasData}
+                        className={`flex flex-col lg:flex-row items-center gap-1 lg:gap-2 px-3 lg:px-5 py-1.5 lg:py-2 rounded-xl transition-all active:scale-95 ${
+                          hasData
+                            ? "gradient-primary text-white shadow-md hover:shadow-lg"
+                            : "bg-slate-100 text-slate-300 cursor-not-allowed"
+                        }`}
+                      >
+                        <Download className="w-5 h-5" />
+                        <span className="text-[10px] lg:text-sm font-medium">Save</span>
+                      </button>
+                    </div>
                   </div>
 
                   {/* Space Details Preview */}
