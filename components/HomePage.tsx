@@ -16,6 +16,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useInView } from "@/hooks/useInView";
 import { HeaderAuth } from "@/components/auth/HeaderAuth";
+import { Logo } from "@/components/ui/logo";
 
 export function HomePage() {
   const router = useRouter();
@@ -50,14 +51,7 @@ export function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
           <div className="flex items-center justify-between">
             {/* Logo */}
-            <div className="flex items-center space-x-2">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 gradient-primary rounded-lg flex items-center justify-center shadow-lg">
-                <Camera className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-              </div>
-              <span className="text-lg sm:text-xl text-brand-dark font-bold">
-                Space<span className="text-brand-primary">Sharn</span>
-              </span>
-            </div>
+            <Logo size="md" />
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-8">
@@ -654,10 +648,7 @@ export function HomePage() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-6">
             {/* Logo */}
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 gradient-primary rounded-lg flex items-center justify-center">
-                <Camera className="w-5 h-5 text-white" />
-              </div>
-              <span className="font-bold text-lg">SpaceShare</span>
+              <Logo size="md" dark />
             </div>
 
             {/* Links - horizontal on all sizes */}

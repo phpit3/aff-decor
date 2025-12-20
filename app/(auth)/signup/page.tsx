@@ -1,19 +1,15 @@
 import { SignupForm } from "@/components/auth/SignupForm";
 import Link from "next/link";
-import { Camera, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
+import { Logo } from "@/components/ui/logo";
 
 export default function SignupPage() {
   return (
     <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/50 p-5 sm:p-7 md:p-9">
       {/* Logo */}
       <div className="flex justify-center mb-5 sm:mb-7">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="w-9 sm:w-10 h-9 sm:h-10 gradient-primary rounded-xl flex items-center justify-center shadow-md shadow-brand-primary/25">
-            <Camera className="w-4 sm:w-5 h-4 sm:h-5 text-white" />
-          </div>
-          <span className="text-lg sm:text-xl text-brand-dark font-bold">
-            Space<span className="gradient-text-primary">Share</span>
-          </span>
+        <Link href="/">
+          <Logo size="md" />
         </Link>
       </div>
 
