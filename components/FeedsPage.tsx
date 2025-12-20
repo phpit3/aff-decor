@@ -1,28 +1,32 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Compass, Package, Camera } from 'lucide-react';
-import FilterBar from '@/components/feed/FilterBar';
-import PostCard from '@/components/feed/PostCard';
-import { Toolbar } from '@/components/Toolbar';
-import { MOCK_POSTS } from '@/lib/mock-data';
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Compass, Package, Camera } from "lucide-react";
+import FilterBar from "@/components/feed/FilterBar";
+import PostCard from "@/components/feed/PostCard";
+import { Toolbar } from "@/components/Toolbar";
+import { MOCK_POSTS } from "@/lib/mock-data";
+import { Logo } from "./ui/logo";
 
 export function FeedsPage() {
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedCategory, setSelectedCategory] = useState("all");
   const [posts, setPosts] = useState(MOCK_POSTS);
 
   const handleLike = (postId: string, liked: boolean) => {
-    setPosts(prev => prev.map(post =>
-      post.id === postId
-        ? { ...post, likes: (post.likes || 0) + (liked ? 1 : -1) }
-        : post
-    ));
+    setPosts((prev) =>
+      prev.map((post) =>
+        post.id === postId
+          ? { ...post, likes: (post.likes || 0) + (liked ? 1 : -1) }
+          : post
+      )
+    );
   };
 
-  const filteredPosts = selectedCategory === 'all'
-    ? posts
-    : posts.filter(post => post.category === selectedCategory);
+  const filteredPosts =
+    selectedCategory === "all"
+      ? posts
+      : posts.filter((post) => post.category === selectedCategory);
 
   return (
     <div className="bg-gradient-enhanced">
@@ -31,7 +35,6 @@ export function FeedsPage() {
 
       {/* Main Content */}
       <div className="flex-1">
-
         <div className="relative max-w-7xl mx-auto px-6 sm:px-6 lg:px-8 py-8 sm:py-12">
           {/* Header - matching HomePage style */}
           <motion.div
@@ -49,12 +52,14 @@ export function FeedsPage() {
 
             {/* Title */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-brand-dark mb-3 sm:mb-4">
-              Explore <span className="gradient-text-primary">Decor Inspiration</span>
+              Explore{" "}
+              <span className="gradient-text-primary">Decor Inspiration</span>
             </h1>
 
             {/* Description */}
             <p className="text-base sm:text-lg md:text-xl text-brand-secondary max-w-2xl mx-auto">
-              Browse beautifully curated spaces from our community. Discover products you love and shop the look instantly.
+              Browse beautifully curated spaces from our community. Discover
+              products you love and shop the look instantly.
             </p>
           </motion.div>
 
@@ -85,9 +90,9 @@ export function FeedsPage() {
                 No posts yet
               </h3>
               <p className="text-brand-secondary text-sm sm:text-base mb-6">
-                {selectedCategory === 'all'
-                  ? 'Be the first to share your space!'
-                  : 'No posts in this category yet'}
+                {selectedCategory === "all"
+                  ? "Be the first to share your space!"
+                  : "No posts in this category yet"}
               </p>
             </motion.div>
           ) : (
@@ -96,7 +101,7 @@ export function FeedsPage() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.2 }}
               className="columns-1 sm:columns-2 lg:columns-3 gap-4 sm:gap-6"
-              style={{ columnGap: '1.5rem' }}
+              style={{ columnGap: "1.5rem" }}
             >
               <AnimatePresence mode="popLayout">
                 {filteredPosts.map((post) => (
@@ -112,14 +117,7 @@ export function FeedsPage() {
       <footer className="border-t border-brand-light/30 bg-white/50 backdrop-blur-sm py-3 sm:py-4 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3">
           {/* Logo + Brand */}
-          <div className="flex items-center gap-2">
-            <div className="w-5 h-5 sm:w-6 sm:h-6 gradient-primary rounded-md flex items-center justify-center">
-              <Camera className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white" />
-            </div>
-            <span className="text-xs sm:text-sm font-medium text-brand-secondary">
-              SpaceShare
-            </span>
-          </div>
+          <Logo size="xs" />
 
           {/* Copyright */}
           <span className="text-[10px] sm:text-xs text-slate-400">

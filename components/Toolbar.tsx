@@ -4,6 +4,7 @@ import { Camera, Home, FocusIcon, Compass } from "lucide-react";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Logo } from "./ui/logo";
 
 /**
  * Simple header toolbar with logo and user avatar
@@ -45,14 +46,7 @@ export function Toolbar() {
         <div className="flex items-center gap-2 sm:gap-3">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 sm:gap-3">
-            <div className="flex items-center space-x-2">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 gradient-primary rounded-lg flex items-center justify-center shadow-lg">
-                <Camera className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-              </div>
-              <span className="text-base sm:text-lg font-bold gradient-text-primary hidden sm:inline">
-                SpaceShare
-              </span>
-            </div>
+            <Logo size="sm" className="hidden md:inline" />
           </Link>
 
           {/* Quick Navigation Menu */}

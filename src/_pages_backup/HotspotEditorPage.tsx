@@ -6,6 +6,7 @@ import { TaggableImage } from "../components/TaggableImage";
 import { TagForm } from "../components/TagForm";
 import { Toolbar } from "../components/Toolbar";
 import { exportAsJson, importFromJson } from "../utils/export";
+import { Logo } from "@/components/ui/logo";
 
 /**
  * Feature card component for empty state
@@ -171,14 +172,7 @@ export function HotspotEditorPage() {
       <footer className="border-t border-brand-light/30 bg-white/50 backdrop-blur-sm py-4 px-6">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           {/* Logo + Brand */}
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 gradient-primary rounded-md flex items-center justify-center">
-              <Camera className="w-3.5 h-3.5 text-white" />
-            </div>
-            <span className="text-sm font-medium text-brand-secondary">
-              SpaceShare
-            </span>
-          </div>
+          <Logo size="xs" />
 
           {/* Copyright */}
           <span className="text-xs text-slate-400">

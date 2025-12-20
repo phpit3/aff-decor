@@ -191,7 +191,7 @@ export function HomePage() {
                 className="border-2 border-brand-primary text-brand-primary hover:bg-brand-primary/5 px-6 sm:px-10 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg transition-all duration-300 active:scale-95 w-full sm:w-auto"
                 onClick={() => router.push("/feeds")}
               >
-                See How It Works
+                Shop This Space
               </button>
             </div>
 

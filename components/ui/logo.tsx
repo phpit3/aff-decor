@@ -8,13 +8,14 @@
 import Image from "next/image";
 
 type LogoProps = {
-  size?: "sm" | "md" | "lg";
+  size?: "xs" | "sm" | "md" | "lg";
   showText?: boolean;
   dark?: boolean;
   className?: string;
 };
 
 const sizes = {
+  xs: { icon: 22, text: "text-sm" },
   sm: { icon: 28, text: "text-lg" },
   md: { icon: 36, text: "text-xl" },
   lg: { icon: 48, text: "text-2xl" },
@@ -29,7 +30,7 @@ export function Logo({
   const { icon, text } = sizes[size];
 
   return (
-    <div className={`flex items-center gap-2 ${className}`}>
+    <div className={`flex items-center gap-2`}>
       {/* Logo Icon */}
       <Image
         src="/logo_new.png"
@@ -44,10 +45,12 @@ export function Logo({
         <span
           className={`${text} font-bold ${
             dark ? "text-white" : "text-brand-dark"
-          }`}
+          } ${className}`}
         >
           Space
-          <span className={dark ? "text-white" : "text-brand-primary"}>Sharn</span>
+          <span className={dark ? "text-white" : "text-brand-primary"}>
+            Sharn
+          </span>
         </span>
       )}
     </div>

@@ -1,5 +1,5 @@
-import { Camera } from "lucide-react";
 import { useState, useCallback, useEffect, type ChangeEvent } from "react";
+import { Logo } from "@/components/ui/logo";
 
 interface ToolbarProps {
   onExport: () => void;
@@ -98,19 +98,7 @@ export function Toolbar({
 
         {/* Logo */}
         <div className="flex items-center gap-3">
-          {/* <img
-            src="/logo.svg"
-            alt="Goc Decor"
-            className={`w-auto transition-all duration-300 ${isCompact ? "h-7" : "h-9"}`}
-          /> */}
-          <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 gradient-primary rounded-lg flex items-center justify-center shadow-lg">
-              <Camera className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-lg font-bold gradient-text-primary">
-              SpaceShare
-            </span>
-          </div>
+          <Logo size={isCompact ? "sm" : "md"} />
           {/* Nav icons - desktop only */}
           <nav className="hidden md:flex items-center gap-1">
             <button
