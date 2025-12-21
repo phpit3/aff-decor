@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import {
   useState,
@@ -52,10 +52,12 @@ function InlineForm({
       e?.preventDefault();
       const trimmed = label.trim();
       if (trimmed) {
-        const productData = showAdvanced ? {
-          ...product,
-          title: product.title || trimmed,
-        } : undefined;
+        const productData = showAdvanced
+          ? {
+              ...product,
+              title: product.title || trimmed,
+            }
+          : undefined;
         onSubmit(trimmed, productData);
       }
     },
@@ -108,13 +110,19 @@ function InlineForm({
           className="mt-3 text-xs text-teal-600 hover:text-teal-700 flex items-center gap-1"
         >
           <svg
-            className={`w-3 h-3 transition-transform ${showAdvanced ? "rotate-90" : ""}`}
+            className={`w-3 h-3 transition-transform ${
+              showAdvanced ? "rotate-90" : ""
+            }`}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
             strokeWidth={2}
           >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M9 5l7 7-7 7"
+            />
           </svg>
           {showAdvanced ? "Ẩn thông tin chi tiết" : "Thêm thông tin sản phẩm"}
         </button>
@@ -132,7 +140,9 @@ function InlineForm({
                   <button
                     key={p.value}
                     type="button"
-                    onClick={() => setProduct({ ...product, platform: p.value })}
+                    onClick={() =>
+                      setProduct({ ...product, platform: p.value })
+                    }
                     className={`px-2 py-1 text-[10px] font-medium rounded-full transition-all ${
                       product.platform === p.value
                         ? `${p.color} text-white`
@@ -153,7 +163,9 @@ function InlineForm({
               <input
                 type="text"
                 value={product.price || ""}
-                onChange={(e) => setProduct({ ...product, price: e.target.value })}
+                onChange={(e) =>
+                  setProduct({ ...product, price: e.target.value })
+                }
                 placeholder="VD: ₫299.000"
                 className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg
                   focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
@@ -168,7 +180,9 @@ function InlineForm({
               <input
                 type="url"
                 value={product.link || ""}
-                onChange={(e) => setProduct({ ...product, link: e.target.value })}
+                onChange={(e) =>
+                  setProduct({ ...product, link: e.target.value })
+                }
                 placeholder="https://..."
                 className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg
                   focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
@@ -182,7 +196,9 @@ function InlineForm({
               </label>
               <textarea
                 value={product.description || ""}
-                onChange={(e) => setProduct({ ...product, description: e.target.value })}
+                onChange={(e) =>
+                  setProduct({ ...product, description: e.target.value })
+                }
                 placeholder="Mô tả sản phẩm..."
                 rows={2}
                 className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg
@@ -194,14 +210,18 @@ function InlineForm({
 
         <div className="flex gap-2 mt-4">
           <button
+            type="button"
+            onClick={onCancel}
+            className="flex-1 btn-secondary"
+          >
+            Hủy
+          </button>
+          <button
             type="submit"
             disabled={!label.trim()}
             className="flex-1 btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Lưu
-          </button>
-          <button type="button" onClick={onCancel} className="flex-1 btn-secondary">
-            Hủy
           </button>
         </div>
         <p className="text-xs text-slate-400 mt-2 text-center">
@@ -237,10 +257,12 @@ function BottomSheetForm({
       e?.preventDefault();
       const trimmed = label.trim();
       if (trimmed) {
-        const productData = showAdvanced ? {
-          ...product,
-          title: product.title || trimmed,
-        } : undefined;
+        const productData = showAdvanced
+          ? {
+              ...product,
+              title: product.title || trimmed,
+            }
+          : undefined;
         onSubmit(trimmed, productData);
       }
     },
@@ -278,15 +300,23 @@ function BottomSheetForm({
               className="mt-4 text-sm text-teal-600 hover:text-teal-700 flex items-center gap-1"
             >
               <svg
-                className={`w-4 h-4 transition-transform ${showAdvanced ? "rotate-90" : ""}`}
+                className={`w-4 h-4 transition-transform ${
+                  showAdvanced ? "rotate-90" : ""
+                }`}
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
                 strokeWidth={2}
               >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M9 5l7 7-7 7"
+                />
               </svg>
-              {showAdvanced ? "Ẩn thông tin chi tiết" : "Thêm thông tin sản phẩm"}
+              {showAdvanced
+                ? "Ẩn thông tin chi tiết"
+                : "Thêm thông tin sản phẩm"}
             </button>
 
             {/* Advanced product fields */}
@@ -302,7 +332,9 @@ function BottomSheetForm({
                       <button
                         key={p.value}
                         type="button"
-                        onClick={() => setProduct({ ...product, platform: p.value })}
+                        onClick={() =>
+                          setProduct({ ...product, platform: p.value })
+                        }
                         className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all ${
                           product.platform === p.value
                             ? `${p.color} text-white`
@@ -323,7 +355,9 @@ function BottomSheetForm({
                   <input
                     type="text"
                     value={product.price || ""}
-                    onChange={(e) => setProduct({ ...product, price: e.target.value })}
+                    onChange={(e) =>
+                      setProduct({ ...product, price: e.target.value })
+                    }
                     placeholder="VD: ₫299.000"
                     className="w-full px-4 py-3 text-base border border-slate-200 rounded-xl
                       focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
@@ -338,7 +372,9 @@ function BottomSheetForm({
                   <input
                     type="url"
                     value={product.link || ""}
-                    onChange={(e) => setProduct({ ...product, link: e.target.value })}
+                    onChange={(e) =>
+                      setProduct({ ...product, link: e.target.value })
+                    }
                     placeholder="https://..."
                     className="w-full px-4 py-3 text-base border border-slate-200 rounded-xl
                       focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
@@ -352,7 +388,9 @@ function BottomSheetForm({
                   </label>
                   <textarea
                     value={product.description || ""}
-                    onChange={(e) => setProduct({ ...product, description: e.target.value })}
+                    onChange={(e) =>
+                      setProduct({ ...product, description: e.target.value })
+                    }
                     placeholder="Mô tả sản phẩm..."
                     rows={3}
                     className="w-full px-4 py-3 text-base border border-slate-200 rounded-xl

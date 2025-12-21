@@ -171,7 +171,7 @@ export function HotspotEditorPage() {
       <div className="flex-1 flex overflow-hidden gap-0 lg:gap-6">
         {/* Main content - grows to fill space */}
         <main className="flex-1 w-full overflow-y-auto p-4 md:px-4 md:pb-8">
-          <div className="max-w-5xl mx-auto flex justify-center overflow-hidden">
+          <div className="max-w-5xl mx-auto flex justify-center"> {/* overflow-hidden */}
             {!image ? (
               // Empty state with uploader
               <div className="motion-safe:animate-fade-in">
