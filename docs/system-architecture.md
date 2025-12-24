@@ -1,535 +1,533 @@
-# System Architecture Documentation
+# System Architecture
 
-**Last Updated**: 2025-12-15
+**Project**: GocDecor (gocdecor)
+**Last Updated**: 2025-12-24
 **Version**: 0.1.0
-**Status**: Planning Phase
-**Project**: Goc Decor (gocdecor)
+**Status**: MVP Frontend Complete - Backend Integration Pending
 
 ## Overview
 
-This document defines the system architecture for the gocdecor interior design platform. The architecture is currently in the planning phase and will be finalized during tech stack selection.
-
-**Current Status**: Architecture decisions pending technology stack selection.
-
-## Architectural Vision
-
-The gocdecor platform aims to provide a scalable, maintainable, and user-friendly architecture that supports:
-
-- Multiple user roles (Designers, Clients, Admins)
-- Real-time communication and notifications
-- High-performance image and media handling
-- Flexible project management workflows
-- Future marketplace expansion
-
-## High-Level Architecture Pattern (To Be Confirmed)
-
-### Proposed Architecture Tiers
-
-**Presentation Layer** (Client-side)
-
-- User interface for web and mobile platforms
-- Real-time updates and notifications
-- Asset handling (images, portfolios)
-- State management (TBD - Redux, Zustand, etc.)
-
-**Application Layer** (API Server)
-
-- Business logic and workflows
-- Authentication and authorization
-- Data validation and transformation
-- Service coordination
-
-**Data Layer** (Database)
-
-- User profiles and authentication data
-- Project and design data
-- Image metadata and references
-- Communication history
-
-**Storage Layer** (File Storage)
-
-- Portfolio images and project photos
-- Design mockups and visualizations
-- Temporary file handling
-
-## Component Architecture (To Be Defined)
-
-### Core Components (Planned)
-
-**Authentication & Authorization Module**
-
-- User registration and login
-- Email verification
-- Password reset
-- Role-based access control (RBAC)
-- JWT/session management
-
-**User Management Module**
-
-- Profile management
-- Designer portfolios
-- Client information
-- Team management (for agencies)
-
-**Project Management Module**
-
-- Create and track projects
-- Milestone management
-- Timeline tracking
-- Budget tracking
-- Status updates
-
-**Media Management Module**
-
-- Image upload and storage
-- Portfolio galleries
-- Image compression and optimization
-- CDN integration
-- Thumbnail generation
-
-**Communication Module**
-
-- Direct messaging
-- Project updates
-- Notifications
-- Email notifications
-- Real-time updates (WebSocket or similar)
-
-**Search & Discovery Module**
-
-- Designer search and filtering
-- Project showcase
-- Portfolio browsing
-- Recommendations (future)
-
-## Technology Stack (To Be Selected)
-
-### Frontend Stack (TBD)
-
-**Framework Options**:
-
-- React with TypeScript
-- Vue.js with TypeScript
-- Svelte with TypeScript
-
-**UI/Components**:
-
-- Tailwind CSS for styling
-- Shadcn/ui or similar component library
-- Icon library (Remix Icons, Heroicons, etc.)
-
-**State Management** (TBD):
-
-- Redux / Redux Toolkit
-- Zustand
-- Jotai
-- TanStack Query for server state
-
-**Build Tools**:
-
-- Vite or Webpack
-- TypeScript for type safety
-
-**Testing** (TBD):
-
-- Jest or Vitest for unit tests
-- React Testing Library or Cypress for E2E tests
-- Playwright for cross-browser testing
-
-### Backend Stack (TBD)
-
-**Runtime & Framework Options**:
-
-- Node.js with Express, Nest.js, or Fastify
-- Python with Django, FastAPI, or Flask
-- Other languages and frameworks (TBD)
-
-**API Design**:
-
-- RESTful API with proper HTTP verbs
-- Consider GraphQL for complex queries (future)
-- API versioning strategy
-
-**Authentication**:
-
-- JWT tokens with refresh mechanism
-- OAuth2 for social login (future)
-- Session management
-
-**Database** (TBD):
-
-**Primary Database**:
-
-- PostgreSQL (relational)
-- MongoDB (document-based)
-- MySQL (relational)
-
-**Caching Layer** (TBD):
-
-- Redis for session and data caching
-- Memcached (alternative)
-
-### Infrastructure & DevOps (TBD)
-
-**Hosting Options**:
-
-- AWS (EC2, RDS, S3, CloudFront)
-- Google Cloud Platform (GCP)
-- Azure
-- Heroku for quick deployment
-- DigitalOcean for cost efficiency
-
-**Storage**:
-
-- Cloud object storage (AWS S3, GCP Cloud Storage)
-- CDN for asset delivery (CloudFront, Cloudflare)
-
-**CI/CD Pipeline**:
-
-- GitHub Actions (already configured)
-- Automated testing on push
-- Automated deployment on merge to main
-- Docker containerization (recommended)
-
-**Monitoring & Logging**:
-
-- Application performance monitoring (APM)
-- Log aggregation (ELK, Datadog, etc.)
-- Error tracking (Sentry)
-- Uptime monitoring
-
-## Data Model (To Be Detailed)
-
-### Core Entities (Conceptual)
-
-**Users**
-
-- User ID
-- Email and password
-- User type (Designer, Client, Admin)
-- Profile information
-- Preferences
-- Created at / Updated at
-
-**Designers/Agencies**
-
-- Portfolio information
-- Experience and credentials
-- Service offerings
-- Ratings and reviews (future)
-- Team members (for agencies)
-
-**Projects**
-
-- Project ID
-- Name and description
-- Designer ID
-- Client ID
-- Status (Draft, Active, Completed, Archived)
-- Timeline and milestones
-- Budget information
-- Images and assets
-
-**Communications**
-
-- Message ID
-- From user / To user
-- Project reference
-- Content
-- Read status
-- Timestamp
-
-**Images/Assets**
-
-- Image metadata
-- Upload timestamp
-- Project reference
-- Storage URL
-- File size and format
-
-## Integration Points (TBD)
-
-**External Services**:
-
-- Email service (SendGrid, Mailgun, AWS SES)
-- Image processing (ImageMagick, Sharp)
-- Payment gateway (Stripe, PayPal - future)
-- Cloud storage (AWS S3, Google Cloud Storage)
-- CDN (CloudFront, Cloudflare)
-
-**Third-party Integrations** (Future):
-
-- Social media sharing
-- Google Maps for location services
-- Video hosting integration
+GocDecor architecture separates frontend (complete) from backend (to be developed). The frontend uses Next.js 16 with React 18.3 for a component-driven approach. Data flows through Context API for state management and localStorage for persistence. The backend will handle authentication, database, and e-commerce integrations.
+
+## ClaudeKit Tooling Architecture
+
+The project includes built-in support for professional development practices through the ClaudeKit framework:
+
+### Development Infrastructure
+
+**Agent-Based Orchestration**:
+- 14+ specialized AI agents for planning, implementation, testing, and documentation
+- Sequential and parallel execution patterns
+- File-based agent communication protocol
+- Agent coordination through markdown reports
+
+**Command-Driven Workflows**:
+- 50+ slash commands for rapid development
+- Automated feature implementation workflow
+- Testing and quality assurance automation
+- Documentation synchronization
+
+**Integrated Skills**:
+- 20+ specialized technology skills
+- Cloud platforms (Cloudflare, Google Cloud)
+- Databases (MongoDB, PostgreSQL)
+- Web frameworks (Next.js, React, Turborepo)
+- UI libraries (shadcn/ui, Tailwind CSS)
+- Development tools (Docker, FFmpeg, ImageMagick)
+
+**Performance Hooks**:
+- Session initialization with context detection
+- Development rules injection on every prompt
+- Subagent context optimization
+- Scout-block for performance (blocks heavy directories)
+
+### Quality & Release System
+
+**Automated Testing**:
+- Test execution before commits/pushes
+- Coverage requirements (> 80% target)
+- Integration and E2E test support
+
+**Code Quality**:
+- Automated code review via agent
+- Linting and type checking
+- Security scanning for secrets
+- Conventional commit enforcement
+
+**Release Management**:
+- Semantic versioning (MAJOR.MINOR.PATCH)
+- Automated changelog generation
+- GitHub releases
+- Optional NPM publishing
+
+## Frontend Architecture (Current)
+
+### Application Layers
+
+**Presentation Layer** (`/components`):
+- 21 React components organized by feature
+- Reusable UI primitives (button, logo, hover-card)
+- Feature-specific components (editor, feed, auth)
+- Stateless components for composition
+
+**State Management Layer** (`/lib/auth-context.tsx`):
+- Context API for global auth state
+- Custom hooks for local state (useImageTags, useInView)
+- localStorage integration for persistence
+- Mock authentication (to be replaced with backend)
+
+**Data Layer** (`/lib`):
+- Storage utilities (localStorage wrapper)
+- API client (lib/api.ts) - cookie-based HTTP client
+- Type definitions (/types/index.ts)
+- Mock data for development
+- Export/import utilities
+
+**Routing Layer** (`/app`):
+- Next.js App Router
+- Route groups for organization
+- Dynamic routes ([id] patterns)
+- Layout inheritance
+
+### Data Flow Architecture
+
+```
+User Interaction (UI)
+        ↓
+Component Event Handlers
+        ↓
+Context API / Hooks
+        ↓
+localStorage or API Call
+        ↓
+Data Persistence
+```
+
+**Example Flow - Create Hotspot**:
+1. User clicks image → MouseEvent
+2. TagForm component captures position
+3. useImageTags hook updates state
+4. Component re-renders with new marker
+5. localStorage saves tag data
+6. JSON export includes new hotspot
+
+### Component State Management
+
+**Local State** (useState):
+- Form inputs (TagForm, LoginForm)
+- UI state (modal open/close)
+- Temporary data
+
+**Global State** (Context API):
+- Authentication status
+- Current user info
+- User preferences
+
+**Persistent State** (localStorage):
+- Design/hotspot data
+- User settings
+- Session tokens (when backend ready)
+
+## Backend Architecture (Planned)
+
+### API Design
+
+**Base URL**: `process.env.NEXT_PUBLIC_API_URL` (default: http://localhost:8000)
+
+**Authentication Endpoints**:
+- `POST /auth/register` - User signup
+- `POST /auth/login` - User login
+- `GET /auth/me` - Current user info
+- `POST /auth/logout` - User logout
+- `POST /auth/refresh` - Token refresh
+
+**Design Endpoints** (Planned):
+- `GET /designs` - List user designs
+- `POST /designs` - Create new design
+- `GET /designs/:id` - Get design details
+- `PUT /designs/:id` - Update design
+- `DELETE /designs/:id` - Delete design
+
+**Hotspot Endpoints** (Planned):
+- `POST /designs/:designId/hotspots` - Add hotspot
+- `PUT /designs/:designId/hotspots/:hotspotId` - Update hotspot
+- `DELETE /designs/:designId/hotspots/:hotspotId` - Delete hotspot
+
+**E-Commerce Endpoints** (Planned):
+- `GET /products/:platform/:productId` - Get product info
+- `POST /products/search` - Search products
+- `GET /affiliates/link` - Generate affiliate link
+
+### Database Schema (Recommended)
+
+**PostgreSQL** recommended for relational data:
+
+```sql
+-- Users
+CREATE TABLE users (
+  id UUID PRIMARY KEY,
+  email VARCHAR UNIQUE NOT NULL,
+  passwordHash VARCHAR NOT NULL,
+  displayName VARCHAR,
+  createdAt TIMESTAMP
+);
+
+-- Designs (Collections)
+CREATE TABLE designs (
+  id UUID PRIMARY KEY,
+  userId UUID REFERENCES users,
+  title VARCHAR,
+  description TEXT,
+  imageUrl VARCHAR,
+  createdAt TIMESTAMP,
+  updatedAt TIMESTAMP
+);
+
+-- Hotspots (Tags with Product Info)
+CREATE TABLE hotspots (
+  id UUID PRIMARY KEY,
+  designId UUID REFERENCES designs,
+  x FLOAT,
+  y FLOAT,
+  label VARCHAR,
+  platform VARCHAR,
+  productId VARCHAR,
+  productTitle VARCHAR,
+  productPrice VARCHAR,
+  productLink VARCHAR,
+  productImage VARCHAR,
+  createdAt TIMESTAMP
+);
+
+-- User Sessions
+CREATE TABLE sessions (
+  id VARCHAR PRIMARY KEY,
+  userId UUID REFERENCES users,
+  token VARCHAR,
+  expiresAt TIMESTAMP
+);
+```
+
+### Authentication Strategy
+
+**Current** (Frontend Mock):
+- Form-based login/signup
+- localStorage for session storage
+
+**Planned** (Backend Integration):
+- Email/password authentication
+- httpOnly cookie-based sessions
+- JWT tokens for mobile/API access
+- Refresh token rotation
+- CORS configuration for frontend
+
+### External Services Integration
+
+**E-Commerce Platforms**:
+- **Shopee Affiliate API**: Product search, link generation, tracking
+- **Tiki Affiliate API**: Product catalog, commissions
+- **Lazada Affiliate API**: Product data, tracking
+- **TikTok Shop API**: Trending products, analytics
+- **Amazon Product API**: Global product data
+
+**Infrastructure**:
+- File storage (S3 or equivalent) for design images
+- Image optimization service (compression, resizing)
+- CDN for static assets
+- Email service for notifications
+
+### Scalability Considerations
+
+**Horizontal Scaling**:
+- Stateless API design
+- Database connection pooling
+- Session management via Redis (future)
+- Load balancer in front of API servers
+
+**Vertical Optimization**:
+- Database indexing on frequently queried fields
+- Query optimization for design retrieval
+- Image caching and CDN distribution
+- Frontend bundle optimization (current: ~300KB)
+
+## Component Design (Placeholder)
+
+Once architecture is defined, this section will include:
+
+### Core Components
+- [To be defined based on requirements]
+- [Service descriptions and responsibilities]
+- [Data flow between components]
+
+### Data Layer
+- [Database selection and schema]
+- [Caching strategy]
+- [Data persistence approach]
+
+### API Layer
+- [REST/GraphQL/RPC endpoints]
+- [Authentication and authorization]
+- [Rate limiting and throttling]
+
+### Presentation Layer
+- [UI framework selection]
+- [Component organization]
+- [State management]
+
+### Integration Points
+- [Third-party services]
+- [MCP integrations]
+- [External APIs]
+
+## Scalability Considerations
+
+### Horizontal Scalability
+
+**Load Balancing**:
+- Design for statelessness where possible
+- Session management strategy
+- Database connection pooling
+
+**Parallel Processing**:
+- Queue-based processing patterns
+- Worker processes for long-running tasks
+- Concurrent request handling
+
+### Vertical Scalability
+
+**Performance Optimization**:
+- Caching layers (Redis, CDN)
+- Database query optimization
+- Lazy loading and code splitting
+- Asset compression
+
+**Resource Efficiency**:
+- Memory management
+- CPU utilization
+- Network bandwidth optimization
 
 ## Security Architecture
 
 ### Authentication & Authorization
 
-**User Authentication**:
+**Identity Management**:
+- User registration and login
+- OAuth 2.1 support available (better-auth skill)
+- Multi-factor authentication consideration
+- Session token management
 
-- Secure password hashing (bcrypt, Argon2)
-- Email verification for new accounts
-- Account recovery via email
-- Password reset tokens
-
-**Authorization**:
-
+**Access Control**:
 - Role-based access control (RBAC)
-  - Designer role
-  - Client role
-  - Admin role
-- Resource-level permissions
-
-**Session Management**:
-
-- Secure session tokens
-- Token expiration (TBD - typically 24 hours)
-- Refresh token mechanism
-- Logout functionality
+- Permission-based authorization
+- Resource-level security
 
 ### Data Security
 
-**Data Protection**:
+**Encryption**:
+- TLS/SSL for transport
+- Data at rest encryption (if applicable)
+- Secure password hashing (bcrypt, argon2)
 
-- HTTPS/TLS for all communications
-- Data encryption at rest (for sensitive data)
-- Secure password storage
-- PII protection
-
-**API Security**:
-
-- Input validation on all endpoints
-- Rate limiting to prevent abuse
-- CORS configuration
-- CSRF protection
+**Input Validation**:
+- Validate all user inputs
+- Sanitize for SQL injection prevention
+- XSS protection
+- CSRF token validation
 
 **Secret Management**:
-
 - Environment variables for secrets
-- .env files (not committed)
-- Secret management service in production
 - No hardcoded credentials
+- Pre-commit secret scanning
+- Secure credential rotation
 
-### Database Security
+### Compliance & Standards
 
-- SQL injection prevention (parameterized queries)
-- Database access controls
-- Regular backups
-- Encryption of sensitive fields
+**Security Standards**:
+- OWASP Top 10 awareness
+- Security best practices
+- Dependency vulnerability scanning
+- Regular security updates
 
-## Deployment Architecture (To Be Detailed)
+## Deployment Architecture
 
 ### Development Environment
 
-- Local development setup
-- Docker Compose for local services
-- Environment variable management
+**Local Development**:
+- Claude Code CLI with agents
+- Local git repository
+- Node.js runtime (>= 18.0.0)
+- Development database
+
+**Workflow**:
+- Feature development with `/cook` command
+- Testing with `/test` command
+- Code review with automated agent
+- Documentation updates with `/docs:update`
+- Commits with `/git:cm` command
 
 ### Staging Environment
 
-- Production-like configuration
-- Testing and QA environment
-- Pre-production validation
+- Mirror of production setup
+- Performance and integration testing
+- Security validation
+- Database migration testing
 
 ### Production Environment
 
-- High availability configuration
-- Load balancing
-- Database replication/failover
-- CDN integration
+**Deployment Options** (to be selected):
+- Cloudflare Workers (serverless edge)
+- Traditional VPS or cloud VM
+- Container orchestration (Kubernetes)
+- Platform-as-a-Service (Heroku, Railway, etc.)
+
+**Operational Requirements**:
 - Monitoring and alerting
+- Logging and error tracking
+- Database backups
+- Disaster recovery plan
 
-## Scalability Considerations
+## Technology Stack (TBD)
 
-### Horizontal Scaling
+### Runtime & Languages
+- **Default**: Node.js >= 18.0.0
+- [Other runtimes TBD based on requirements]
 
-- Stateless application servers
-- Load balancer distribution
-- Database read replicas (for read-heavy operations)
+### Frontend (if applicable)
+- **Recommended**: React or Next.js (skills available)
+- **Styling**: Tailwind CSS + shadcn/ui
+- **State Management**: [TBD]
+- **Routing**: [TBD]
 
-### Vertical Scaling
+### Backend (if applicable)
+- **Framework**: [TBD - Express, NestJS, FastAPI, etc.]
+- **API**: REST, GraphQL, or other [TBD]
+- **Authentication**: Better Auth (available skill)
+- **Database**: MongoDB or PostgreSQL (skills available)
 
-- Resource allocation optimization
-- Database query optimization
-- Caching strategies
+### Infrastructure
+- **Hosting**: [TBD]
+- **Container**: Docker (skill available)
+- **CI/CD**: GitHub Actions (configured)
+- **Monitoring**: [TBD]
 
-### Performance Optimization
+## Data Flow Architecture (Placeholder)
 
-- Database indexing strategy
-- Query optimization
-- Image compression and CDN delivery
-- Frontend optimization (code splitting, lazy loading)
-- API response caching
+```
+[User Interface]
+       ↓
+[API Layer]
+       ↓
+[Business Logic]
+       ↓
+[Data Layer]
+       ↓
+[Database / Cache]
+```
+
+Will be detailed once application architecture is defined.
+
+## Component Interaction Diagram
+
+TBD - will be created once architectural decisions are made.
 
 ## Monitoring & Observability
 
-### Application Monitoring
+### Metrics Collection
+- Application performance metrics
+- Database query performance
+- API response times
+- Error rates and types
+- User activity metrics
 
-- Request/response metrics
-- Error rate tracking
-- Performance metrics (latency, throughput)
-- User analytics
-
-### Infrastructure Monitoring
-
-- Server health and uptime
-- Database performance
-- Storage utilization
-- Network performance
-
-### Logging Strategy
-
-- Centralized log collection
-- Log levels (DEBUG, INFO, WARN, ERROR)
+### Logging
 - Structured logging format
-- Log retention policy
+- Log aggregation and search
+- Error stack traces
+- Request/response logging
 
-## Disaster Recovery & Business Continuity
+### Alerting
+- Critical error notifications
+- Performance threshold alerts
+- Uptime monitoring
+- Database health checks
 
-### Backup Strategy
+## Failure Handling & Recovery
 
-- Regular database backups
-- Backup retention policy
-- Backup testing and verification
-- Geographic backup distribution
+### Error Handling Strategy
+- Graceful degradation for failures
+- User-friendly error messages
+- Fallback mechanisms
+- Retry logic for transient errors
 
-### Recovery Procedures
+### Data Consistency
+- Transaction management
+- ACID compliance (where applicable)
+- Data synchronization
+- Backup and restore procedures
 
-- Recovery time objective (RTO)
-- Recovery point objective (RPO)
-- Failover procedures
-- Communication plan during incidents
+### High Availability
+- Redundancy where critical
+- Health checks and auto-recovery
+- Load balancing
+- Database replication
 
-## API Design Principles
+## Performance Requirements (TBD)
 
-### REST API Standards
+Once requirements are defined, establish:
+- API response time targets
+- Throughput requirements (requests/sec)
+- Concurrent user capacity
+- Database query performance SLAs
+- Cache hit rate targets
+- Page load time targets (if web UI)
 
-- RESTful endpoint design
-- Proper HTTP status codes
-- Consistent response format
-- API versioning (/api/v1/)
+## Extension & Evolution Points
 
-### Request/Response Format
+### Modular Design
+- Plugin system capability (if applicable)
+- Service isolation
+- Feature flags for gradual rollout
+- Backward compatibility considerations
 
-```json
-{
-  "status": "success",
-  "data": { ... },
-  "meta": { "timestamp": "...", "version": "1.0" }
-}
-```
-
-### Error Responses
-
-```json
-{
-  "status": "error",
-  "error": {
-    "code": "VALIDATION_ERROR",
-    "message": "User-friendly error message",
-    "details": [ ... ]
-  }
-}
-```
-
-## Testing Strategy
-
-### Unit Testing
-
-- Service layer testing
-- Utility function testing
-- Mock external dependencies
-
-### Integration Testing
-
-- API endpoint testing
-- Database integration testing
-- External service mocking
-
-### End-to-End Testing
-
-- Critical user workflows
-- Cross-browser testing
-- Performance testing
-
-## Future Architecture Considerations
-
-### Scalability Features (TBD)
-
-- Microservices architecture (if needed)
-- Message queues for async operations
-- Event-driven architecture
-- CQRS pattern (if applicable)
-
-### Advanced Features (Phase 3+)
-
-- Real-time collaboration features
-- AI-powered recommendations
-- Advanced analytics
-- Marketplace functionality
-- Mobile app architecture
-
-## Technology Decision Matrix (To Be Filled)
-
-| Aspect             | Option 1   | Option 2  | Option 3 | Selected |
-| ------------------ | ---------- | --------- | -------- | -------- |
-| Frontend Framework | React      | Vue       | Svelte   | TBD      |
-| Backend            | Node.js    | Python    | Go       | TBD      |
-| Database           | PostgreSQL | MongoDB   | MySQL    | TBD      |
-| Cache              | Redis      | Memcached | -        | TBD      |
-| Storage            | AWS S3     | GCP       | Azure    | TBD      |
-| Hosting            | AWS        | GCP       | Azure    | TBD      |
+### Migration Paths
+- Database migration strategy
+- API versioning approach
+- Technology upgrade paths
+- Scaling escalation plan
 
 ## Architecture Review Checklist
 
-- [ ] Technology stack finalized
-- [ ] Database schema designed
-- [ ] API endpoints specified
-- [ ] Security architecture reviewed
-- [ ] Scalability plan documented
-- [ ] Monitoring strategy defined
-- [ ] Disaster recovery plan created
-- [ ] Performance requirements set
-- [ ] Deployment strategy documented
-- [ ] Cost estimation completed
+- [ ] Architecture aligns with requirements
+- [ ] Scalability strategy defined
+- [ ] Security measures identified
+- [ ] Performance requirements met
+- [ ] Deployment strategy clear
+- [ ] Monitoring and observability planned
+- [ ] Failure scenarios addressed
+- [ ] Team has skill to implement
 
-## Related Documentation
+## References
 
+### Internal Documentation
 - [Project Overview & PDR](./project-overview-pdr.md)
 - [Code Standards](./code-standards.md)
 - [Codebase Summary](./codebase-summary.md)
+- [Project Instructions](../CLAUDE.md)
 
-## Unresolved Architectural Decisions
+### External Resources
+- [Node.js Best Practices](https://github.com/goldbergyoni/nodebestpractices)
+- [12 Factor App](https://12factor.net/)
+- [OWASP Architecture](https://owasp.org/www-community/attacks/xss/)
 
-1. **Frontend Framework**: React vs Vue vs Svelte?
-2. **Backend Language**: Node.js vs Python vs Go?
-3. **Primary Database**: PostgreSQL vs MongoDB vs MySQL?
-4. **Caching Strategy**: Redis vs Memcached vs in-memory?
-5. **Cloud Provider**: AWS vs GCP vs Azure?
-6. **API Protocol**: REST vs GraphQL?
-7. **Real-time Communication**: WebSocket vs Server-Sent Events (SSE)?
-8. **Authentication**: JWT vs Session-based?
-9. **File Storage**: Dedicated S3 bucket vs Database blob?
-10. **Monitoring Tools**: Datadog vs New Relic vs ELK stack?
-11. **Deployment Strategy**: Docker + Kubernetes vs Platform-as-a-Service?
-12. **Search Backend**: Elasticsearch vs Database native search?
+## Unresolved Questions
 
-## Next Steps
-
-1. **Tech Stack Selection** - Finalize technology choices
-2. **Detailed Design** - Create detailed architecture diagrams
-3. **Database Schema** - Design complete data model
-4. **API Specification** - Document all endpoints
-5. **Infrastructure Setup** - Configure cloud environment
-6. **Development Environment** - Set up local development
-7. **Security Audit** - Review security architecture
-8. **Performance Planning** - Define performance benchmarks
-
-## Notes
-
-- This architecture document will be significantly expanded once technology stack is selected
-- Architecture decisions should align with scalability and maintainability goals
-- Regular architecture reviews should be scheduled as the project evolves
-- All architectural changes should be documented with decision rationale
+1. **Application Type**: Web app, API, CLI, desktop, mobile, or other?
+2. **Technology Stack**: Specific languages, frameworks, and tools?
+3. **Database Requirements**: Which database(s) are needed?
+4. **Scaling Strategy**: Expected growth and scaling approach?
+5. **Real-Time Features**: Do we need WebSockets, Server-Sent Events?
+6. **External Services**: Which third-party services will integrate?
+7. **Frontend Framework**: React, Vue, Svelte, or custom?
+8. **Deployment Target**: Cloud provider, self-hosted, or platform?
+9. **Geographic Distribution**: Single region or global edge?
+10. **Compliance Requirements**: GDPR, HIPAA, PCI-DSS, or other?

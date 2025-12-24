@@ -1,429 +1,267 @@
 # Project Overview & Product Development Requirements (PDR)
 
-**Project Name**: Goc Decor (gocdecor)
+**Project Name**: GocDecor (gocdecor)
 **Version**: 0.1.0
-**Last Updated**: 2025-12-15
-**Status**: Planning Phase
-**Repository**: (TBD)
+**Last Updated**: 2025-12-24
+**Status**: Active Development - MVP Phase
+**Repository**: https://github.com/[repo-path]
 
 ## Executive Summary
 
-Goc Decor is an interior design and decoration brand platform targeting the Vietnamese market. The project aims to provide a comprehensive digital platform for showcasing design services, managing projects, and engaging with clients in the interior decoration space.
-
-**Phase**: Currently in requirements gathering and tech stack planning phase. Development of core features has not yet commenced.
+GocDecor is a Vietnamese interior design image tagging application for the Asian market. It enables designers and content creators to annotate interior design photos with interactive hotspots linked to e-commerce products (Shopee, Tiki, Lazada, TikTok, Amazon). The platform provides zoom/pan capabilities, JSON-based data management, and full localization for Vietnamese users.
 
 ## Project Purpose
 
 ### Vision
-
-To become the leading digital platform for interior design services in Vietnam, connecting designers with clients and providing tools for project management, portfolio showcase, and client engagement.
+Revolutionize interior design shopping by creating an interactive, image-based commerce platform that seamlessly connects interior design inspiration with shoppable products.
 
 ### Mission
-
-Provide a professional digital platform that:
-
-- Showcases interior design portfolios and services
-- Streamlines client-to-designer communication
-- Facilitates project management and execution
-- Builds brand presence in the Vietnamese market
-- Delivers exceptional user experience for both designers and clients
+Provide Vietnamese interior designers and consumers with:
+- Easy-to-use image annotation tools for design tagging
+- Direct product links to local e-commerce platforms (Shopee, Tiki, Lazada)
+- Global marketplace integration (TikTok, Amazon)
+- Persistent data with localStorage and JSON import/export
+- Intuitive zoom/pan interaction for detailed design inspection
 
 ### Value Proposition
+- **For Designers**: Monetize design work through affiliate links and product recommendations
+- **For Consumers**: Discover and purchase design items directly from inspiration photos
+- **Market Focus**: Vietnamese market with local e-commerce integration
+- **Technical Excellence**: Modern Next.js stack with optimized performance
 
-**For Designers/Agencies**:
+## Project Scope
 
-- Professional portfolio showcase
-- Integrated project management tools
-- Client communication hub
-- Business growth enablement
+### Current State
+- **What Exists**:
+  - Full Next.js 16 + React 18.3 application structure
+  - Image hotspot editor with zoom/pan capabilities
+  - Product tooltip system with e-commerce platform links
+  - Authentication system (login/signup pages)
+  - Feed/browsing interface for design collections
+  - JSON import/export functionality
+  - localStorage persistence
+  - Vietnamese localization ready
+- **What's Missing**:
+  - Backend API implementation
+  - Authentication backend
+  - Database schema
+  - Deployment infrastructure
+- **Next Steps**: Backend development, testing, deployment planning
 
-**For Clients**:
+### Core Features
 
-- Easy access to design services
-- Visual project planning tools
-- Transparent communication with designers
-- Project tracking and progress monitoring
+**Hotspot Editor**:
+- Drag-and-drop image upload
+- Interactive hotspot placement (x, y coordinates as percentages)
+- Tag management with add/edit/delete
+- Product information form (platform, title, price, link, image)
+- JSON import/export for data persistence
+- Zoom and pan for detailed annotation
 
-## Target Users
+**Feed System**:
+- Design collection browsing
+- Product discovery through image hotspots
+- Filter bar for collections
+- "Shop This Look" functionality
+- Individual feed detail views
 
-### Primary Audiences
+**E-Commerce Integration**:
+- Multi-platform support: Shopee, Tiki, Lazada, TikTok, Amazon, Other
+- Direct product links
+- Platform-specific branding
 
-1. **Interior Design Professionals** - Designers and design studios
-2. **Design Agencies** - Multi-designer teams managing multiple projects
-3. **Private Clients** - Homeowners seeking design services
-4. **Real Estate Developers** - Commercial and residential projects
+**User System**:
+- User authentication (login/signup)
+- Session management with httpOnly cookies
+- User profile management (future phases)
 
-### User Personas
+## Technical Foundation
 
-**Persona 1: Professional Designer**
+### Current Technology Stack
 
-- Uses platform for portfolio showcase
-- Manages client projects
-- Communicates project updates
-- Tracks timeline and budgets
+**Frontend**:
+- Next.js 16.0.10 (App Router)
+- React 18.3.1
+- TypeScript 5.6.2
+- Tailwind CSS 3.4.15 with custom theme
+- Headless UI 2.2.9 (accessibility components)
+- lucide-react 0.561.0 (icons)
+- react-zoom-pan-pinch 3.7.0 (image interaction)
+- react-modal-sheet 5.2.1 (bottom sheet modals)
+- react-hot-toast 2.6.0 (notifications)
+- react-router-dom 7.10.1 (routing)
+- tailwindcss-animate 1.0.7 (animations)
 
-**Persona 2: Design Agency Owner**
+**Backend Integration**:
+- HTTP client (lib/api.ts) with cookie-based auth
+- Environment-based API configuration
+- Support for httpOnly secure cookies
 
-- Manages team of designers
-- Oversees multiple client projects
-- Handles business operations
-- Grows client base
+**Development & Build**:
+- Vite 6.0.1 (legacy build system)
+- ESLint 9.15.0 (linting)
+- TypeScript strict mode
+- npm package manager
+- Node.js >= 18.0.0
 
-**Persona 3: Private Client**
+### Development Practices
+- YAGNI - implement only what's needed
+- KISS - prefer simplicity over complexity
+- DRY - eliminate code duplication
+- Files < 500 lines - maintainable components
+- Component-driven development
+- Test-driven approach (future)
 
-- Searches for design services
-- Views designer portfolios
-- Communicates with designer
-- Tracks project progress
-
-## Key Features & Capabilities
-
-### Phase 1 - Core Foundation (TBD)
-
-- User authentication and profiles
-- Design portfolio showcase
-- Basic project management
-- Client messaging
-- (Details to be defined during planning)
-
-### Phase 2 - Enhancement (TBD)
-
-- Advanced project visualization
-- Timeline and budget tracking
-- Image galleries and 3D visualization
-- Team collaboration tools
-- (To be defined)
-
-### Phase 3 - Growth (TBD)
-
-- Marketplace functionality
-- Payment processing
-- Analytics dashboard
-- Recommendation system
-- (To be defined)
-
-## Technical Requirements
-
-### Functional Requirements (TBD)
-
-**FR1: User Management**
-
-- User registration and authentication
-- Profile management
-- Role-based access (Designer, Client, Admin)
-- (To be defined)
-
-**FR2: Portfolio Management**
-
-- Upload and organize project images
-- Add project descriptions
-- Create shareable portfolios
-- (To be defined)
-
-**FR3: Project Management**
-
-- Create and track projects
-- Timeline and milestone management
-- Budget tracking
-- (To be defined)
-
-**FR4: Communication**
-
-- Client messaging
-- Project updates
-- Notifications
-- (To be defined)
-
-### Non-Functional Requirements (TBD)
-
-**NFR1: Performance**
-
-- Page load time < 3 seconds
-- Support for 1000+ concurrent users
-- (To be defined)
-
-**NFR2: Reliability**
-
-- 99.5% uptime
-- Data backup and recovery
-- (To be defined)
-
-**NFR3: Security**
-
-- HTTPS encryption
-- Secure password handling
-- Data privacy compliance
-- (To be defined)
-
-**NFR4: Scalability**
-
-- Auto-scaling for traffic spikes
-- Database optimization
-- (To be defined)
+### Quality Standards
+- Conventional commits enforced
+- TypeScript strict type checking
+- Code review automation
+- Documentation synchronized with code
+- Secret scanning before commits
+- Zero hardcoded credentials policy
 
 ## Success Metrics
 
-### Adoption Metrics (TBD)
+### Technical Success
+- Component render time < 50ms (interactive)
+- Image zoom/pan responsiveness < 16ms (60fps)
+- JSON export/import completes < 500ms for 50 hotspots
+- Bundle size < 300KB (gzipped)
+- Lighthouse score > 90
 
-- User registration numbers
-- Active user engagement
-- Client acquisition rate
-- (To be defined)
+### User Success
+- Time to annotate first image < 2 minutes
+- Hotspot accuracy > 95%
+- User retention (7-day) > 40%
+- Design collection completion rate > 70%
 
-### Performance Metrics (TBD)
+### Business Success
+- Affiliate click-through rate > 5%
+- Average revenue per design > $50 VND equivalent
+- Designer onboarding time < 10 minutes
+- Marketplace partnership integration (Q2 2025)
 
-- Platform uptime
-- Page load times
-- Error rates
-- (To be defined)
+### Code Quality
+- TypeScript strict mode compliance 100%
+- Code coverage > 80%
+- ESLint errors 0
+- Bundle size optimization tracking
 
-### Business Metrics (TBD)
+## Constraints & Assumptions
 
-- Revenue targets (if applicable)
-- Client satisfaction scores
-- Designer onboarding rate
-- (To be defined)
+### Technical Constraints
+- Frontend: Next.js 16+ required for App Router
+- Backend API required at `process.env.NEXT_PUBLIC_API_URL`
+- httpOnly cookie-based authentication
+- localStorage for local data persistence
+- Modern browsers (Chrome, Firefox, Safari, Edge)
 
-## Technology Stack
+### Market Constraints
+- Vietnamese language requirement
+- Multi-currency support (VND primary)
+- E-commerce platform API dependencies (Shopee, Tiki, etc.)
+- Regional compliance (data residency, payment regulations)
 
-**To be determined** during planning phase.
+### Operational Constraints
+- Team availability for backend development
+- Design review cycles
+- QA testing capacity
+- Deployment infrastructure
 
-### Planned Stack Categories
+## Risk Mitigation
 
-**Frontend**:
+| Risk | Likelihood | Impact | Mitigation |
+|------|-----------|--------|-----------|
+| API integration delays | Medium | High | Parallel backend work, mock APIs |
+| E-commerce platform API changes | Medium | Medium | Abstract platform layer, version management |
+| Image upload performance | Medium | Medium | Implement compression, lazy loading |
+| Browser compatibility issues | Low | Medium | Extensive testing, polyfills |
+| User adoption friction | High | High | Simple UX, onboarding flow |
+| Data loss from localStorage | Low | Critical | Cloud sync, daily backups |
 
-- (To be selected during planning)
-- Responsive design for mobile/tablet/desktop
-- Modern UI/UX framework
+## Dependencies
 
-**Backend**:
+### External APIs
+- Shopee Affiliate API
+- Tiki Affiliate API
+- Lazada Affiliate API
+- TikTok Shop API
+- Amazon Product API
 
-- (To be selected during planning)
-- RESTful or GraphQL API
-- Scalable architecture
+### Libraries & Tools
+- Next.js App Router
+- React Hooks
+- Tailwind CSS
+- Headless UI
+- react-zoom-pan-pinch
 
-**Database**:
-
-- (To be selected during planning)
-- Data persistence and recovery
-- Query optimization
-
-**Infrastructure & Deployment**:
-
-- (To be selected during planning)
-- Cloud hosting (AWS, GCP, Azure, etc.)
-- CI/CD pipeline (GitHub Actions)
-
-**Development Tools**:
-
-- ClaudeKit Engineer for AI-powered development
-- Automated testing framework
-- Code quality tools
-
-## Project Constraints
-
-### Technical Constraints (TBD)
-
-- Technology stack to be determined
-- Budget limitations
-- Team size and expertise
-- (To be defined)
-
-### Business Constraints (TBD)
-
-- Timeline requirements
-- Market conditions
-- Competition analysis
-- (To be defined)
-
-### Regulatory Constraints (TBD)
-
-- Vietnamese business regulations
-- Data protection requirements
-- Payment processing regulations
-- (To be defined)
-
-## Risks & Mitigation
-
-### Risk 1: Unclear Requirements (TBD)
-
-**Impact**: High
-**Likelihood**: Medium
-**Mitigation**: Conduct thorough stakeholder interviews and market research
-
-### Risk 2: Technology Selection (TBD)
-
-**Impact**: High
-**Likelihood**: Medium
-**Mitigation**: Evaluate multiple tech stacks before committing
-
-### Risk 3: Market Fit (TBD)
-
-**Impact**: High
-**Likelihood**: Medium
-**Mitigation**: Validate product-market fit through MVP testing
-
-### Risk 4: Team Capacity (TBD)
-
-**Impact**: Medium
-**Likelihood**: Medium
-**Mitigation**: Maintain realistic timelines and scope
+### Backend Requirements
+- Authentication service
+- Database (PostgreSQL or MongoDB recommended)
+- File storage (S3 or equivalent)
+- Image optimization service
 
 ## Project Roadmap
 
-### Phase 1: Planning & Preparation (Current)
+### Phase 1: MVP (Current)
+- Image hotspot editor
+- Feed browsing
+- Authentication UI
+- E-commerce integration framework
 
-- **Timeline**: (TBD)
-- **Status**: In Progress
-- **Deliverables**:
-  - Requirements finalization
-  - Tech stack selection
-  - Architecture design
-  - Development environment setup
-  - Initial sprints planning
+### Phase 2: Backend Integration (Q1 2025)
+- API endpoints
+- Database schema
+- User authentication backend
+- Product caching
 
-### Phase 2: MVP Development (Planned)
+### Phase 3: Marketplace Launch (Q2 2025)
+- Affiliate program integration
+- Revenue sharing dashboard
+- Advanced analytics
+- Designer portfolio
 
-- **Timeline**: (TBD)
-- **Deliverables**:
-  - Core user authentication
-  - Basic portfolio showcase
-  - Simple project management
-  - Client messaging
+### Phase 4: Platform Expansion (Q3+ 2025)
+- Mobile app (React Native)
+- AI-powered recommendations
+- 3D room visualization
+- Community features
 
-### Phase 3: Beta Launch (Planned)
+## Glossary
 
-- **Timeline**: (TBD)
-- **Deliverables**:
-  - Closed beta testing
-  - Bug fixes and optimization
-  - User feedback integration
-  - Production readiness
+- **Hotspot**: Interactive marker on image with product information
+- **Tag**: Label and metadata for a hotspot
+- **Platform**: E-commerce marketplace (Shopee, Tiki, etc.)
+- **Affiliate Link**: Monetized product URL
+- **Feed**: Collection of design photos
+- **VND**: Vietnamese Dong (currency)
 
-### Phase 4: Public Launch (Planned)
+## Support & References
 
-- **Timeline**: (TBD)
-- **Deliverables**:
-  - Public release
-  - Marketing launch
-  - User support setup
+### Internal Documentation
+- [Codebase Summary](./codebase-summary.md)
+- [Code Standards](./code-standards.md)
+- [System Architecture](./system-architecture.md)
+- [Project Roadmap](./project-roadmap.md)
 
-### Phase 5: Growth & Enhancement (Planned)
+### Tech Stack References
+- [Next.js 16 Docs](https://nextjs.org/)
+- [React 18 Hooks](https://react.dev/)
+- [TypeScript 5.6](https://www.typescriptlang.org/)
+- [Tailwind CSS 3.4](https://tailwindcss.com/)
 
-- **Timeline**: (TBD)
-- **Deliverables**:
-  - Feature expansion
-  - Performance optimization
-  - Marketplace enhancements
-
-## Dependencies & Integration
-
-### External Services (TBD)
-
-- Email service for notifications
-- Cloud storage for images
-- Payment gateway (if needed)
-- (To be defined)
-
-### Development Infrastructure
-
-- GitHub repository for version control
-- GitHub Actions for CI/CD
-- ClaudeKit Engineer for AI-powered development workflow
-
-## Development Workflow
-
-### AI-Powered Development Process
-
-This project leverages ClaudeKit Engineer for:
-
-1. **Planning** - AI agents research and create implementation plans
-2. **Implementation** - Code generation and feature development with AI assistance
-3. **Testing** - Automated test creation and validation
-4. **Code Review** - Automated code quality analysis
-5. **Documentation** - Auto-updating documentation system
-6. **Git Operations** - Professional commit management
-
-### Key Commands
-
-- `/bootstrap` - Initialize project from scratch
-- `/plan [task]` - Create implementation plans
-- `/cook [tasks]` - Implement features end-to-end
-- `/test` - Run test suites
-- `/docs:update` - Update project documentation
-
-See `.claude/workflows/` for detailed workflow documentation.
-
-## Compliance & Standards
-
-### Code Standards
-
-- YANGI (You Aren't Gonna Need It)
-- KISS (Keep It Simple, Stupid)
-- DRY (Don't Repeat Yourself)
-- See `./docs/code-standards.md` for detailed standards
-
-### Git Standards
-
-- [Conventional Commits](https://conventionalcommits.org/)
-- Clean commit history
-- Professional PR descriptions
-
-### Documentation Standards
-
-- Markdown format
-- Up-to-date documentation (< 24 hours lag)
-- Comprehensive coverage with examples
-- Clear architecture documentation
-
-### Testing Standards
-
-- Unit test coverage > 80%
-- Integration tests for critical flows
-- Error scenario coverage
-- Performance validation
-
-## Next Steps
-
-### Immediate Actions (Week 1)
-
-1. Define detailed project requirements
-2. Research and select technology stack
-3. Design system architecture
-4. Set up development environment
-5. Plan initial sprints
-
-### Short-term Goals (Weeks 2-4)
-
-1. Finalize architecture and design
-2. Set up CI/CD pipeline
-3. Create database schema
-4. Begin API development
-5. Plan UI/UX design
-
-### Medium-term Goals (Months 2-3)
-
-1. MVP feature development
-2. Testing and QA
-3. Beta user onboarding
-4. Initial market validation
+### E-Commerce Integrations
+- [Shopee Affiliate API](https://shopee.com/)
+- [Tiki Affiliate Program](https://tiki.vn/)
+- [Lazada Seller Center](https://sellercenter.lazada.com/)
 
 ## Unresolved Questions
 
-1. **Market Position**: What is the exact market position vs competitors?
-2. **Tech Stack**: Which technology stack should we use? (Frontend, Backend, Database)
-3. **Team Structure**: What is the development team size and composition?
-4. **Timeline**: What are the exact launch timelines for each phase?
-5. **Budget**: What is the development budget and resource constraints?
-6. **Feature Priority**: Which features are must-have vs nice-to-have?
-7. **Monetization**: What is the monetization strategy (if any)?
-8. **Geographic Scope**: Will this start with Vietnam-only or plan for regional expansion?
-9. **Languages**: Should the platform support multiple languages initially?
-10. **Compliance**: What specific Vietnamese regulations apply?
-
-## Related Documentation
-
-- [Code Standards](./code-standards.md) - Coding standards and conventions
-- [Codebase Summary](./codebase-summary.md) - Current codebase structure
-- [System Architecture](./system-architecture.md) - System design and architecture
-- [Project Roadmap](./project-roadmap.md) - Detailed phase breakdown and timeline
+1. **Backend Timeline**: When will backend API be ready?
+2. **Database Choice**: PostgreSQL or MongoDB for product data?
+3. **Payment Integration**: Direct payment or affiliate-only model?
+4. **Mobile Strategy**: Native app or PWA?
+5. **Scaling Plan**: Expected concurrent users at launch?
+6. **Analytics**: Third-party service or custom tracking?
+7. **Support Channel**: Email, chat, or community forum?
+8. **Content Moderation**: User-generated design approval process?

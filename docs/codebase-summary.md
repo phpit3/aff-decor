@@ -1,525 +1,487 @@
 # Codebase Summary
 
-**Last Updated**: 2025-12-15
+**Project**: GocDecor (gocdecor)
+**Last Updated**: 2025-12-24
 **Version**: 0.1.0
-**Status**: Planning Phase
-**Project**: Goc Decor (gocdecor)
+**Status**: MVP Development Phase
+**Repository**: Vietnamese Interior Design Image Tagging Platform
 
-## Executive Summary
+## Overview
 
-The gocdecor project is a new interior design and decoration brand platform. It is currently in the **Planning Phase** with no production source code yet. The project structure is initialized with the ClaudeKit Engineer template, which provides AI-powered development workflows and project management infrastructure.
+GocDecor is an active Next.js 16 + React 18.3 application for Vietnamese interior design image tagging. The application features a complete hotspot editor, feed system, authentication UI, and e-commerce integration framework. The codebase uses TypeScript 5.6 with Tailwind CSS 3.4 for styling and includes comprehensive component architecture with localStorage persistence.
 
-## Project Status
-
-- **Phase**: Planning & Preparation
-- **Codebase**: Initialized with ClaudeKit template
-- **Production Code**: None yet (to be created)
-- **Development Status**: Pre-development
-
-## Directory Structure Overview
+## Project Structure
 
 ```
 gocdecor/
-├── .claude/                         # Claude Code configuration
-│   ├── agents/                      # AI agent definitions
-│   ├── commands/                    # Slash command definitions
-│   ├── hooks/                       # Git hooks and utilities
-│   ├── skills/                      # Reusable knowledge modules
-│   └── workflows/                   # Development workflow definitions
-│
-├── docs/                            # Project documentation
-│   ├── assets/                      # Images and media files
-│   ├── project-overview-pdr.md      # Project vision and requirements
-│   ├── code-standards.md            # Coding standards
-│   ├── codebase-summary.md          # This file
-│   ├── system-architecture.md       # System architecture
-│   ├── project-roadmap.md           # Development roadmap
-│   └── design-guidelines.md         # Design system guidelines
-│
-├── plans/                           # Implementation plans
-│   ├── reports/                     # Agent communication reports
-│   └── [phase-specific-plans]/      # Phase-specific plans
-│
-├── .github/                         # GitHub configuration
-│   └── workflows/                   # CI/CD workflow definitions
-│
-├── CLAUDE.md                        # Claude Code instructions
-├── README.md                        # Project README
-├── package.json                     # Node.js project configuration
-└── LICENSE                          # Project license
-
+├── app/                       # Next.js App Router pages
+│   ├── layout.tsx            # Root layout with AuthProvider
+│   ├── page.tsx              # Home page
+│   ├── globals.css           # Global Tailwind styles
+│   ├── (auth)/               # Auth route group
+│   │   ├── layout.tsx        # Auth-specific layout
+│   │   ├── login/page.tsx    # Login page
+│   │   └── signup/page.tsx   # Signup page
+│   ├── hotspot/page.tsx      # Hotspot editor page
+│   └── feeds/
+│       ├── page.tsx          # Feed list page
+│       └── [id]/page.tsx     # Feed detail page
+├── components/               # React components (21 files)
+│   ├── HomePage.tsx          # Home page main component
+│   ├── FeedsPage.tsx         # Feed listing component
+│   ├── FeedDetailPage.tsx    # Feed detail view
+│   ├── HotspotEditorPage.tsx # Hotspot editor main
+│   ├── Toolbar.tsx           # Navigation toolbar
+│   ├── ImageUploader.tsx     # Drag-drop uploader
+│   ├── TaggableImage.tsx     # Image with zoom/pan
+│   ├── TagForm.tsx           # Tag input form
+│   ├── Marker.tsx            # Hotspot marker
+│   ├── ProductTooltip.tsx    # Product info tooltip
+│   ├── TagListPanel.tsx      # Tag list sidebar
+│   ├── SpaceDetailsForm.tsx  # Space metadata form
+│   ├── auth/                 # Auth components
+│   │   ├── LoginForm.tsx
+│   │   ├── SignupForm.tsx
+│   │   └── HeaderAuth.tsx
+│   ├── feed/                 # Feed components
+│   │   ├── PostCard.tsx
+│   │   ├── FilterBar.tsx
+│   │   └── ShopThisLook.tsx
+│   └── ui/                   # UI primitives
+│       ├── logo.tsx
+│       ├── button.tsx
+│       └── hover-card.tsx
+├── hooks/                    # Custom React hooks
+│   ├── useImageTags.ts       # Tag state management
+│   └── useInView.ts          # Viewport detection
+├── lib/                      # Utilities & helpers
+│   ├── api.ts                # HTTP client (cookie-based auth)
+│   ├── auth-context.tsx      # Auth state Context
+│   ├── storage.ts            # localStorage wrapper
+│   ├── export.ts             # JSON export/import
+│   ├── mock-data.ts          # Mock feed data
+│   ├── utils.ts              # clsx wrapper
+│   └── toast.ts              # Toast notification wrapper
+├── types/                    # TypeScript definitions
+│   └── index.ts              # Core types
+├── public/                   # Static assets
+├── docs/                     # Project documentation
+├── .claude/                  # Claude Code configuration
+├── package.json              # Dependencies & scripts
+└── .gitignore               # Version control exclusions
 ```
 
-## Key Configuration Files
+## Core Application Code
 
-### CLAUDE.md
+### Page Structure (App Router)
+- **Home** (`/`): HomePage.tsx - Landing page with hero section
+- **Login** (`/auth/login`): LoginForm.tsx - User authentication
+- **Signup** (`/auth/signup`): SignupForm.tsx - User registration
+- **Hotspot Editor** (`/hotspot`): HotspotEditorPage.tsx - Main editor interface
+- **Feeds** (`/feeds`): FeedsPage.tsx - Design collection browsing
+- **Feed Detail** (`/feeds/[id]`): FeedDetailPage.tsx - Individual design view
 
-- **Purpose**: Provides instructions for Claude Code when working with the repository
-- **Contents**: Role definitions, workflow references, documentation management guidelines
-- **Status**: Configured for gocdecor project
-- **Key Workflows**:
-  - Primary workflow: `./.claude/workflows/primary-workflow.md`
-  - Development rules: `./.claude/workflows/development-rules.md`
-  - Orchestration protocols: `./.claude/workflows/orchestration-protocol.md`
-  - Documentation management: `./.claude/workflows/documentation-management.md`
+### Component Hierarchy
+
+**Layout Components**:
+- Root `layout.tsx` - Wraps entire app with AuthProvider
+- Auth `layout.tsx` - Auth-specific styling
+- Toolbar - Navigation across all pages
+
+**Editor Components**:
+- HotspotEditorPage (container)
+  - ImageUploader (drag-drop file input)
+  - TaggableImage (image with zoom/pan via react-zoom-pan-pinch)
+  - Marker (individual hotspot visual)
+  - TagForm (inline + sheet modal input)
+  - TagListPanel (sidebar with all tags)
+  - SpaceDetailsForm (metadata)
+
+**Feed Components**:
+- FeedsPage (list container)
+  - FilterBar (collection filters)
+  - PostCard (design card with images)
+- FeedDetailPage (detail container)
+  - ProductTooltip (hover info)
+  - ShopThisLook (call-to-action)
+
+**Auth Components**:
+- LoginForm - Email/password input
+- SignupForm - Registration form
+- HeaderAuth - Current user display
+
+**UI Primitives**:
+- button.tsx - Reusable button component
+- logo.tsx - GocDecor logo
+- hover-card.tsx - Hover tooltip container
+
+### Current State
+
+**Implemented**:
+- Full UI/component structure (21 components)
+- Hotspot editor with zoom/pan functionality
+- Tag management (create, read, update, delete)
+- JSON import/export functionality
+- localStorage persistence
+- Authentication pages (login/signup)
+- Feed browsing interface
+- E-commerce platform integration framework
+- TypeScript types for data models
+- Tailwind CSS custom theme
+
+**Not Yet Implemented**:
+- Backend API endpoints
+- Real authentication backend
+- Database integration
+- Image upload to server
+- User session management
+- Analytics tracking
+- E-commerce affiliate API calls
+- Mobile responsiveness (full)
+
+### Technology Stack
+
+**Runtime**:
+- Node.js >= 18.0.0
+- npm package manager
+
+**Development Tools**:
+- Claude Code CLI (agent orchestration)
+- Git (version control)
+- Semantic Release (versioning)
+- Commitlint (commit standards)
+- Husky (git hooks)
+- Repomix (codebase compaction)
+
+**CI/CD**:
+- GitHub Actions workflows
+- Conventional Commits enforcement
+- Semantic versioning
+- Automated releases
+
+## Core Components
+
+### 1. Agent System (14+ Agents)
+
+**Planning & Research**:
+- `planner.md` - Technical planning and architecture
+- `researcher.md` - Research and analysis
+- `brainstormer.md` - Solution ideation
+
+**Implementation**:
+- Main agent - Code implementation
+- `ui-ux-designer.md` - Design creation
+- `database-admin.md` - Database operations
+- `scout.md` - Parallel exploration
+
+**Quality**:
+- `code-reviewer.md` - Code quality assessment
+- `tester.md` - Testing and validation
+- `debugger.md` - Issue analysis
+
+**Operations**:
+- `docs-manager.md` - Documentation management
+- `git-manager.md` - Version control operations
+- `project-manager.md` - Project tracking
+
+### 2. Slash Commands (50+)
+
+**Core Development**:
+- `/plan [task]` - Research and planning
+- `/cook [tasks]` - Feature implementation
+- `/test` - Run tests
+- `/ask [question]` - Technical consultation
+
+**Fixing & Debugging**:
+- `/debug [issues]` - Issue analysis
+- `/fix:fast` - Quick fixes
+- `/fix:hard` - Complex problems
+- `/fix:ci`, `/fix:test`, `/fix:types` - Specialized fixes
+
+**Design & Content**:
+- `/design:fast`, `/design:good` - Design creation
+- `/content:fast`, `/content:good` - Content creation
+
+**Documentation**:
+- `/docs:init` - Initialize docs
+- `/docs:update` - Update docs
+- `/docs:summarize` - Generate summaries
+
+**Git Operations**:
+- `/git:cm` - Stage and commit
+- `/git:cp` - Commit and push
+- `/git:pr` - Create pull requests
+
+**Project Management**:
+- `/watzup` - Status review
+- `/journal` - Development journaling
+- `/scout` - Codebase exploration
+
+### 3. Skills Library (20+ Skills)
+
+**DevOps & Cloud**:
+- Cloudflare Workers, R2, Pages, KV
+- Google Cloud Platform (Compute, Storage)
+- Docker containerization
+
+**Databases**:
+- MongoDB (document database)
+- PostgreSQL (relational database)
+
+**Web Frameworks**:
+- Next.js & React
+- Turborepo (monorepos)
+- RemixIcon library
+
+**UI & Styling**:
+- shadcn/ui components
+- Tailwind CSS utilities
+- Canvas-based design
+
+**Authentication**:
+- Better Auth integration
+- OAuth 2.1 flows
+- JWT & session management
+
+**Debugging & Problem Solving**:
+- Systematic debugging
+- Root cause analysis
+- Meta-pattern recognition
+- Collision-zone thinking
+
+**Development Tools**:
+- Chrome DevTools automation
+- Sequential thinking
+- Skill creator
+
+**Media Processing**:
+- FFmpeg (video/audio)
+- ImageMagick (images)
+- AI Multimodal (Gemini)
+
+**Document Processing**:
+- PDF, DOCX, PPTX, XLSX handling
+
+**Other**:
+- Shopify ecommerce
+- MCP server building
+- Google Analytics
+- Payment processing (SePay, Polar)
+
+### 4. Hook System (4 Core Hooks)
+
+**Session-Init** (`session-init.cjs`):
+- Detects project type (monorepo/library)
+- Identifies package manager
+- Detects frameworks
+- Sets 25+ environment variables
+
+**Dev-Rules-Reminder** (`dev-rules-reminder.cjs`):
+- Injects development rules
+- Smart context deduplication
+- Suggests workflows
+- Token-efficient
+
+**Subagent-Init** (`subagent-init.cjs`):
+- Minimal context injection (~200 tokens)
+- Efficient agent-to-agent communication
+- Reduces token overhead
+
+**Scout-Block** (`scout-block.cjs`):
+- Cross-platform (Windows/Unix)
+- Blocks heavy directories (node_modules, .git, etc.)
+- Improves response time
+- Zero-config setup
+
+### 5. Workflows
+
+**Primary Workflow** (`.claude/workflows/primary-workflow.md`):
+- Complete development cycle
+- Code → Testing → Review → Docs → Deploy
+
+**Development Rules** (`.claude/workflows/development-rules.md`):
+- YAGNI, KISS, DRY principles
+- File size limits (< 500 lines)
+- Code quality standards
+- Pre-commit/push rules
+
+**Orchestration Protocol** (`.claude/workflows/orchestration-protocol.md`):
+- Sequential chaining
+- Parallel execution
+- Agent coordination patterns
+
+**Documentation Management** (`.claude/workflows/documentation-management.md`):
+- Keep docs synchronized
+- Auto-update triggers
+- Freshness checks
+
+## Development Standards
+
+### Code Standards
+- **Files**: < 500 lines per file
+- **Naming**: kebab-case for files, camelCase for vars
+- **Testing**: > 80% coverage target
+- **Security**: Input validation, no hardcoded secrets
+- **Error Handling**: Try-catch everywhere
+
+### Git Standards
+- **Format**: Conventional Commits
+- **Types**: feat, fix, docs, refactor, test, ci
+- **Versioning**: Semantic (MAJOR.MINOR.PATCH)
+- **History**: Clean, professional commits
+
+### Documentation Standards
+- **Format**: Markdown
+- **Location**: `./docs/` directory
+- **Freshness**: < 24 hours lag
+- **Coverage**: Comprehensive and up-to-date
+
+## Configuration Files
 
 ### package.json
-
-- **Purpose**: Node.js project configuration
-- **Status**: To be configured with actual dependencies
-- **Expected Contents** (TBD):
-  - Project metadata (name, version, description)
-  - Scripts for development, testing, building
-  - Dependencies and dev dependencies
-  - Git hooks configuration
-
-### .gitignore
-
-- **Purpose**: Specifies files to exclude from version control
-- **Status**: Standard configuration applied
-
-## ClaudeKit Template Structure
-
-### .claude/ Directory
-
-**agents/** - AI Agent Definitions
-
-- Format: Markdown files with frontmatter
-- Purpose: Define specialized AI agents for different tasks
-- Examples (from template):
-  - Planner agents for research and planning
-  - Developer agents for implementation
-  - Tester agents for quality assurance
-  - Reviewer agents for code review
-  - Documentation agents for maintaining docs
-
-**commands/** - Slash Commands
-
-- Format: Markdown files with argument handling
-- Purpose: Define callable commands that trigger agent workflows
-- Example commands:
-  - `/plan` - Create implementation plans
-  - `/cook` - Implement features end-to-end
-  - `/test` - Run test suites
-  - `/fix` - Analyze and fix issues
-  - `/docs:update` - Update documentation
-
-**workflows/** - Workflow Definitions
-
-- **primary-workflow.md** - Main development workflow
-- **development-rules.md** - Development guidelines and best practices
-- **orchestration-protocol.md** - Agent coordination protocols
-- **documentation-management.md** - Documentation update procedures
-
-**skills/** - Reusable Knowledge Modules
-
-- Format: Directory-based with SKILL.md file
-- Purpose: Provide specialized knowledge for specific technologies
-- Categories:
-  - Authentication (Better Auth)
-  - Cloud platforms (Cloudflare, AWS, GCP)
-  - Databases (PostgreSQL, MongoDB)
-  - Frontend frameworks
-  - Backend frameworks
-  - Development tools
-
-**hooks/** - Git Hooks & Scripts
-
-- Purpose: Automated checks and validations
-- Includes scout-block hook for performance optimization
-
-### docs/ Directory
-
-**Existing Documentation Files**:
-
-1. **project-overview-pdr.md** (NEW - GOCDECOR SPECIFIC)
-
-   - Project vision and mission
-   - Target users and personas
-   - Key features (TBD)
-   - Technical requirements
-   - Success metrics
-   - Roadmap and timeline
-   - Unresolved questions
-
-2. **code-standards.md** (NEW - GOCDECOR SPECIFIC)
-
-   - Core development principles (YANGI, KISS, DRY)
-   - File organization standards
-   - Naming conventions
-   - Code style guidelines
-   - Security standards
-   - Testing standards
-   - Git standards
-   - Documentation standards
-
-3. **system-architecture.md** (NEW - GOCDECOR SPECIFIC)
-
-   - Architectural vision
-   - High-level architecture pattern
-   - Component architecture
-   - Technology stack (TBD)
-   - Data model
-   - Integration points
-   - Security architecture
-   - Deployment architecture
-   - Scalability considerations
-   - API design principles
-
-4. **project-roadmap.md** (EXISTING - TEMPLATE)
-
-   - Development phases and milestones
-   - Timeline and dependencies
-   - Success criteria
-   - Risk assessment
-
-5. **design-guidelines.md** (EXISTING - TEMPLATE)
-   - Design system documentation
-   - UI/UX standards
-   - Component guidelines
-   - Accessibility requirements
-
-### plans/ Directory
-
-**Purpose**: Store detailed implementation plans and research reports
-
-**Structure**:
-
-- `plans/YYMMDD-HHmm-plan-name/` - Dated plan directories
-- `plans/[name]/research/` - Research reports
-- `plans/[name]/reports/` - Agent communication reports
-- `plans/[name]/phase-XX-name.md` - Detailed phase plans
-
-**Status**: No implementation plans yet (to be created during development)
-
-## Development Infrastructure
-
-### GitHub Actions Workflows
-
-- **Location**: `.github/workflows/`
-- **Purpose**: CI/CD automation
-- **Typical Workflows**:
-  - Automated testing on push
-  - Linting and code quality checks
-  - Build verification
-  - Automated releases
-
-### Git Configuration
-
-- **Conventional Commits**: Required format
-- **Branches**: Feature/fix/refactor naming convention
-- **Pre-commit Hooks**: Linting, secret scanning
-- **Pre-push Hooks**: Test execution, type checking
-
-## Technology Stack Status
-
-**Frontend**: TBD
-
-- Framework options: React, Vue, Svelte
-- Styling: Tailwind CSS (proposed)
-- State management: TBD
-- Build tool: Vite or Webpack
-
-**Backend**: TBD
-
-- Runtime: Node.js, Python, or other
-- Framework: Express, Nest.js, FastAPI, etc.
-- API: REST or GraphQL
-
-**Database**: TBD
-
-- Primary: PostgreSQL, MongoDB, or MySQL
-- Caching: Redis or Memcached
-
-**Infrastructure**: TBD
-
-- Hosting: AWS, GCP, Azure, or other
-- Storage: Cloud object storage + CDN
-- Deployment: Docker + Kubernetes or PaaS
-
-## Code Organization Standards (To Be Applied)
-
-### File Naming
-
-- **Source files**: kebab-case (e.g., `user-service.js`)
-- **Components**: PascalCase (e.g., `UserProfile.jsx`)
-- **Tests**: Match source with `.test` suffix (e.g., `user-service.test.js`)
-- **Documentation**: kebab-case (e.g., `api-endpoints.md`)
-
-### Directory Organization
-
-- `src/components/` - Reusable UI components
-- `src/pages/` - Page components (if frontend)
-- `src/services/` - Business logic
-- `src/utils/` - Utility functions
-- `src/api/` - API routes (if backend)
-- `src/types/` - TypeScript type definitions
-- `tests/unit/` - Unit tests
-- `tests/integration/` - Integration tests
-- `tests/e2e/` - End-to-end tests
-
-### File Size Limits
-
-- Maximum: 500 lines of code per file
-- Refactoring required if exceeded
-- Exceptions documented and justified
-
-## Development Workflow
-
-### AI-Powered Agent System
-
-The project uses ClaudeKit Engineer's multi-agent system:
-
-1. **Planning Agents** - Research and architecture
-2. **Implementation Agents** - Code generation and features
-3. **Testing Agents** - Quality assurance and validation
-4. **Review Agents** - Code review and optimization
-5. **Documentation Agents** - Auto-updating documentation
-
-### Typical Development Cycle
-
-```
-1. `/plan [task]` - AI agents research and plan
-2. `/cook [task]` - AI agents implement features
-3. `/test` - Automated test execution
-4. Code Review - Automated quality checks
-5. Documentation Update - Auto-update docs
-6. `/git:cm` - Professional commit
-```
-
-## Documentation Management
-
-### Key Principles
-
-- **Living Documentation**: Docs updated as code changes
-- **Single Source of Truth**: Documentation reflects actual implementation
-- **Automated Updates**: Codebase summary auto-generated with repomix
-- **Version Tracking**: All changes documented with dates
-
-### Update Triggers
-
-- Feature implementation
-- Major milestones
-- Bug fixes
-- Security updates
-- Weekly reviews
-
-### Documentation Files
-
-- Project Overview PDR - Vision, requirements, roadmap
-- Code Standards - Conventions and best practices
-- System Architecture - Technical design decisions
-- Codebase Summary - This file (updated regularly)
-- API Documentation - Endpoint specifications
-- Deployment Guide - Setup and deployment instructions
-
-## Testing Infrastructure
-
-**Status**: To be configured
-
-**Test Framework** (TBD):
-
-- Jest or Vitest for unit tests
-- Testing Library for component tests
-- Cypress or Playwright for E2E tests
-
-**Test Organization**:
-
-- `tests/unit/` - Unit tests
-- `tests/integration/` - Integration tests
-- `tests/e2e/` - End-to-end tests
-- `tests/fixtures/` - Test data
-
-**Coverage Requirements**:
-
-- Unit tests: > 80% coverage
-- Integration tests: Critical workflows
-- Error scenarios: All paths tested
-
-## Quality Assurance
-
-### Code Review Checklist
-
-- Implements required features
-- Handles edge cases and errors
-- Follows naming conventions
-- Adheres to file size limits
-- No hardcoded secrets
-- Comprehensive testing
-- Documentation updated
-
-### Pre-commit Checks
-
-- Conventional commit format
-- No secrets or credentials
-- No debug code
-- Linting passes
-- Type checks pass
-
-### Pre-push Checks
-
-- All tests pass
-- Build succeeds
-- No linting errors
-
-## Security Considerations
-
-### Authentication (TBD)
-
-- User registration and login
-- Email verification
-- Password reset
-- Multi-factor authentication (future)
-
-### Data Protection (TBD)
-
-- HTTPS/TLS encryption
-- Secure password hashing (bcrypt, Argon2)
-- Sensitive data encryption
-- PII protection compliance
-
-### API Security (TBD)
-
-- Input validation
-- Rate limiting
-- CORS configuration
-- CSRF protection
-- SQL injection prevention
-
-## Performance Optimization
-
-### Planned Optimizations
-
-- Database indexing strategy
-- Query optimization
-- Image compression and CDN
-- Frontend code splitting
-- API response caching
-
-## Deployment Strategy
-
-**Development Environment**:
-
-- Local setup with Docker Compose
-- Environment variables for configuration
-
-**Staging Environment**:
-
-- Production-like setup
-- Pre-production validation
-
-**Production Environment**:
-
-- High availability
-- Load balancing
-- Database replication
-- Monitoring and alerting
-- Automated backups
-
-## Monitoring & Logging
-
-**Status**: To be configured
-
-**Infrastructure**:
-
-- Application performance monitoring (APM)
-- Error tracking (Sentry)
-- Log aggregation (ELK, Datadog)
-- Uptime monitoring
-
-## Project Dependencies
-
-### Development Tools
-
 - Node.js >= 18.0.0
-- Git for version control
-- Claude Code or OpenCode CLI
-- Docker (recommended)
+- Development dependencies for testing, linting, releases
+- Scripts for common tasks
+- Ready for application code
+
+### .github/workflows/release.yml
+- Automated releases on main branch
+- Semantic versioning
+- Changelog generation
+- GitHub releases with notes
+
+### .releaserc.json
+- Semantic Release configuration
+- Commit type mapping
+- Changelog format
+- NPM publishing (optional)
+
+### .commitlintrc.json
+- Conventional commit enforcement
+- Commit message validation
+
+## Getting Started
+
+### Project Setup
+1. Review ClaudeKit documentation: `./CLAUDE.md`
+2. Read development rules: `./.claude/workflows/development-rules.md`
+3. Explore available agents: `./.claude/agents/`
+4. Check available commands: `./guide/COMMANDS.md` (if present)
+
+### Development Workflow
+1. Define requirements and create plan: `/plan [task]`
+2. Implement features: `/cook [features]`
+3. Write tests: `/test`
+4. Review code: Code review agent
+5. Update documentation: `/docs:update`
+6. Commit changes: `/git:cm`
+
+### Quick Commands
+
+```bash
+# Create implementation plan
+/plan "add user authentication"
+
+# Implement a feature
+/cook "implement user authentication"
+
+# Run tests
+/test
+
+# Update documentation
+/docs:update
+
+# Commit changes
+/git:cm
+
+# Debug an issue
+/debug "API timeout errors"
+
+# Create pull request
+/git:pr feature/new-feature main
+```
+
+## File Statistics
+
+**Total Files**:
+- Configuration: 6 files
+- Documentation: 10+ files
+- Assets: 13+ image/media files
+- Agents: 14+ agent definitions
+- Commands: 50+ command definitions
+- Skills: 20+ skill modules
+- Hooks: 4 core hooks
+- Workflows: 4 workflow files
+
+**Key Directories**:
+- `.claude/` - Core configuration (19 directories)
+- `docs/` - Documentation (9 directories + files)
+- `plans/` - Implementation artifacts
+
+## Development Principles
+
+### YAGNI (You Aren't Gonna Need It)
+Implement features only when needed, avoid over-engineering.
+
+### KISS (Keep It Simple, Stupid)
+Prefer simple, straightforward solutions over complex ones.
+
+### DRY (Don't Repeat Yourself)
+Eliminate code duplication, maintain single source of truth.
+
+### Security First
+- Input validation on all user data
+- No hardcoded secrets or credentials
+- Pre-commit secret scanning
+- Secure error handling
+
+### Test Coverage
+- Aim for > 80% unit test coverage
+- Integration tests for critical flows
+- Error scenario testing
+- Performance validation
+
+## Integration Capabilities
+
+### MCP (Model Context Protocol)
+- `docs-seeker` - Documentation reading
+- `sequential-thinking` - Problem decomposition
+- `ai-multimodal` - Visual understanding
 
 ### External Services
+- GitHub (Actions, Releases, PRs)
+- Discord (notifications)
+- NPM (optional publishing)
 
-- GitHub for repository hosting
-- GitHub Actions for CI/CD
-- Cloud provider for hosting (TBD)
-- Email service (TBD)
-- File storage service (TBD)
+## Next Steps
 
-## Next Steps (Planning Phase)
+1. **Define Requirements**: Clarify project purpose
+2. **Create Feature List**: Identify MVP features
+3. **Plan Implementation**: Use `/plan` command
+4. **Start Coding**: Use `/cook` command
+5. **Maintain Standards**: Follow code standards
+6. **Keep Docs Updated**: Use `/docs:update`
 
-1. **Requirements Finalization** - Complete detailed requirements
-2. **Tech Stack Selection** - Choose technology stack
-3. **Architecture Design** - Finalize system architecture
-4. **Development Environment Setup** - Configure local development
-5. **Sprint Planning** - Plan initial sprints
+## References
 
-## Important Notes
+### Internal Documentation
+- [Project Overview & PDR](./project-overview-pdr.md)
+- [Code Standards](./code-standards.md)
+- [System Architecture](./system-architecture.md)
+- [Project Instructions](../CLAUDE.md)
 
-- This is a **brand new project** with no production code yet
-- All code will follow the standards in `code-standards.md`
-- All architecture will follow guidelines in `system-architecture.md`
-- Technology stack decisions will be made during planning phase
-- Documentation will be maintained with every code change
-- ClaudeKit Engineer provides the development workflow infrastructure
+### External Resources
+- [Claude Code Docs](https://docs.claude.com/)
+- [Conventional Commits](https://conventionalcommits.org/)
+- [Semantic Versioning](https://semver.org/)
 
-## Related Documentation
+## Unresolved Questions
 
-- [Project Overview & PDR](./project-overview-pdr.md) - Project vision and requirements
-- [Code Standards](./code-standards.md) - Coding conventions and best practices
-- [System Architecture](./system-architecture.md) - Technical architecture
-- [Project Roadmap](./project-roadmap.md) - Development timeline
-- [README.md](../README.md) - Project overview and getting started
-
-## File Manifest
-
-**Documentation Files** (All in `/docs/`):
-
-- `codebase-summary.md` - This file
-- `code-standards.md` - Coding standards
-- `project-overview-pdr.md` - Project requirements
-- `system-architecture.md` - System design
-- `project-roadmap.md` - Development roadmap
-- `design-guidelines.md` - Design system
-- `assets/` - Images and media
-
-**Configuration Files** (Root directory):
-
-- `CLAUDE.md` - Claude Code instructions
-- `README.md` - Project readme
-- `package.json` - Node.js config
-- `.gitignore` - Git ignore patterns
-- `LICENSE` - Project license
-
-**Infrastructure Files**:
-
-- `.claude/` - Claude Code configuration
-- `.github/workflows/` - CI/CD workflows
-- `plans/` - Implementation plans
-
-## Summary Statistics
-
-| Metric                       | Value    |
-| ---------------------------- | -------- |
-| Project Phase                | Planning |
-| Source Code Files            | 0 (TBD)  |
-| Documentation Files          | 6        |
-| Configuration Files          | 4        |
-| Total Lines of Documentation | 2000+    |
-| Codebase Language            | TBD      |
-| Team Size                    | TBD      |
-| Development Timeline         | TBD      |
-
-## Unresolved Items
-
-1. **Technology Stack** - Frontend, backend, database not yet selected
-2. **Database Design** - Schema to be created
-3. **API Specification** - Endpoints to be defined
-4. **Infrastructure** - Cloud provider and services TBD
-5. **Team Structure** - Team size and composition TBD
-6. **Timeline** - Project phases and milestones to be confirmed
-7. **Budget** - Resource allocation TBD
-8. **Feature Priority** - Must-have vs nice-to-have features TBD
-
----
-
-**Last Generated**: 2025-12-15
-**Next Update**: When tech stack is selected or major planning milestones are reached
+1. **Feature Scope**: What is the MVP feature set for spacesharn?
+2. **Technology Stack**: Are there specific technologies to use or avoid?
+3. **Timeline**: What is the target release date?
+4. **Database**: Will the project use MongoDB, PostgreSQL, or neither?
+5. **Deployment**: Where will the project be hosted/deployed?
+6. **Scale Requirements**: What is expected user growth and scale?
+7. **UI Framework**: Will the project use React, Vue, or another framework?
+8. **Business Model**: How does the project monetize or create value?

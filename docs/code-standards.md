@@ -1,20 +1,20 @@
 # Code Standards & Codebase Structure
 
-**Last Updated**: 2025-12-15
+**Project**: spacesharn
+**Last Updated**: 2025-12-24
 **Version**: 0.1.0
-**Status**: Planning Phase
-**Applies To**: All code within gocdecor project
+**Applies To**: All code in spacesharn project
 
 ## Overview
 
-This document defines coding standards, file organization patterns, naming conventions, and best practices for the gocdecor project. All code must adhere to these standards to ensure consistency, maintainability, and quality.
+This document defines coding standards, file organization, naming conventions, and best practices for spacesharn. All code must adhere to these standards to ensure consistency, maintainability, and quality.
 
 ## Core Development Principles
 
-### YANGI (You Aren't Gonna Need It)
-- Avoid over-engineering and premature optimization
+### YAGNI (You Aren't Gonna Need It)
 - Implement features only when needed
-- Don't build infrastructure for hypothetical future requirements
+- Avoid over-engineering and premature optimization
+- Don't build infrastructure for hypothetical requirements
 - Start simple, refactor when necessary
 
 ### KISS (Keep It Simple, Stupid)
@@ -25,195 +25,195 @@ This document defines coding standards, file organization patterns, naming conve
 
 ### DRY (Don't Repeat Yourself)
 - Eliminate code duplication
-- Extract common logic into reusable functions/modules
+- Extract common logic into reusable functions
 - Use composition and abstraction appropriately
 - Maintain single source of truth
 
 ## File Organization Standards
 
-### Directory Structure (To Be Finalized)
+### Directory Structure
 
 ```
-gocdecor/
-├── .claude/                         # Claude Code configuration
-│   ├── agents/                      # Agent definitions (*.md)
-│   ├── commands/                    # Slash commands (*.md)
-│   ├── hooks/                       # Git hooks and scripts
-│   ├── skills/                      # Reusable knowledge modules
-│   └── workflows/                   # Workflow definitions
-├── docs/                            # Project documentation
-│   ├── assets/                      # Images and media
-│   └── *.md                         # Documentation files
-├── src/                             # Source code (structure TBD)
-│   ├── components/                  # (if frontend)
-│   ├── pages/                       # (if frontend)
-│   ├── api/                         # (if backend)
-│   ├── services/                    # Business logic
-│   ├── utils/                       # Utility functions
-│   └── types/                       # TypeScript types
-├── tests/                           # Test suites
-│   ├── unit/
-│   ├── integration/
-│   └── e2e/
-├── plans/                           # Implementation plans
-├── .github/                         # GitHub workflows
-├── .gitignore                       # Git ignore patterns
-├── CLAUDE.md                        # Claude Code instructions
-├── README.md                        # Project README
-├── package.json                     # Node.js dependencies
-└── LICENSE                          # License file
+spacesharn/
+├── .claude/                    # Claude Code configuration
+│   ├── agents/                # Agent definitions
+│   ├── commands/              # Slash commands
+│   ├── hooks/                 # Git hooks & performance scripts
+│   ├── skills/                # Specialized skill modules
+│   └── workflows/             # Workflow definitions
+├── .github/workflows/         # CI/CD automation
+├── docs/                      # Project documentation
+├── plans/                     # Implementation plans & reports
+├── src/                       # Application source code (TBD)
+├── tests/                     # Test suites (TBD)
+├── CLAUDE.md                  # Claude Code instructions
+├── README.md                  # Project overview
+├── package.json               # Node.js configuration
+└── .gitignore                # Git exclusions
 ```
-
-**Note**: The exact structure will be finalized during tech stack selection phase.
 
 ### File Naming Conventions
 
-**Agent Definitions** (`.claude/agents/`, `.opencode/agent/`):
+**Agent Definitions** (`.claude/agents/`):
 - Format: `[agent-name].md`
-- Use kebab-case: `planner.md`, `code-reviewer.md`
+- Use kebab-case: `code-reviewer.md`, `docs-manager.md`
 - Descriptive, role-based names
+- Example: `planner.md`, `tester.md`
 
 **Commands** (`.claude/commands/`):
-- Format: `[command-name].md` or `[category]/[command-name].md`
+- Format: `[command-name].md` or `[category]/[command].md`
 - Use kebab-case for names
 - Group related commands in subdirectories
+- Examples: `plan.md`, `fix/ci.md`, `design/screenshot.md`
 
 **Skills** (`.claude/skills/`):
 - Format: `[skill-name]/SKILL.md`
 - Use kebab-case for directory names
 - Main file always named `SKILL.md`
+- Examples: `better-auth/SKILL.md`, `cloudflare-workers/SKILL.md`
 
 **Documentation** (`docs/`):
 - Format: `[document-purpose].md`
 - Use kebab-case with descriptive names
-- Examples: `project-overview-pdr.md`, `system-architecture.md`
+- Examples: `project-overview-pdr.md`, `codebase-summary.md`
 
-**Reports** (`plans/<plan-name>/reports/`):
-- Format: `YYMMDD-from-[agent]-to-[agent]-[task].md`
-- Use date prefix for chronological sorting
-- Clear source and destination agents
+**Source Code** (`src/` - when created):
+- JavaScript/TypeScript files: kebab-case
+  - `user-service.js`, `auth-middleware.ts`
+- React Components: PascalCase
+  - `UserProfile.jsx`, `AuthForm.tsx`
+- Test files: Match source + `.test` or `.spec`
+  - `user-service.test.js`
+
+**Plans & Reports** (`plans/`):
+- Plans: `{date}-[feature-name]-plan.md`
+- Reports: `{date}-from-[agent]-to-[agent]-[task]-report.md`
+- Use ISO date format: YYYYMMDD
 
 ## File Size Management
 
 ### Hard Limits
-- **Maximum file size**: 500 lines of code
+- **Maximum**: 500 lines per file
 - Files exceeding 500 lines MUST be refactored
-- Exception: Auto-generated files (with clear marking)
+- Exception: Auto-generated files (marked clearly)
 
 ### Refactoring Strategies
 
-**When file exceeds 500 lines**:
-1. Extract Utility Functions (move to separate `utils/` directory)
-2. Component Splitting (break into smaller, focused components)
-3. Service Classes (extract business logic to dedicated services)
-4. Module Organization (group related functionality into modules)
+When file exceeds 500 lines:
+1. **Extract Utilities**: Move reusable functions to separate files
+2. **Component Splitting**: Break into smaller, focused components
+3. **Service Classes**: Extract business logic to dedicated services
+4. **Module Organization**: Group related functionality into modules
+
+Example refactoring:
+```
+Before:
+  user-service.js (750 lines)
+
+After:
+  services/
+  ├── user-service.js (200 lines)
+  ├── user-validation.js (150 lines)
+  └── user-repository.js (180 lines)
+```
 
 ## Naming Conventions
 
-### Variables & Functions
+### JavaScript/TypeScript
 
-**JavaScript/TypeScript**:
-- **Variables**: camelCase
-  ```javascript
-  const userName = 'John Doe';
-  const isAuthenticated = true;
-  ```
+**Variables**: camelCase
+```javascript
+const userName = 'John';
+const isAuthenticated = true;
+const userCount = 42;
+```
 
-- **Functions**: camelCase
-  ```javascript
-  function calculateTotal(items) { }
-  const getUserById = (id) => { };
-  ```
+**Functions**: camelCase
+```javascript
+function calculateTotal(items) { }
+const getUserById = (id) => { };
+```
 
-- **Classes**: PascalCase
-  ```javascript
-  class UserService { }
-  class DesignProject { }
-  ```
+**Classes**: PascalCase
+```javascript
+class UserService { }
+class AuthenticationManager { }
+```
 
-- **Constants**: UPPER_SNAKE_CASE
-  ```javascript
-  const MAX_RETRY_COUNT = 3;
-  const API_BASE_URL = 'https://api.example.com';
-  ```
+**Constants**: UPPER_SNAKE_CASE
+```javascript
+const MAX_RETRY_COUNT = 3;
+const API_BASE_URL = 'https://api.example.com';
+```
 
-- **Private Members**: Prefix with underscore
-  ```javascript
-  class Database {
-    _connectionPool = null;
-    _connect() { }
-  }
-  ```
+**Private Members**: Prefix with underscore
+```javascript
+class Database {
+  _connectionPool = null;
+  _connect() { }
+}
+```
 
 ### Files & Directories
 
-**Source Files**:
-- **JavaScript/TypeScript**: kebab-case
-  ```
-  user-service.js
-  design-repository.ts
-  portfolio-controller.js
-  ```
+**Source Files**: kebab-case
+```
+user-service.js
+authentication-manager.ts
+api-client.js
+```
 
-- **React/Vue Components**: PascalCase
-  ```
-  UserProfile.jsx
-  DesignGallery.tsx
-  ProjectCard.vue
-  ```
+**React Components**: PascalCase
+```
+UserProfile.jsx
+AuthenticationForm.tsx
+NavigationBar.jsx
+```
 
-- **Test Files**: Match source file name + `.test` or `.spec`
-  ```
-  user-service.test.js
-  design-repository.spec.ts
-  ```
+**Test Files**: Match source + `.test` or `.spec`
+```
+user-service.test.js
+authentication-manager.spec.ts
+```
 
 **Directories**: kebab-case
 ```
 src/
 ├── components/
-├── pages/
 ├── services/
 ├── utils/
-├── api/
-└── types/
+├── api-clients/
+└── test-helpers/
 ```
 
-### API Design (To Be Finalized)
+### API Design
 
-**REST Endpoints**:
-- Use kebab-case for URLs
-- Plural nouns for collections
-- Resource IDs in path parameters
-
+**REST Endpoints**: kebab-case
 ```
-GET    /api/designers
-GET    /api/designers/:id
-POST   /api/designers
-PUT    /api/designers/:id
-DELETE /api/designers/:id
-GET    /api/projects/:projectId/images
+GET    /api/users
+GET    /api/users/:id
+POST   /api/users
+PUT    /api/users/:id
+DELETE /api/users/:id
 ```
 
-**Request/Response Fields**:
-- Use camelCase for JSON properties
+**Request/Response Fields**: camelCase
 ```json
 {
-  "designerId": 123,
-  "designerName": "Nguyen Van A",
-  "emailAddress": "designer@example.com",
-  "isVerified": true,
-  "createdAt": "2025-12-15T00:00:00Z"
+  "userId": 123,
+  "userName": "john_doe",
+  "emailAddress": "john@example.com",
+  "isVerified": true
 }
 ```
 
 ## Code Style Guidelines
 
-### General Formatting
+### Formatting
 
 **Indentation**:
 - Use 2 spaces (not tabs)
-- Consistent indentation throughout file
+- Consistent indentation throughout
 - No trailing whitespace
 
 **Line Length**:
@@ -229,7 +229,7 @@ GET    /api/projects/:projectId/images
 
 ### Comments & Documentation
 
-**File Headers** (recommended):
+**File Headers** (optional but recommended):
 ```javascript
 /**
  * User Service
@@ -237,7 +237,6 @@ GET    /api/projects/:projectId/images
  * Handles user authentication, registration, and profile management.
  *
  * @module services/user-service
- * @author Team
  * @version 1.0.0
  */
 ```
@@ -262,37 +261,36 @@ async function authenticateUser(email, password) {
 - Complex logic requires explanation
 - TODO comments include assignee and date
 ```javascript
-// TODO(team, 2025-12-15): Optimize this query for large datasets
-const designers = await db.query('SELECT * FROM designers');
+// Cache miss - fetch from database
+const user = await fetchUserFromDB(userId);
+
+// TODO(john, 2025-12-24): Optimize for large datasets
+const users = await db.query('SELECT * FROM users');
 ```
 
 ### Error Handling
 
 **Always Use Try-Catch**:
 ```javascript
-async function processProject(projectId) {
+async function processPayment(orderId) {
   try {
-    const project = await getProject(projectId);
-    const result = await executeProject(project);
-    return result;
+    const order = await getOrder(orderId);
+    const payment = await chargeCard(order.total);
+    return payment;
   } catch (error) {
-    logger.error('Project processing failed', { projectId, error });
-    throw new ProjectError('Failed to process project', { cause: error });
+    logger.error('Payment failed', { orderId, error });
+    throw new PaymentError('Failed to process payment');
   }
 }
 ```
 
-**Error Types**:
-- Create custom error classes for domain errors
-- Include context and cause
-- Provide actionable error messages
-
+**Custom Error Classes**:
 ```javascript
-class DesignError extends Error {
-  constructor(message, context) {
+class ValidationError extends Error {
+  constructor(message, field) {
     super(message);
-    this.name = 'DesignError';
-    this.context = context;
+    this.name = 'ValidationError';
+    this.field = field;
   }
 }
 ```
@@ -300,22 +298,20 @@ class DesignError extends Error {
 ## Security Standards
 
 ### Input Validation
+- Validate all user inputs
+- Sanitize before database queries
+- Check type and format
 
-**Validate All Inputs**:
 ```javascript
-function createDesignProject(projectData) {
-  // Validate required fields
-  if (!projectData.name || !projectData.designerId) {
-    throw new ValidationError('Name and designer ID required');
+function createUser(userData) {
+  if (!userData.email || !userData.password) {
+    throw new ValidationError('Email and password required');
   }
-
-  // Sanitize inputs
-  const name = sanitizeString(projectData.name);
-  const designerId = parseInt(projectData.designerId, 10);
-
-  // Validate formats
-  if (name.length < 3 || name.length > 255) {
-    throw new ValidationError('Project name must be 3-255 characters');
+  if (!isValidEmail(userData.email)) {
+    throw new ValidationError('Invalid email format');
+  }
+  if (userData.password.length < 8) {
+    throw new ValidationError('Password too short');
   }
 }
 ```
@@ -323,13 +319,13 @@ function createDesignProject(projectData) {
 ### Sensitive Data Handling
 
 **Never Commit Secrets**:
-- Use environment variables for API keys, credentials
+- Use environment variables for API keys
 - Add `.env*` to `.gitignore`
-- Use secret management systems in production
+- Use secret management in production
 
 **Never Log Sensitive Data**:
 ```javascript
-// BAD
+// BAD - never log passwords
 logger.info('User login', { email, password });
 
 // GOOD
@@ -345,54 +341,46 @@ const user = await db.query(
 );
 
 // Never concatenate user input
+// BAD: `SELECT * FROM users WHERE email = '${email}'`
 ```
 
 ## Testing Standards
 
 ### Test File Organization
-
 ```
 tests/
-├── unit/                  # Unit tests
+├── unit/              # Unit tests
 │   ├── services/
 │   └── utils/
-├── integration/           # Integration tests
+├── integration/       # Integration tests
 │   └── api/
-├── e2e/                   # End-to-end tests
-└── fixtures/              # Test data
+├── e2e/              # End-to-end tests
+└── fixtures/         # Test data
 ```
 
 ### Test Naming
-
 ```javascript
-describe('DesignService', () => {
-  describe('createProject', () => {
-    it('should create project when data is valid', async () => {
-      // Test implementation
-    });
-
-    it('should throw ValidationError when name is missing', async () => {
-      // Test implementation
-    });
+describe('UserService', () => {
+  describe('authenticateUser', () => {
+    it('should return user when credentials valid', async () => {});
+    it('should throw error when password incorrect', async () => {});
   });
 });
 ```
 
 ### Test Coverage Requirements
-
-- **Unit tests**: > 80% code coverage
-- **Integration tests**: Critical user flows
-- **E2E tests**: Happy paths and edge cases
-- **Error scenarios**: All error paths tested
+- Unit tests: > 80% code coverage
+- Integration tests: Critical user flows
+- E2E tests: Happy paths and edge cases
+- Error scenarios: All error paths tested
 
 ### Test Best Practices
-
 - **Arrange-Act-Assert** pattern
-- **Independent tests** (no test dependencies)
-- **Descriptive test names** (behavior, not implementation)
-- **Test one thing** per test
-- **Use fixtures** for complex test data
-- **Mock external dependencies**
+- Independent tests (no test dependencies)
+- Descriptive test names (behavior, not implementation)
+- One thing per test
+- Use fixtures for complex data
+- Mock external dependencies
 
 ## Git Standards
 
@@ -408,34 +396,25 @@ type(scope): description
 ```
 
 **Types**:
-- `feat`: New feature (minor version bump)
-- `fix`: Bug fix (patch version bump)
-- `docs`: Documentation changes
-- `refactor`: Code refactoring
-- `test`: Test additions/changes
-- `ci`: CI/CD changes
-- `chore`: Maintenance tasks
-- `perf`: Performance improvements
-- `style`: Code style changes
+- `feat` - New feature (minor version bump)
+- `fix` - Bug fix (patch version bump)
+- `docs` - Documentation changes
+- `refactor` - Code refactoring
+- `test` - Test additions/changes
+- `ci` - CI/CD changes
+- `chore` - Maintenance tasks
+- `perf` - Performance improvements
+- `style` - Code style changes
 
 **Examples**:
 ```
-feat(portfolio): add image gallery to designer profile
+feat(auth): add OAuth2 authentication support
 
-Implements photo gallery with lazy loading.
-Supports multiple image formats and compression.
+fix(api): resolve timeout in database queries
 
-Closes #123
+docs: update installation guide
 
----
-
-fix(project): resolve timeout in project creation
-
-Optimized database queries and added connection pooling.
-
----
-
-docs: update API documentation
+refactor: simplify user service logic
 ```
 
 **Rules**:
@@ -443,7 +422,6 @@ docs: update API documentation
 - Max 72 characters for subject
 - Blank line between subject and body
 - Body: explain WHY, not WHAT
-- Footer: reference issues, breaking changes
 - No AI attribution or signatures
 
 ### Branch Naming
@@ -459,15 +437,13 @@ docs: update API documentation
 
 **Examples**:
 ```
-feature/portfolio-gallery
-fix/image-upload-timeout
-refactor/designer-service
-docs/api-endpoints
-test/integration-suite
+feature/oauth-authentication
+fix/database-connection-timeout
+refactor/user-service-cleanup
+docs/api-reference-update
 ```
 
 ### Pre-Commit Checklist
-
 - ✅ No secrets or credentials
 - ✅ No debug code or console.logs
 - ✅ All tests pass locally
@@ -488,7 +464,7 @@ test/integration-suite
 **When to Comment**:
 - Complex algorithms or business logic
 - Non-obvious optimizations
-- Workarounds for bugs/limitations
+- Workarounds for bugs
 - Public API functions
 - Configuration options
 
@@ -520,14 +496,21 @@ More content
 - Lists for sequential items
 - Links for cross-references
 
-## Technology Stack Standards (To Be Defined)
+## Performance Standards
 
-When the technology stack is selected, this section will be updated with:
-- Language-specific style guides (ESLint, Prettier configs, etc.)
-- Framework-specific conventions (React hooks, etc.)
-- Database schema and ORM patterns
-- API client and SDK standards
-- Deployment and DevOps standards
+### Code Performance
+
+**Optimization Priorities**:
+1. Correctness first
+2. Readability second
+3. Performance third (when needed)
+
+**Common Optimizations**:
+- Use appropriate data structures
+- Avoid unnecessary loops
+- Cache expensive computations
+- Lazy load when possible
+- Debounce/throttle frequent operations
 
 ## Quality Assurance
 
@@ -544,7 +527,6 @@ When the technology stack is selected, this section will be updated with:
 - ✅ Adheres to file size limits
 - ✅ DRY principle applied
 - ✅ KISS principle followed
-- ✅ Well-structured and organized
 
 **Security**:
 - ✅ No hardcoded secrets
@@ -574,69 +556,27 @@ When the technology stack is selected, this section will be updated with:
 - File size validation
 
 **Pre-Push**:
-- Linting (ESLint, Prettier)
+- Linting
 - Unit tests
 - Type checking
 
 **CI/CD**:
 - All tests
 - Build verification
-- Coverage reports
 - Security scans
-
-### Manual Review
-
-**Code Review Focus**:
-- Architecture and design decisions
-- Complex logic correctness
-- Security implications
-- Performance considerations
-- Maintainability and readability
-
-## Exceptions
-
-**When to Deviate**:
-- Performance-critical code (document reasons)
-- External library constraints
-- Generated code (mark clearly)
-- Legacy code (plan refactoring)
-
-**Documentation Required**:
-```javascript
-/**
- * EXCEPTION: File exceeds 500 lines
- * REASON: Critical performance optimization requires monolithic structure
- * TODO: Refactor when performance is no longer critical
- * DATE: 2025-12-15
- */
-```
 
 ## References
 
 ### Internal Documentation
 - [Project Overview PDR](./project-overview-pdr.md)
-- [System Architecture](./system-architecture.md)
 - [Codebase Summary](./codebase-summary.md)
+- [System Architecture](./system-architecture.md)
 
 ### External Standards
 - [Conventional Commits](https://conventionalcommits.org/)
 - [Semantic Versioning](https://semver.org/)
-- [Keep a Changelog](https://keepachangelog.com/)
 - [OWASP Top 10](https://owasp.org/www-project-top-ten/)
-
-## Notes
-
-- Tech stack-specific standards will be added once technology decisions are finalized
-- This document will be updated as the project evolves
-- All team members must be familiar with these standards before coding
 
 ## Unresolved Questions
 
-1. **Tech Stack**: Which JavaScript framework for frontend? (React, Vue, Svelte, etc.)
-2. **Backend Language**: Node.js, Python, or another language?
-3. **Database**: PostgreSQL, MongoDB, or another database?
-4. **Linting Tools**: Exact ESLint and Prettier configurations?
-5. **Testing Framework**: Jest, Vitest, or another test runner?
-6. **ORM/Query Builder**: Which ORM for database operations?
-7. **Authentication Library**: Which auth library/approach?
-8. **Styling**: Tailwind CSS, styled-components, or another CSS approach?
+None. All code standards are well-defined and documented.

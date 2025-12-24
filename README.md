@@ -1,82 +1,140 @@
-# Goc Decor (gocdecor)
+# GocDecor (gocdecor)
 
-A modern decoration and interior design application for Vietnamese market (SpaceSharn or SpaceShafe).
+Vietnamese interior design image tagging application with e-commerce platform integration.
 
 ## Overview
 
-Goc Decor is an interior design brand management platform currently in planning phase. The project is being developed using ClaudeKit Engineer template with AI-powered development workflows.
+GocDecor enables designers and content creators to annotate interior design photos with interactive hotspots linked to shoppable products on Shopee, Tiki, Lazada, TikTok, and Amazon. Features include zoom/pan image interaction, JSON-based data management, and Vietnamese localization.
 
 ## Getting Started
 
-This project is currently in the **Planning Phase**. Development hasn't commenced yet.
+### Quick Start
 
-### Project Documentation
+```bash
+# Install dependencies
+npm install
 
-All project documentation is located in the `./docs/` directory:
+# Development server
+npm run dev
 
-- **[Project Overview & PDR](./docs/project-overview-pdr.md)** - Project vision, requirements, and success metrics
-- **[Code Standards](./docs/code-standards.md)** - Coding standards and project conventions
-- **[Codebase Summary](./docs/codebase-summary.md)** - Codebase structure and organization
-- **[System Architecture](./docs/system-architecture.md)** - System design and architecture decisions
-- **[Project Roadmap](./docs/project-roadmap.md)** - Development phases and milestones
+# Production build
+npm build
+
+# Lint code
+npm run lint
+```
+
+### Live at
+- Dev: http://localhost:5173
+- Routes:
+  - `/` - Home page
+  - `/hotspot` - Image editor
+  - `/feeds` - Design gallery
+  - `/auth/login` - Login
+  - `/auth/signup` - Signup
+
+## Documentation
+
+Quick reference (full docs in `./docs/`):
+
+- **[Project Overview & PDR](./docs/project-overview-pdr.md)** - Vision, features, success metrics, roadmap
+- **[Code Standards](./docs/code-standards.md)** - Coding conventions, file organization, testing
+- **[Codebase Summary](./docs/codebase-summary.md)** - Component structure, data flow
+- **[System Architecture](./docs/system-architecture.md)** - Frontend/backend design, API schema
 
 ## Current Status
 
-**Status**: Planning Phase
-**Last Updated**: 2025-12-15
-**Next Phase**: Requirements Gathering & Tech Stack Selection
+**Status**: MVP Phase - Frontend Complete
+**Last Updated**: 2025-12-24
+**Phase**: Backend API Integration (Q1 2025)
 
-## Development Workflow
+## Tech Stack
 
-This project uses ClaudeKit Engineer with AI-powered agents for:
+| Layer | Technology |
+|-------|-----------|
+| **Frontend** | Next.js 16, React 18.3, TypeScript 5.6 |
+| **Styling** | Tailwind CSS 3.4, Headless UI 2.2.9 |
+| **Interaction** | react-zoom-pan-pinch, react-modal-sheet |
+| **Icons** | lucide-react 0.561.0 |
+| **Notifications** | react-hot-toast 2.6.0 |
+| **State** | Context API, localStorage |
+| **Build** | Vite 6.0.1, Next.js |
+| **Linting** | ESLint 9.15.0 |
+| **Backend** | (In development - see Architecture doc) |
 
-- Planning and research
-- Code implementation
-- Testing and QA
-- Documentation management
-- Git operations
+## Features
 
-See `.claude/workflows/` for detailed workflow definitions.
+- **Image Editor**: Drag-drop hotspot annotation with zoom/pan
+- **Tag Management**: Create, edit, delete tags with product info
+- **E-Commerce**: Direct links to Shopee, Tiki, Lazada, TikTok, Amazon
+- **Data Persistence**: JSON import/export + localStorage
+- **Feed System**: Browse design collections
+- **Authentication**: Login/signup pages (backend pending)
+- **Vietnamese Localization**: Market-specific support
 
 ## Project Structure
 
 ```
 gocdecor/
-├── docs/                    # Project documentation
-├── .claude/                 # Claude Code configuration
-│   ├── agents/             # Agent definitions
-│   ├── commands/           # Slash commands
-│   ├── hooks/              # Git hooks
-│   ├── skills/             # Reusable knowledge modules
-│   └── workflows/          # Workflow definitions
-├── plans/                  # Implementation plans
-├── CLAUDE.md               # Claude Code instructions
-├── README.md               # This file
-└── package.json            # Node.js project config
+├── app/              # Next.js pages & routing
+├── components/       # React components (21 files)
+├── hooks/           # Custom React hooks
+├── lib/             # Utilities & state
+├── types/           # TypeScript definitions
+├── public/          # Static assets
+├── docs/            # Documentation
+└── .claude/         # Development workflow config
 ```
 
-## Technology Stack
+## Development Commands
 
-**To be determined** during the planning phase.
+```bash
+# Start development server
+npm run dev
 
-Expected stack categories:
+# Build for production
+npm run build
 
-- **Frontend**: (TBD)
-- **Backend**: (TBD)
-- **Database**: (TBD)
-- **Hosting**: (TBD)
-- **CI/CD**: GitHub Actions (configured)
+# Start production server
+npm start
+
+# Lint code
+npm run lint
+
+# Legacy Vite commands
+npm run dev:vite
+npm run build:vite
+```
+
+## Code Standards
+
+- **TypeScript**: Strict mode enabled
+- **Formatting**: 2-space indentation via Prettier
+- **Linting**: ESLint configuration
+- **Components**: < 500 lines per file
+- **Commits**: Conventional Commits format
+- **Testing**: > 80% coverage target (pending)
+
+See [Code Standards](./docs/code-standards.md) for details.
 
 ## Contributing
 
-This project follows strict development standards as defined in `./docs/code-standards.md`.
+All contributors must follow:
+1. [Code Standards](./docs/code-standards.md)
+2. [Conventional Commits](https://conventionalcommits.org/)
+3. Development rules in `.claude/workflows/`
 
-All commits must follow [Conventional Commits](https://conventionalcommits.org/) format.
+Code review required before merge. See `/docs/` for architecture decisions.
+
+## Next Steps
+
+1. **Q1 2025**: Backend API development
+2. **Q2 2025**: E-commerce affiliate integration
+3. **Q3 2025**: Mobile app (React Native)
+4. **Q4 2025**: AI recommendations & 3D visualization
+
+See [Project Roadmap](./docs/project-roadmap.md) for details.
 
 ## License
 
-(To be defined)
-
-## Questions?
-
-For questions about development workflow and AI agents, see the documentation in `./docs/` directory.
+Proprietary - Vietnamese Interior Design Platform
