@@ -29,12 +29,19 @@ export function FeedsPage() {
       : posts.filter((post) => post.category === selectedCategory);
 
   return (
-    <div className="bg-gradient-enhanced">
+    <div className="min-h-screen bg-white relative">
+      {/* Decorative Grid Pattern & Gradient Orbs*/}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-gradient-to-br from-brand-light/30 via-brand-accent/20 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-gradient-to-tr from-brand-light/30 via-brand-accent/20 to-transparent rounded-full blur-3xl pointer-events-none" />
+      </div>
+
       {/* Sticky header - same as Hotspot page */}
       <Toolbar />
 
       {/* Main Content */}
-      <div className="flex-1">
+      <div className="relative z-10 flex-1">
         <div className="relative max-w-7xl mx-auto px-6 sm:px-6 lg:px-8 py-8 sm:py-12">
           {/* Header - matching HomePage style */}
           <motion.div
@@ -114,7 +121,7 @@ export function FeedsPage() {
       </div>
 
       {/* Footer - matching Hotspot page style */}
-      <footer className="border-t border-brand-light/30 bg-white/50 backdrop-blur-sm py-3 sm:py-4 px-4 sm:px-6">
+      <footer className="relative z-10 border-t border-brand-light/30 bg-white/50 backdrop-blur-sm py-3 sm:py-4 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3">
           {/* Logo + Brand */}
           <Logo size="xs" />

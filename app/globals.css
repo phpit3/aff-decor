@@ -11,6 +11,11 @@
     --color-teal-light: 176 234 249;
     --color-teal-accent: 74 197 224;
     --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+
+    /* Warm golden gradient for hero */
+    --color-gold-light: 255 248 230;
+    --color-gold-medium: 255 236 179;
+    --color-amber-soft: 255 223 128;
   }
 
   /* Smooth scrolling when reduced motion not preferred */
@@ -341,6 +346,50 @@
   .feature-card-gradient:hover {
     background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(212,244,251,0.4) 100%);
     box-shadow: 0 4px 20px rgba(23,127,154,0.15);
+  }
+
+  /* Warm golden hero gradient - matches reference design */
+  .hero-gradient-warm {
+    background:
+      radial-gradient(ellipse at 30% 100%, rgba(255,223,128,0.35) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 100%, rgba(255,236,179,0.3) 0%, transparent 45%),
+      radial-gradient(ellipse at 50% 120%, rgba(255,248,230,0.5) 0%, transparent 60%),
+      linear-gradient(180deg, #ffffff 0%, #fffef9 30%, #fff8e6 70%, #ffffff 100%);
+  }
+
+  /* Feature card - modern with soft shadow */
+  .feature-card-modern {
+    @apply bg-white rounded-2xl p-6 shadow-sm;
+    box-shadow:
+      0 1px 3px rgba(0,0,0,0.04),
+      0 4px 12px rgba(0,0,0,0.03),
+      0 8px 24px rgba(0,0,0,0.02);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .feature-card-modern:hover {
+    box-shadow:
+      0 2px 6px rgba(0,0,0,0.06),
+      0 8px 20px rgba(0,0,0,0.05),
+      0 16px 40px rgba(0,0,0,0.04);
+    transform: translateY(-2px);
+  }
+
+  /* Colorful icon backgrounds for feature cards */
+  .icon-bg-teal {
+    @apply bg-gradient-to-br from-teal-400/20 to-teal-500/20;
+  }
+
+  .icon-bg-orange {
+    @apply bg-gradient-to-br from-orange-400/20 to-orange-500/20;
+  }
+
+  .icon-bg-pink {
+    @apply bg-gradient-to-br from-pink-400/20 to-pink-500/20;
+  }
+
+  .icon-bg-purple {
+    @apply bg-gradient-to-br from-purple-400/20 to-purple-500/20;
   }
 }
 

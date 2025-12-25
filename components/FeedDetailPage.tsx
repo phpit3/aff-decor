@@ -475,7 +475,9 @@ function StoryDrawer({
           text: description?.slice(0, 100) || "",
           url: window.location.href,
         });
-      } catch { /* cancelled */ }
+      } catch {
+        /* cancelled */
+      }
     }
   };
 
@@ -484,7 +486,9 @@ function StoryDrawer({
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch { /* fallback */ }
+    } catch {
+      /* fallback */
+    }
   };
 
   return (
@@ -512,7 +516,9 @@ function StoryDrawer({
                 </div>
                 <div>
                   <h2 className="font-bold text-brand-dark">The Story</h2>
-                  <p className="text-xs text-brand-secondary">Behind this space</p>
+                  <p className="text-xs text-brand-secondary">
+                    Behind this space
+                  </p>
                 </div>
               </div>
               <button
@@ -529,12 +535,18 @@ function StoryDrawer({
                   {authorName?.charAt(0) || "A"}
                 </div>
                 <div>
-                  <p className="font-semibold text-brand-dark text-lg">{authorName || "Anonymous"}</p>
+                  <p className="font-semibold text-brand-dark text-lg">
+                    {authorName || "Anonymous"}
+                  </p>
                   <p className="text-sm text-brand-secondary">Creator</p>
                 </div>
               </div>
 
-              {title && <h3 className="text-2xl font-bold text-brand-dark leading-tight">{title}</h3>}
+              {title && (
+                <h3 className="text-2xl font-bold text-brand-dark leading-tight">
+                  {title}
+                </h3>
+              )}
 
               {category && (
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-light/50 text-brand-primary text-sm font-medium">
@@ -546,13 +558,17 @@ function StoryDrawer({
               {description && (
                 <div className="space-y-4">
                   <div className="h-px bg-gradient-to-r from-transparent via-brand-light to-transparent" />
-                  <p className="text-brand-secondary leading-relaxed whitespace-pre-wrap">{description}</p>
+                  <p className="text-brand-secondary leading-relaxed whitespace-pre-wrap">
+                    {description}
+                  </p>
                   <div className="h-px bg-gradient-to-r from-transparent via-brand-light to-transparent" />
                 </div>
               )}
 
               <div className="space-y-3">
-                <p className="text-sm font-semibold text-brand-dark">Share this space</p>
+                <p className="text-sm font-semibold text-brand-dark">
+                  Share this space
+                </p>
                 <div className="flex gap-3">
                   <button
                     onClick={handleShare}
@@ -565,10 +581,22 @@ function StoryDrawer({
                     onClick={handleCopyLink}
                     className={cn(
                       "flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-medium text-sm transition-all",
-                      copied ? "bg-green-50 text-green-600" : "bg-brand-light/50 hover:bg-brand-light text-brand-dark"
+                      copied
+                        ? "bg-green-50 text-green-600"
+                        : "bg-brand-light/50 hover:bg-brand-light text-brand-dark"
                     )}
                   >
-                    {copied ? <><Check className="w-4 h-4" /><span>Copied!</span></> : <><Copy className="w-4 h-4" /><span>Copy Link</span></>}
+                    {copied ? (
+                      <>
+                        <Check className="w-4 h-4" />
+                        <span>Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-4 h-4" />
+                        <span>Copy Link</span>
+                      </>
+                    )}
                   </button>
                 </div>
               </div>
@@ -616,8 +644,15 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-enhanced">
-      {/* Header */}
+    <div className="min-h-screen relative flex flex-col bg-white">
+      {/* Decorative Grid Pattern & Gradient Orbs */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-gradient-to-br from-brand-light/30 via-brand-accent/20 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-gradient-to-tr from-brand-light/30 via-brand-accent/20 to-transparent rounded-full blur-3xl pointer-events-none" />
+      </div>
+
+      {/* Sticky header */}
       <Toolbar />
 
       {/* Main Content */}
@@ -798,7 +833,6 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                   </button>
                 )}
               </motion.div>
-
             </motion.div>
 
             {/* Right Side - Shop This Look */}
@@ -807,7 +841,6 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2 }}
             >
-
               {/* Shop This Look Header */}
               <div className="mb-6 sm:mb-8">
                 <motion.div
@@ -822,16 +855,23 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                     </div>
                     <motion.div
                       animate={{ rotate: 360 }}
-                      transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+                      transition={{
+                        duration: 8,
+                        repeat: Infinity,
+                        ease: "linear",
+                      }}
                       className="absolute -top-1 -right-1"
                     >
                       <Sparkles className="w-5 h-5 text-yellow-400" />
                     </motion.div>
                   </div>
                   <div>
-                    <h2 className="text-2xl sm:text-3xl font-black text-brand-dark">Shop this Look</h2>
+                    <h2 className="text-2xl sm:text-3xl font-black text-brand-dark">
+                      Shop this Look
+                    </h2>
                     <p className="text-brand-secondary">
-                      {post.tags?.length || 0} curated product{post.tags?.length !== 1 ? "s" : ""} • Tap to explore
+                      {post.tags?.length || 0} curated product
+                      {post.tags?.length !== 1 ? "s" : ""} • Tap to explore
                     </p>
                   </div>
                 </motion.div>
@@ -864,7 +904,9 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
               ) : (
                 <div className="text-center py-12 bg-white/50 rounded-2xl">
                   <ShoppingBag className="w-12 h-12 text-brand-primary/30 mx-auto mb-4" />
-                  <p className="text-brand-secondary">No products tagged in this look</p>
+                  <p className="text-brand-secondary">
+                    No products tagged in this look
+                  </p>
                 </div>
               )}
 
@@ -881,9 +923,12 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                       <Sparkles className="w-6 h-6 text-brand-primary" />
                     </div>
                     <div className="flex-1">
-                      <h3 className="font-bold text-brand-dark">Love this style?</h3>
+                      <h3 className="font-bold text-brand-dark">
+                        Love this style?
+                      </h3>
                       <p className="text-sm text-brand-secondary">
-                        Save this look to your favorites and get notified about similar spaces
+                        Save this look to your favorites and get notified about
+                        similar spaces
                       </p>
                     </div>
                     <button className="px-5 py-2.5 gradient-primary text-white rounded-xl font-semibold text-sm hover:shadow-lg transition-shadow">
@@ -898,7 +943,7 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-brand-light/30 bg-white/50 backdrop-blur-sm py-3 sm:py-4 px-4 sm:px-6">
+      <footer className="relative z-10 border-t border-brand-light/30 bg-white/50 backdrop-blur-sm py-3 sm:py-4 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3">
           <Logo size="xs" />
           <span className="text-[10px] sm:text-xs text-slate-400">

@@ -7,14 +7,24 @@ import {
   useRef,
   type ChangeEvent,
 } from "react";
-import { Camera, FocusIcon, ImagePlus, Download, Trash2, FileEdit, Check } from "lucide-react";
+import {
+  FocusIcon,
+  ImagePlus,
+  Download,
+  Trash2,
+  FileEdit,
+  Check,
+} from "lucide-react";
 import { useImageTags } from "@/hooks/useImageTags";
 import { ImageUploader } from "@/components/ImageUploader";
 import { TaggableImage } from "@/components/TaggableImage";
 import { TagForm } from "@/components/TagForm";
 import { TagListPanel } from "@/components/TagListPanel";
 import { Toolbar } from "@/components/Toolbar";
-import { SpaceDetailsForm, type SpaceDetails } from "@/components/SpaceDetailsForm";
+import {
+  SpaceDetailsForm,
+  type SpaceDetails,
+} from "@/components/SpaceDetailsForm";
 import { exportAsJson, importFromJson } from "@/lib/export";
 import { Logo } from "./ui/logo";
 
@@ -142,12 +152,19 @@ export function HotspotEditorPage() {
   const hasData = !!image || tags.length > 0;
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-enhanced">
+    <div className="min-h-screen relative flex flex-col bg-white">
+      {/* Decorative Grid Pattern & Gradient Orbs */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-gradient-to-br from-brand-light/30 via-brand-accent/20 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-gradient-to-tr from-brand-light/30 via-brand-accent/20 to-transparent rounded-full blur-3xl pointer-events-none" />
+      </div>
+
       {/* Sticky header */}
       <Toolbar />
 
       {/* Page Header - Hero Section */}
-      <div className="text-center pt-8 pb-4 px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="relative z-10 text-center pt-8 pb-4 px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {/* Badge */}
         <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-brand-light/20 rounded-full border border-brand-primary/30 backdrop-blur-sm mb-4">
           <FocusIcon className="w-4 h-4 text-brand-primary" />
@@ -168,10 +185,12 @@ export function HotspotEditorPage() {
       </div>
 
       {/* Main content area with sidebar */}
-      <div className="flex-1 flex overflow-hidden gap-0 lg:gap-6">
+      <div className="relative z-10 flex-1 flex overflow-hidden gap-0 lg:gap-6">
         {/* Main content - grows to fill space */}
         <main className="flex-1 w-full overflow-y-auto p-4 md:px-4 md:pb-8">
-          <div className="max-w-5xl mx-auto flex justify-center"> {/* overflow-hidden */}
+          <div className="max-w-5xl mx-auto flex justify-center">
+            {" "}
+            {/* overflow-hidden */}
             {!image ? (
               // Empty state with uploader
               <div className="motion-safe:animate-fade-in">
@@ -248,7 +267,9 @@ export function HotspotEditorPage() {
                         className="flex flex-col lg:flex-row items-center gap-1 lg:gap-2 px-2 lg:px-4 py-1.5 lg:py-2 rounded-xl text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-all active:scale-95"
                       >
                         <ImagePlus className="w-5 h-5" />
-                        <span className="text-[10px] lg:text-sm font-medium">New</span>
+                        <span className="text-[10px] lg:text-sm font-medium">
+                          New
+                        </span>
                       </button>
                       <button
                         onClick={handleClear}
@@ -260,7 +281,9 @@ export function HotspotEditorPage() {
                         }`}
                       >
                         <Trash2 className="w-5 h-5" />
-                        <span className="text-[10px] lg:text-sm font-medium">Clear</span>
+                        <span className="text-[10px] lg:text-sm font-medium">
+                          Clear
+                        </span>
                       </button>
                       {tags.length > 0 && (
                         <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-xs lg:text-sm font-medium">
@@ -279,8 +302,14 @@ export function HotspotEditorPage() {
                             : "text-brand-primary bg-brand-light/40 border-brand-primary/30 hover:bg-brand-light/60 hover:border-brand-primary/50"
                         }`}
                       >
-                        {spaceDetails ? <Check className="w-5 h-5" /> : <FileEdit className="w-5 h-5" />}
-                        <span className="text-[10px] lg:text-sm font-medium">{spaceDetails ? "Edit" : "Details"}</span>
+                        {spaceDetails ? (
+                          <Check className="w-5 h-5" />
+                        ) : (
+                          <FileEdit className="w-5 h-5" />
+                        )}
+                        <span className="text-[10px] lg:text-sm font-medium">
+                          {spaceDetails ? "Edit" : "Details"}
+                        </span>
                       </button>
                       <button
                         onClick={handleExport}
@@ -292,7 +321,9 @@ export function HotspotEditorPage() {
                         }`}
                       >
                         <Download className="w-5 h-5" />
-                        <span className="text-[10px] lg:text-sm font-medium">Save</span>
+                        <span className="text-[10px] lg:text-sm font-medium">
+                          Save
+                        </span>
                       </button>
                     </div>
                   </div>
@@ -373,7 +404,7 @@ export function HotspotEditorPage() {
       />
 
       {/* Footer - Light & Minimal */}
-      <footer className="border-t border-brand-light/30 bg-white/50 backdrop-blur-sm py-4 px-6">
+      <footer className="relative z-10 border-t border-brand-light/30 bg-white/50 backdrop-blur-sm py-4 px-6">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           {/* Logo + Brand */}
           <Logo size="xs" />

@@ -41,7 +41,13 @@
       "SlashCommand(/fix:ui Reduce visual clutter on feed item cards (PostCard component). Users have difficulty focusing on the image content because there's too much overlay content. Requirements: 1) Simplify overlays on the image - reduce or reorganize product tags, badges, and text overlays, 2) Consider showing product tags only on hover instead of always visible, 3) Move some content below the image instead of overlaying, 4) Improve visual balance between image and overlay elements, 5) Ensure the beautiful decor image is the main focus, 6) Keep essential info accessible but less intrusive. File: components/feed/PostCard.tsx)",
       "Bash(test:*)",
       "Bash(python3:*)",
-      "Bash(npx repomix:*)"
+      "Bash(npx repomix:*)",
+      "Bash(node --version:*)",
+      "Bash(nvm list:*)",
+      "Bash(source:*)",
+      "Bash(nvm use:*)",
+      "Bash(npx next lint:*)",
+      "Bash(npx eslint:*)"
     ]
   }
 }
