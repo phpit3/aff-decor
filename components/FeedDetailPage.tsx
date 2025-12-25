@@ -644,7 +644,7 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
   }, []);
 
   return (
-    <div className="min-h-screen relative flex flex-col bg-white">
+    <div className="min-h-screen relative bg-white">
       {/* Decorative Grid Pattern & Gradient Orbs */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
@@ -656,7 +656,7 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
       <Toolbar />
 
       {/* Main Content */}
-      <main className="flex-1">
+      <main className="relative flex-1 z-40">
         {/* Back Navigation - Full width */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-10">
           <motion.div
@@ -674,7 +674,7 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
         </div>
 
         {/* Split Screen Layout */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 overflow-hidden md:overflow-visible">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
             {/* Left Side - Hero Image (Sticky on desktop) */}
             <motion.div
@@ -685,6 +685,7 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
             >
               {/* Hero Image Container */}
               <div className="relative rounded-2xl lg:rounded-3xl overflow-hidden shadow-2xl bg-slate-100">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={post.image_url}
                   alt={post.title || "Post image"}
@@ -829,7 +830,10 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                     className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/80 text-brand-secondary hover:text-brand-primary hover:bg-white transition-all group ml-auto"
                   >
                     <BookOpen className="w-4 h-4 group-hover:text-brand-primary transition-colors" />
-                    <span className="text-sm">Read the story</span>
+                    <span className="text-sm hidden md:block">
+                      Read the story
+                    </span>
+                    <span className="text-sm block md:hidden">Story</span>
                   </button>
                 )}
               </motion.div>
@@ -918,7 +922,7 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                   transition={{ delay: 0.6 }}
                   className="mt-8 p-6 bg-gradient-to-br from-brand-light/50 to-white rounded-2xl border border-brand-light/30"
                 >
-                  <div className="flex items-center gap-4">
+                  <div className="flex flex-col items-start md:flex-row md:items-center gap-4">
                     <div className="w-12 h-12 bg-brand-primary/10 rounded-xl flex items-center justify-center">
                       <Sparkles className="w-6 h-6 text-brand-primary" />
                     </div>
@@ -931,7 +935,7 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
                         similar spaces
                       </p>
                     </div>
-                    <button className="px-5 py-2.5 gradient-primary text-white rounded-xl font-semibold text-sm hover:shadow-lg transition-shadow">
+                    <button className="w-full md:w-fit px-5 py-2.5 gradient-primary text-white rounded-xl font-semibold text-sm hover:shadow-lg transition-shadow">
                       Save Look
                     </button>
                   </div>
@@ -942,8 +946,8 @@ export function FeedDetailPage({ postId }: FeedDetailPageProps) {
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="relative z-10 border-t border-brand-light/30 bg-white/50 backdrop-blur-sm py-3 sm:py-4 px-4 sm:px-6">
+      {/* Footer (with mobile bottom nav padding) */}
+      <footer className="relative z-10 border-t border-brand-light/30 bg-white/50 backdrop-blur-sm py-3 sm:py-4 px-4 sm:px-6 pb-24 md:pb-4">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3">
           <Logo size="xs" />
           <span className="text-[10px] sm:text-xs text-slate-400">

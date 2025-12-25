@@ -29,7 +29,7 @@ export function FeedsPage() {
       : posts.filter((post) => post.category === selectedCategory);
 
   return (
-    <div className="min-h-screen bg-white relative">
+    <div className="min-h-screen relative bg-white">
       {/* Decorative Grid Pattern & Gradient Orbs*/}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
@@ -41,7 +41,7 @@ export function FeedsPage() {
       <Toolbar />
 
       {/* Main Content */}
-      <div className="relative z-10 flex-1">
+      <div className="relative flex-1 z-10">
         <div className="relative max-w-7xl mx-auto px-6 sm:px-6 lg:px-8 py-8 sm:py-12">
           {/* Header - matching HomePage style */}
           <motion.div
@@ -120,8 +120,8 @@ export function FeedsPage() {
         </div>
       </div>
 
-      {/* Footer - matching Hotspot page style */}
-      <footer className="relative z-10 border-t border-brand-light/30 bg-white/50 backdrop-blur-sm py-3 sm:py-4 px-4 sm:px-6">
+      {/* Footer - matching Hotspot page style (with mobile bottom nav padding) */}
+      <footer className="relative z-10 border-t border-brand-light/30 bg-white/50 backdrop-blur-sm py-3 sm:py-4 px-4 sm:px-6 pb-24 md:pb-4">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3">
           {/* Logo + Brand */}
           <Logo size="xs" />

@@ -7,6 +7,7 @@ import {
   useRef,
   type ChangeEvent,
 } from "react";
+import { motion } from "framer-motion";
 import {
   FocusIcon,
   ImagePlus,
@@ -76,7 +77,9 @@ export function HotspotEditorPage() {
   const importInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const checkDesktop = () => setIsDesktop(window.innerWidth >= 1024);
+    const checkDesktop = () => {
+      setIsDesktop(window.innerWidth >= 1024);
+    };
     checkDesktop();
     window.addEventListener("resize", checkDesktop);
     return () => window.removeEventListener("resize", checkDesktop);
@@ -163,8 +166,12 @@ export function HotspotEditorPage() {
       {/* Sticky header */}
       <Toolbar />
 
-      {/* Page Header - Hero Section */}
-      <div className="relative z-10 text-center pt-8 pb-4 px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      {/* Page Header - Hero Section with animations */}
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="relative z-10 text-center pt-8 pb-4 px-4 sm:px-6 lg:px-8 py-8 sm:py-12"
+      >
         {/* Badge */}
         <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-brand-light/20 rounded-full border border-brand-primary/30 backdrop-blur-sm mb-4">
           <FocusIcon className="w-4 h-4 text-brand-primary" />
@@ -182,18 +189,20 @@ export function HotspotEditorPage() {
           Easily mark your favorite items in any image. Add prices and affiliate
           links to create a shoppable experience for your followers instantly
         </p>
-      </div>
+      </motion.div>
 
       {/* Main content area with sidebar */}
-      <div className="relative z-10 flex-1 flex overflow-hidden gap-0 lg:gap-6">
+      <div className="relative z-40 flex-1 flex overflow-hidden gap-0 lg:gap-6">
         {/* Main content - grows to fill space */}
         <main className="flex-1 w-full overflow-y-auto p-4 md:px-4 md:pb-8">
           <div className="max-w-5xl mx-auto flex justify-center">
-            {" "}
-            {/* overflow-hidden */}
             {!image ? (
               // Empty state with uploader
-              <div className="motion-safe:animate-fade-in">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+              >
                 <div className="max-w-full mx-auto mt-4 md:mt-8">
                   <ImageUploader onImageSelect={setNewImage} />
                 </div>
@@ -216,11 +225,16 @@ export function HotspotEditorPage() {
                     description="Save and manage your tagged setups in a personal library. Access and update your product data anytime, anywhere"
                   />
                 </div>
-              </div>
+              </motion.div>
             ) : (
               // Image tagging view
-              <div className="flex gap-4 mt-4 md:mt-8">
-                <div className="motion-safe:animate-fade-in lg:max-w-4xl">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                className="flex gap-4 mt-4 md:mt-8"
+              >
+                <div className="lg:max-w-4xl">
                   <p className="text-sm text-slate-500 mb-3 lg:mb-4">
                     Click anywhere on your photo to tag a product
                   </p>
@@ -381,7 +395,7 @@ export function HotspotEditorPage() {
                     onDelete={handleDeleteFromPanel}
                   />
                 )}
-              </div>
+              </motion.div>
             )}
           </div>
         </main>
@@ -403,8 +417,8 @@ export function HotspotEditorPage() {
         onClose={() => setShowDetailsForm(false)}
       />
 
-      {/* Footer - Light & Minimal */}
-      <footer className="relative z-10 border-t border-brand-light/30 bg-white/50 backdrop-blur-sm py-4 px-6">
+      {/* Footer - Light & Minimal (with mobile bottom nav padding) */}
+      <footer className="relative z-10 border-t border-brand-light/30 bg-white/50 backdrop-blur-sm py-4 px-6 pb-24 md:pb-4">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           {/* Logo + Brand */}
           <Logo size="xs" />
