@@ -32,6 +32,7 @@ export default {
         },
       },
       animation: {
+        "shake": "shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97)",
         "fade-in": "fadeIn 0.3s ease-out",
         "slide-up": "slideUp 0.3s ease-out",
         "slide-down": "slideDown 0.3s ease-out",
@@ -53,6 +54,11 @@ export default {
         "fade-in-up": "fadeInUp 0.4s ease-out forwards",
       },
       keyframes: {
+        shake: {
+          "0%, 100%": { transform: "translateX(0)" },
+          "10%, 30%, 50%, 70%, 90%": { transform: "translateX(-4px)" },
+          "20%, 40%, 60%, 80%": { transform: "translateX(4px)" },
+        },
         fadeIn: {
           "0%": { opacity: "0" },
           "100%": { opacity: "1" },

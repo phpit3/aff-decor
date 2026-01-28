@@ -47,7 +47,9 @@
       "Bash(source:*)",
       "Bash(nvm use:*)",
       "Bash(npx next lint:*)",
-      "Bash(npx eslint:*)"
+      "Bash(npx eslint:*)",
+      "Skill(plan:hard)",
+      "Bash(node /Users/phucvuong/Desktop/gocdecor/.claude/scripts/set-active-plan.cjs:*)"
     ]
   }
 }

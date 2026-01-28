@@ -55,7 +55,7 @@ export function HomePage() {
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-8">
-              <a
+              {/* <a
                 href="#discovery"
                 className="flex items-center gap-2 text-brand-secondary hover:text-brand-primary transition-all duration-300 group relative"
               >
@@ -78,7 +78,7 @@ export function HomePage() {
                 <TrendingUp className="w-4 h-4 group-hover:translate-y-0.5 transition-transform duration-500" />
                 <span className="font-medium">Earning</span>
                 <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-primary group-hover:w-full transition-all duration-300"></div>
-              </a>
+              </a> */}
               {/* Auth buttons/menu */}
               <div className="ml-4 pl-4 border-l border-slate-200">
                 <HeaderAuth />
@@ -102,7 +102,7 @@ export function HomePage() {
           {/* Mobile Navigation Menu */}
           {isMobileMenuOpen && (
             <div className="md:hidden mt-4 pb-4 border-t border-slate-100 pt-4 space-y-1">
-              <a
+              {/* <a
                 href="#discovery"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center gap-3 px-4 py-3 text-brand-secondary hover:text-brand-primary hover:bg-brand-light/20 rounded-xl transition-all"
@@ -125,7 +125,7 @@ export function HomePage() {
               >
                 <TrendingUp className="w-5 h-5" />
                 <span className="font-medium">Earning</span>
-              </a>
+              </a> */}
               {/* Auth buttons/menu for mobile */}
               <div className="pt-3 mt-3 border-t border-slate-100">
                 <HeaderAuth />

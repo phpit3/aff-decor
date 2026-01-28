@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { AuthProvider } from '@/lib/auth-context';
+import { GuestProvider } from '@/lib/guest-context';
+import { Footer } from '@/components/Footer';
+import { MobileNavBar } from '@/components/MobileNavBar';
 import { Toaster } from 'react-hot-toast';
 
 export const metadata: Metadata = {
@@ -17,7 +20,11 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <AuthProvider>
-          {children}
+          <GuestProvider>
+            {children}
+            <Footer />
+            <MobileNavBar />
+          </GuestProvider>
         </AuthProvider>
         <Toaster
           position="top-center"

@@ -30,8 +30,7 @@ npm run lint
   - `/` - Home page
   - `/hotspot` - Image editor
   - `/feeds` - Design gallery
-  - `/auth/login` - Login
-  - `/auth/signup` - Signup
+  - `/account` - Account (earnings, withdraw, QR sync)
 
 ## Documentation
 
@@ -69,6 +68,9 @@ Quick reference (full docs in `./docs/`):
 - **E-Commerce**: Direct links to Shopee, Tiki, Lazada, TikTok, Amazon
 - **Data Persistence**: JSON import/export + localStorage
 - **Feed System**: Browse design collections
+- **Guest Auth**: Anonymous guest ID with PIN protection
+- **Dashboard**: View earnings, withdraw (PIN-protected)
+- **QR Sync**: Transfer account between devices via QR code
 - **Authentication**: Login/signup pages (backend pending)
 - **Vietnamese Localization**: Market-specific support
 

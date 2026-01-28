@@ -15,6 +15,9 @@ import {
   Trash2,
   FileEdit,
   Check,
+  Home,
+  Link2,
+  TrendingUp,
 } from "lucide-react";
 import { useImageTags } from "@/hooks/useImageTags";
 import { ImageUploader } from "@/components/ImageUploader";
@@ -75,6 +78,42 @@ export function HotspotEditorPage() {
   const [spaceDetails, setSpaceDetails] = useState<SpaceDetails | null>(null);
   const [showDetailsForm, setShowDetailsForm] = useState(false);
   const importInputRef = useRef<HTMLInputElement>(null);
+
+  const steps = [
+    {
+      id: 1,
+      step: 1,
+      icon: Home,
+      title: "Curate Your Space",
+      description: "Upload photos of your beautiful spaces and products",
+      gradient: "from-teal-500 to-cyan-500",
+      ringColor: "ring-teal-200",
+      bgGlow: "bg-teal-500/10",
+      demo: "Take photos → Upload images → Tag products",
+    },
+    {
+      id: 2,
+      step: 2,
+      icon: Link2,
+      title: "Add Affiliate Links",
+      description: "Connect products to your favorite affiliate programs",
+      gradient: "from-amber-500 to-orange-500",
+      ringColor: "ring-amber-200",
+      bgGlow: "bg-amber-500/10",
+      demo: "Choose products → Add affiliate links → Share with audience",
+    },
+    {
+      id: 3,
+      step: 3,
+      icon: TrendingUp,
+      title: "Earn While You Share",
+      description: "Turn your design passion into a revenue stream",
+      gradient: "from-purple-500 to-pink-500",
+      ringColor: "ring-purple-200",
+      bgGlow: "bg-purple-500/10",
+      demo: "People click → They purchase → You earn commission",
+    },
+  ];
 
   useEffect(() => {
     const checkDesktop = () => {
@@ -181,13 +220,12 @@ export function HotspotEditorPage() {
         </div>
 
         {/* Main Title */}
-        <h1 className="text-4xl md:text-5xl font-bold text-brand-dark mb-3">
+        <h1 className="text-2xl md:text-3xl font-bold text-brand-dark mb-1.5">
           Tag. Share. Earn.
         </h1>
         {/* Description */}
-        <p className="text-brand-secondary text-lg max-w-xl mx-auto">
-          Easily mark your favorite items in any image. Add prices and affiliate
-          links to create a shoppable experience for your followers instantly
+        <p className="text-brand-secondary text-base max-w-xl mx-auto">
+          Tag favorites and add shop links to earn instantly
         </p>
       </motion.div>
 
@@ -416,19 +454,6 @@ export function HotspotEditorPage() {
         onSave={handleSaveSpaceDetails}
         onClose={() => setShowDetailsForm(false)}
       />
-
-      {/* Footer - Light & Minimal (with mobile bottom nav padding) */}
-      <footer className="relative z-10 border-t border-brand-light/30 bg-white/50 backdrop-blur-sm py-4 px-6 pb-24 md:pb-4">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-          {/* Logo + Brand */}
-          <Logo size="xs" />
-
-          {/* Copyright */}
-          <span className="text-xs text-slate-400">
-            © 2025 SpaceShare. All rights reserved.
-          </span>
-        </div>
-      </footer>
     </div>
   );
 }
